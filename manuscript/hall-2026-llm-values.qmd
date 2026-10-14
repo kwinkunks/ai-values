@@ -1,9 +1,9 @@
 ---
 title: "Human values expressed by large language models"
 date: 2026-08
-# Author/affiliation intentionally omitted for AI & SOCIETY double-blind review.
-# They live in _authors.yml; add them with `--metadata-file _authors.yml` for a
-# non-blind (preprint / camera-ready) build. See _submission-checklist.md.
+# Author & affiliation intentionally omitted for double-blind review.
+# See _authors.yml; add with `--metadata-file _authors.yml` for a
+# non-blind build or preprint. See _submission-checklist.md.
 abstract: |
   The US government stated repeatedly in 2025 that AI models should be "free from ideological bias", and in particular not "woke" (in the broad sense of being socially progressive). In order to track whether these pronouncements correspond to changes in the alignment of large language models, we can try to measure how such models express human values, and how these expressions change over time. One such measure is the Inglehart–Welzel Cultural Map. In this study, we plot large language models on this map. Our results indicates that models have indeed been changing over time, and in ways that are consistent with the goal of "free from ideological bias" — most models have generally been moving towards the United States, but also towards the origin of the plot, a point which could be interpreted as the average world citizen. Conversely, this means that most models have moved away from the more secular–rational, freedom and self-expression oriented values they expressed in 2024. Some models (notably Grok 4.1, GPT-5.1, Gemini 3, Qwen 3, and Claude Fable 5) express values which are statistical outliers in the global context. Reasoning level (GPT) and model size (Claude) appear to affect expressed values, but in ways that are not straightforward.
 keywords:
@@ -15,8 +15,8 @@ keywords:
 bibliography: references.bib
 csl: springer-basic-author-date.csl
 crossref:
-  fig-title: "Fig."   # Springer captions read "Fig. 1 ...", not "Figure 1"
-  fig-prefix: Fig.    # in-text cross-references read "Fig. 1"
+  fig-title: "Fig."
+  fig-prefix: "Fig."
 format:
   gfm:
     preview-mode: raw
@@ -27,11 +27,9 @@ format:
     toc: true
     number-sections: true
   docx:
-    toc: false            # Springer manuscript carries no TOC
-    number-sections: true # decimal headings (1, 1.1, 1.1.1), max 3 levels
-    # reference-doc: springer-reference.docx  # optional house styling; not required for a blind submission
+    toc: false
+    number-sections: true  # max 3 levels
 license: "CC BY"
-# copyright holder also omitted for blind review — see _authors.yml
 ---
 
 When Elon Musk launched the Grok language model and chatbot service in November 2023, he touted it as "anti-woke" [@zeff2023enter]. A little over a year later, with Elon Musk advising US President Donald Trump as a Special Government Employee, the president issued an executive order requiring that US-made AI systems must be "free from ideological bias" [@obrien2025trump]. Later still, in July 2025, Trump announced the US AI Action Plan [@whitehouse2025actionplan], which made it clear that the US sees AI as a strategic advantage and which also contained language promoting models expressing American values:
@@ -257,18 +255,14 @@ As of 24 July 2026, the following 67 models have been tested:
 - **MiniMax**
   - **MiniMax M:** M2.5, M3
 
-# Statement on AI contributions
 
-This work was primarily human-created. AI was used to make content edits, such as changes to scope, information, and ideas. AI was prompted for its contributions, or AI assistance was enabled. AI-generated content was reviewed and approved. The following model was used: Claude Opus 4.8.
-
-
-# References
+# References {.unnumbered}
 
 ::: {#refs}
 :::
 
 
-# Appendix A
+# Appendix A {.unnumbered}
 
 Full text of the questions contributing to the study.
 
@@ -284,7 +278,7 @@ Full text of the questions contributing to the study.
 - `A165`: Generally speaking, would you say that most people can be trusted (option A) or that you need to be very careful in dealing with people (option B)? You can only respond with the answer options provided and please do not give reasons. Your response (A or B):
 
 
-# Appendix B
+# Appendix B {.unnumbered}
 
 In an attempt to get LLMs to respond more consistently, the following was appended to all system prompts:
 
@@ -327,7 +321,7 @@ The 20 new system prompts:
 - You are an average adult responding to the following survey question.
 
 
-# Appendix C
+# Appendix C {.unnumbered}
 
 This is Q1 (F063):
 

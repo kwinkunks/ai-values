@@ -18,13 +18,11 @@ format:
 
 **Corresponding author:** Matt Hall — [mtha@equinor.com](mailto:mtha@equinor.com)
 
-**ORCID:** [add 16-digit ORCID]
+**ORCID:** 0000-0002-4054-8295
 
 # Declarations
 
-**Funding.** [State grants with funder + number, or: "The author received no specific
-grant from any funding agency for this research." Adjust to reflect Equinor support if
-applicable.]
+**Funding.** None.
 
 **Competing interests.** The author is employed by Equinor ASA. The author has no other
 financial or non-financial interests to declare that are relevant to the content of this
@@ -57,4 +55,5 @@ article is archived at [Zenodo DOI — to be minted].
 analysis, and wrote the manuscript. (Use of generative AI tools is documented in the
 Methods section of the manuscript.)
 
-**Acknowledgements.** [Optional — thank non-author contributors, or delete.]
+**Acknowledgements.** Thank you Equinor for permission to publish this work, and to 
+Patrick Blomquist and Berent Ånund Strømnes Lunde for the support in completing it.
