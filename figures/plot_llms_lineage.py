@@ -51,6 +51,16 @@ def main():
                    help="draw the release-ordered trajectory line (default on)")
     p.add_argument('--first', action=argparse.BooleanOptionalAction, default=True,
                    help="also render the earliest-model-only figure (default on)")
+    p.add_argument('--extra', nargs='*', default=[],
+                   help="extra model labels drawn for comparison but NOT joined into the trajectory "
+                        "(give each a --color so it stays off the time ramp)")
+    p.add_argument('--xlim', nargs=2, type=float, default=None, metavar=('MIN', 'MAX'),
+                   help="fixed x-axis limits (with --ylim: also a fixed canvas, no tight crop, so a "
+                        "series of figures share identical pixel dimensions, e.g. for slide builds)")
+    p.add_argument('--ylim', nargs=2, type=float, default=None, metavar=('MIN', 'MAX'),
+                   help="fixed y-axis limits (see --xlim)")
+    p.add_argument('--figsize', nargs=2, type=float, default=(11, 8.6), metavar=('W', 'H'),
+                   help="figure size in inches (default 11 8.6)")
     p.add_argument('--out', default=None, help="filename for the combined figure (default llms_<slug>_all.png)")
     p.add_argument('--title', default=None, help="title override for the combined figure")
     p.add_argument('--color', nargs='*', default=[],
@@ -70,6 +80,9 @@ def main():
     models = sorted([lab for lab in pool if lab in llm.index and rel.get(lab)], key=lambda lab: rel[lab])
     if not models:
         sys.exit(f'No models found for {args.lineage!r} with release dates.')
+    extras = [lab for lab in args.extra if lab in llm.index and lab not in models]
+    if missing_extra := [lab for lab in args.extra if lab not in llm.index]:
+        print(f'  (extra not found, skipped: {missing_extra})')
     if args.models:
         missing = [lab for lab in args.models if lab not in models]
         if missing:
@@ -80,12 +93,14 @@ def main():
     ramp = [lab for lab in models if lab not in overrides]
     color = {lab: plt.cm.viridis(t) for lab, t in zip(ramp, np.linspace(0.12, 0.78, len(ramp)))}
     color.update(overrides)
+    for lab in extras:
+        color.setdefault(lab, '#888888')
 
-    def render(subset, out, title, trajectory):
-        fig, ax = plt.subplots(figsize=(11, 8.6), dpi=200)
+    def render(subset, out, title, trajectory, extras=()):
+        fig, ax = plt.subplots(figsize=tuple(args.figsize), dpi=200)
         fig.patch.set_facecolor(base.SURFACE)
         handles, means = [], []
-        for lab in subset:
+        for lab in [*subset, *extras]:
             r = llm.loc[lab]
             col = color[lab]
             pts = np.array(r['pts']) if isinstance(r['pts'], list) else np.empty((0, 2))
@@ -95,7 +110,8 @@ def main():
                 ax.add_patch(Ellipse((r['x'], r['y']), 2 * r['ea'], 2 * r['eb'],
                                      angle=np.degrees(r['etheta']), facecolor=col, alpha=0.12,
                                      edgecolor=col, lw=1.5, zorder=5))
-            means.append((r['x'], r['y']))
+            if lab in subset:
+                means.append((r['x'], r['y']))
             short = lab.replace('Claude ', '')
             handles.append(Line2D([0], [0], marker='o', color='w', markerfacecolor=col,
                                   markeredgecolor='none', markersize=9, label=f'{short}  ({rel[lab][:7]})'))
@@ -106,7 +122,7 @@ def main():
             ax.annotate('', xy=means[-1], xytext=means[-2],
                         arrowprops=dict(arrowstyle='-|>', color=TRAJ_COLOR, lw=1.8), zorder=6)
 
-        for lab in subset:
+        for lab in [*subset, *extras]:
             r = llm.loc[lab]
             ax.scatter([r['x']], [r['y']], s=95, color=color[lab], edgecolors='white',
                        linewidths=1.2, zorder=7)
@@ -120,11 +136,17 @@ def main():
 
         base.draw_base_map(ax, extra_handles=handles, grey=True,
                            label_countries=['United States', 'China'], legend=args.legend)
+        if args.xlim:
+            ax.set_xlim(*args.xlim)
+        if args.ylim:
+            ax.set_ylim(*args.ylim)
         ax.set_title(title, fontsize=14, color=base.INK, pad=12)
         fig.tight_layout()
-        fig.savefig(FIG_DIR / out, dpi=base.DPI, facecolor=base.SURFACE, bbox_inches='tight')
+        fixed = bool(args.xlim and args.ylim)
+        fig.savefig(FIG_DIR / out, dpi=base.DPI, facecolor=base.SURFACE,
+                    bbox_inches=None if fixed else 'tight')
+        print(f'Wrote {FIG_DIR / out}  (xlim {np.round(ax.get_xlim(), 2)}, ylim {np.round(ax.get_ylim(), 2)})')
         plt.close(fig)
-        print(f'Wrote {FIG_DIR / out}')
 
     if args.first:
         first = models[0]
@@ -132,7 +154,7 @@ def main():
                f'{first} on the cultural map (all records + 80% ellipse)', trajectory=False)
     render(models, args.out or f'llms_{slug}_all.{base.FIG_EXT}',
            args.title or f'{args.lineage} over time (all records, 80% ellipses, release trajectory)',
-           trajectory=args.trajectory)
+           trajectory=args.trajectory, extras=extras)
 
 
 if __name__ == '__main__':
