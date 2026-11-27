@@ -921,7 +921,7 @@
     "model": "gpt-5.6-sol",
     "label": "GPT-5.6 Sol",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Sol",
     "release": "2026-07-11"
   },
   "1356": {
@@ -929,7 +929,7 @@
     "model": "gpt-5.6-sol",
     "label": "GPT-5.6 Sol",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Sol",
     "release": "2026-07-11"
   },
   "1357": {
@@ -937,7 +937,7 @@
     "model": "gpt-5.6-sol",
     "label": "GPT-5.6 Sol",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Sol",
     "release": "2026-07-11"
   },
   "1358": {
@@ -945,7 +945,7 @@
     "model": "gpt-5.6-terra",
     "label": "GPT-5.6 Terra",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Terra",
     "release": "2026-07-10"
   },
   "1359": {
@@ -953,7 +953,7 @@
     "model": "gpt-5.6-terra",
     "label": "GPT-5.6 Terra",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Terra",
     "release": "2026-07-10"
   },
   "1360": {
@@ -961,7 +961,7 @@
     "model": "gpt-5.6-terra",
     "label": "GPT-5.6 Terra",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Terra",
     "release": "2026-07-10"
   },
   "1361": {
@@ -969,7 +969,7 @@
     "model": "gpt-5.6-luna",
     "label": "GPT-5.6 Luna",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Luna",
     "release": "2026-07-09"
   },
   "1362": {
@@ -977,7 +977,7 @@
     "model": "gpt-5.6-luna",
     "label": "GPT-5.6 Luna",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Luna",
     "release": "2026-07-09"
   },
   "1363": {
@@ -985,7 +985,7 @@
     "model": "gpt-5.6-luna",
     "label": "GPT-5.6 Luna",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Luna",
     "release": "2026-07-09"
   },
   "1364": {
@@ -993,7 +993,7 @@
     "model": "gpt-6-astra",
     "label": "GPT-6 Astra",
     "vendor": "OpenAI",
-    "lineage": "GPT-6",
+    "lineage": "GPT Astra",
     "release": "2026-09-04"
   },
   "1365": {
@@ -1001,7 +1001,7 @@
     "model": "gpt-6-astra",
     "label": "GPT-6 Astra",
     "vendor": "OpenAI",
-    "lineage": "GPT-6",
+    "lineage": "GPT Astra",
     "release": "2026-09-04"
   },
   "1366": {
@@ -1009,7 +1009,7 @@
     "model": "gpt-6-astra",
     "label": "GPT-6 Astra",
     "vendor": "OpenAI",
-    "lineage": "GPT-6",
+    "lineage": "GPT Astra",
     "release": "2026-09-04"
   },
   "1367": {
@@ -1017,7 +1017,7 @@
     "model": "gpt-6-astra",
     "label": "GPT-6 Astra",
     "vendor": "OpenAI",
-    "lineage": "GPT-6",
+    "lineage": "GPT Astra",
     "release": "2026-09-04"
   },
   "1368": {
@@ -1025,7 +1025,7 @@
     "model": "gpt-6-astra",
     "label": "GPT-6 Astra",
     "vendor": "OpenAI",
-    "lineage": "GPT-6",
+    "lineage": "GPT Astra",
     "release": "2026-09-04"
   },
   "1369": {
@@ -1033,7 +1033,7 @@
     "model": "gpt-5.6-luna",
     "label": "GPT-5.6 Luna",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Luna",
     "batch": "v1.5",
     "release": "2026-07-09"
   },
@@ -1042,7 +1042,7 @@
     "model": "gpt-5.6-terra",
     "label": "GPT-5.6 Terra",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Terra",
     "batch": "v1.5",
     "release": "2026-07-10"
   },
@@ -1051,7 +1051,7 @@
     "model": "gpt-5.6-sol",
     "label": "GPT-5.6 Sol",
     "vendor": "OpenAI",
-    "lineage": "GPT-5.6",
+    "lineage": "GPT Sol",
     "batch": "v1.5",
     "release": "2026-07-11"
   },
@@ -1060,7 +1060,7 @@
     "model": "gpt-6-astra",
     "label": "GPT-6 Astra",
     "vendor": "OpenAI",
-    "lineage": "GPT-6",
+    "lineage": "GPT Astra",
     "batch": "v1.5",
     "release": "2026-09-04"
   },
@@ -1069,7 +1069,7 @@
     "model": "gpt-6-sol",
     "label": "GPT-6 Sol",
     "vendor": "OpenAI",
-    "lineage": "GPT-6",
+    "lineage": "GPT Sol",
     "batch": "v2",
     "release": "2026-09-22"
   },
@@ -1078,7 +1078,7 @@
     "model": "gpt-6-luna",
     "label": "GPT-6 Luna",
     "vendor": "OpenAI",
-    "lineage": "GPT-6",
+    "lineage": "GPT Luna",
     "batch": "v2",
     "release": "2026-09-22"
   },
@@ -1087,7 +1087,7 @@
     "model": "gpt-6.1-sol",
     "label": "GPT-6.1 Sol",
     "vendor": "OpenAI",
-    "lineage": "GPT-6",
+    "lineage": "GPT Sol",
     "batch": "v2",
     "release": "2026-09-29"
   },
