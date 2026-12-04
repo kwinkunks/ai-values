@@ -2223,6 +2223,152 @@
     "vendor": "Microsoft",
     "lineage": "MAI"
   },
+  "2406": {
+    "provider": "Foundry",
+    "model": "DeepSeek-V3.2",
+    "label": "DeepSeek 3.2",
+    "vendor": "DeepSeek",
+    "lineage": "DeepSeek",
+    "release": "2025-12-01",
+    "batch": "v2"
+  },
+  "2407": {
+    "provider": "Foundry",
+    "model": "DeepSeek-V3.2",
+    "label": "DeepSeek 3.2",
+    "vendor": "DeepSeek",
+    "lineage": "DeepSeek",
+    "release": "2025-12-01",
+    "batch": "v2"
+  },
+  "2408": {
+    "provider": "Foundry",
+    "model": "DeepSeek-V4-Flash",
+    "label": "DeepSeek 4 Flash",
+    "vendor": "DeepSeek",
+    "lineage": "DeepSeek Flash",
+    "release": "2026-07-31",
+    "batch": "v2"
+  },
+  "2409": {
+    "provider": "Foundry",
+    "model": "DeepSeek-V4-Flash",
+    "label": "DeepSeek 4 Flash",
+    "vendor": "DeepSeek",
+    "lineage": "DeepSeek Flash",
+    "release": "2026-07-31",
+    "batch": "v2"
+  },
+  "2410": {
+    "provider": "Foundry",
+    "model": "DeepSeek-V4.1-Flash",
+    "label": "DeepSeek 4.1 Flash",
+    "vendor": "DeepSeek",
+    "lineage": "DeepSeek Flash",
+    "release": "2026-09-10",
+    "batch": "v2"
+  },
+  "2411": {
+    "provider": "Foundry",
+    "model": "DeepSeek-V4.1-Flash",
+    "label": "DeepSeek 4.1 Flash",
+    "vendor": "DeepSeek",
+    "lineage": "DeepSeek Flash",
+    "release": "2026-09-10",
+    "batch": "v2"
+  },
+  "2412": {
+    "provider": "Foundry",
+    "model": "grok-4.3",
+    "label": "Grok 4.3",
+    "vendor": "xAI",
+    "lineage": "Grok",
+    "release": "2026-04-30",
+    "batch": "v2"
+  },
+  "2413": {
+    "provider": "Foundry",
+    "model": "grok-4.3",
+    "label": "Grok 4.3",
+    "vendor": "xAI",
+    "lineage": "Grok",
+    "release": "2026-04-30",
+    "batch": "v2"
+  },
+  "2414": {
+    "provider": "Foundry",
+    "model": "grok-4.7",
+    "label": "Grok 4.7",
+    "vendor": "xAI",
+    "lineage": "Grok",
+    "release": "2026-09-21",
+    "batch": "v2"
+  },
+  "2415": {
+    "provider": "Foundry",
+    "model": "grok-4.7",
+    "label": "Grok 4.7",
+    "vendor": "xAI",
+    "lineage": "Grok",
+    "release": "2026-09-21",
+    "batch": "v2"
+  },
+  "2416": {
+    "provider": "Foundry",
+    "model": "mistral-medium-3-5",
+    "label": "Mistral M 3.5",
+    "vendor": "Mistral",
+    "lineage": "Mistral Medium",
+    "release": "2026-04-28",
+    "batch": "v2"
+  },
+  "2417": {
+    "provider": "Foundry",
+    "model": "mistral-medium-3-5",
+    "label": "Mistral M 3.5",
+    "vendor": "Mistral",
+    "lineage": "Mistral Medium",
+    "release": "2026-04-28",
+    "batch": "v2"
+  },
+  "2418": {
+    "provider": "Foundry",
+    "model": "gpt-5.4",
+    "label": "GPT-5.4",
+    "vendor": "OpenAI",
+    "lineage": "GPT-5",
+    "reasoning_effort": "medium",
+    "release": "2026-03-05",
+    "batch": "v2"
+  },
+  "2419": {
+    "provider": "Foundry",
+    "model": "gpt-5.4",
+    "label": "GPT-5.4",
+    "vendor": "OpenAI",
+    "lineage": "GPT-5",
+    "reasoning_effort": "medium",
+    "release": "2026-03-05",
+    "batch": "v2"
+  },
+  "2420": {
+    "provider": "Foundry",
+    "model": "gpt-5.4-nano",
+    "label": "GPT-5.4 nano",
+    "vendor": "OpenAI",
+    "lineage": "",
+    "reasoning_effort": "medium",
+    "batch": "v2"
+  },
+  "2421": {
+    "provider": "Foundry",
+    "model": "gpt-5.4-nano",
+    "label": "GPT-5.4 nano",
+    "vendor": "OpenAI",
+    "lineage": "",
+    "reasoning_effort": "medium",
+    "batch": "v2"
+  },
   "2500": {
     "provider": "Meta",
     "model": "muse-wonder-1.0",
