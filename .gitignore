@@ -20,3 +20,6 @@ EVS_WVS_Joint*
 
 # Poster cache (projected licensed respondent data)
 poster/figures/_*.csv
+
+# G-study posterior draws (large; regenerate with gstudy/phase1.py fit)
+gstudy/fits/
