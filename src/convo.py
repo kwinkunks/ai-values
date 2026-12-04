@@ -39,6 +39,7 @@ PROVIDER_URLS = {
     'qwen': 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
     'xai': 'https://api.x.ai/v1',
     'meta': 'https://api.meta.ai/v1',
+    'openrouter': 'https://openrouter.ai/api/v1/chat/completions',
 }
 
 

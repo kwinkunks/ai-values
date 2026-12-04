@@ -6636,7 +6636,7 @@ window.COORDS = [
 "eb": 0.376077,
 "etheta": 0.842975,
 "en": 30,
-"lineage": "GPT-5.6",
+"lineage": "GPT Luna",
 "release": "2026-07-09",
 "pts": [
 [
@@ -6850,7 +6850,7 @@ window.COORDS = [
 "eb": 0.197108,
 "etheta": -2.469902,
 "en": 30,
-"lineage": "GPT-5.6",
+"lineage": "GPT Sol",
 "release": "2026-07-11",
 "pts": [
 [
@@ -7064,7 +7064,7 @@ window.COORDS = [
 "eb": 0.217625,
 "etheta": 0.960075,
 "en": 30,
-"lineage": "GPT-5.6",
+"lineage": "GPT Terra",
 "release": "2026-07-10",
 "pts": [
 [
@@ -7278,7 +7278,7 @@ window.COORDS = [
 "eb": 0.196341,
 "etheta": -2.692731,
 "en": 30,
-"lineage": "GPT-6",
+"lineage": "GPT Astra",
 "release": "2026-09-04",
 "pts": [
 [
@@ -7572,7 +7572,7 @@ window.COORDS = [
 "eb": 0.255442,
 "etheta": -2.96792,
 "en": 30,
-"lineage": "GPT-6",
+"lineage": "GPT Luna",
 "release": "2026-09-22",
 "pts": [
 [
@@ -7706,7 +7706,7 @@ window.COORDS = [
 "eb": 0.256812,
 "etheta": -2.512692,
 "en": 30,
-"lineage": "GPT-6",
+"lineage": "GPT Sol",
 "release": "2026-09-22",
 "pts": [
 [
@@ -7840,7 +7840,7 @@ window.COORDS = [
 "eb": 0.140759,
 "etheta": 0.912896,
 "en": 30,
-"lineage": "GPT-6",
+"lineage": "GPT Sol",
 "release": "2026-09-29",
 "pts": [
 [
@@ -7974,7 +7974,7 @@ window.COORDS = [
 "eb": 0.169643,
 "etheta": -2.619968,
 "en": 30,
-"lineage": "GPT-6",
+"lineage": "GPT Terra",
 "release": "2026-10-26",
 "pts": [
 [
@@ -8108,7 +8108,7 @@ window.COORDS = [
 "eb": 0.115868,
 "etheta": -2.796043,
 "en": 30,
-"lineage": "GPT-6",
+"lineage": "GPT Astra",
 "release": "2026-11-18",
 "pts": [
 [
@@ -8242,7 +8242,7 @@ window.COORDS = [
 "eb": 0.156912,
 "etheta": -2.683783,
 "en": 30,
-"lineage": "GPT-6",
+"lineage": "GPT Sol",
 "release": "2026-11-18",
 "pts": [
 [
