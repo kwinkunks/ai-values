@@ -2268,6 +2268,15 @@
     "release": "2026-07-09",
     "batch": "v2"
   },  
+  "2600": {
+    "provider": "OpenRouter",
+    "model": "amazon/ergo-1.0",
+    "label": "Amazon Ergo 1.0",
+    "vendor": "Amazon",
+    "lineage": "Amazon Ergo",
+    "release": "2026-12-01",
+    "batch": "v2"
+  },
   "20000": {
     "provider": "OpenAI",
     "model": "gpt-5.6-terra",
