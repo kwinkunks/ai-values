@@ -8,10 +8,10 @@ Variance across the 97 models of each part of the model effect (finite-populatio
 
 | Part | x | y |
 |---|---|---|
-| vendor | 9 [0, 20]% | 12 [1, 30]% |
-| lineage | 9 [0, 27]% | 5 [0, 15]% |
-| trend over time | 25 [12, 38]% | 13 [3, 27]% |
-| model-specific scatter | 58 [44, 72]% | 70 [51, 87]% |
+| vendor | 7 [0, 18]% | 9 [0, 24]% |
+| lineage | 10 [0, 27]% | 5 [0, 16]% |
+| trend over time | 23 [11, 37]% | 12 [3, 25]% |
+| model-specific scatter | 60 [47, 73]% | 73 [56, 89]% |
 
 ## How tidily each vendor's models sit on their lineage trends
 
@@ -19,22 +19,22 @@ Variance across the 97 models of each part of the model effect (finite-populatio
 
 | Vendor | models | scatter SD |
 |---|---|---|
-| Mistral | 5 | 0.73 [0.49, 0.97] |
-| Zhipu | 3 | 0.78 [0.53, 1.07] |
-| Google | 14 | 0.79 [0.62, 0.97] |
-| Anthropic | 18 | 0.80 [0.64, 0.98] |
-| Meta | 6 | 0.82 [0.59, 1.12] |
-| Moonshot | 1 | 0.90 [0.58, 1.39] |
-| Amazon | 1 | 0.90 [0.58, 1.38] |
-| Perplexity | 1 | 0.90 [0.58, 1.40] |
-| MiniMax | 2 | 0.91 [0.64, 1.32] |
-| DeepSeek | 2 | 0.92 [0.60, 1.39] |
-| OpenAI | 29 | 0.95 [0.80, 1.11] |
-| Qwen | 4 | 1.20 [0.80, 1.78] |
-| Microsoft | 4 | 1.37 [0.91, 2.15] |
-| xAI | 7 | 1.43 [0.99, 2.04] |
+| Mistral | 6 | 0.69 [0.44, 0.92] |
+| Zhipu | 3 | 0.78 [0.51, 1.09] |
+| Google | 14 | 0.79 [0.62, 0.99] |
+| Anthropic | 18 | 0.80 [0.63, 0.98] |
+| Meta | 6 | 0.83 [0.59, 1.12] |
+| Moonshot | 1 | 0.91 [0.56, 1.41] |
+| Perplexity | 1 | 0.91 [0.56, 1.42] |
+| Amazon | 1 | 0.92 [0.57, 1.45] |
+| MiniMax | 2 | 0.95 [0.66, 1.42] |
+| OpenAI | 30 | 0.96 [0.81, 1.14] |
+| DeepSeek | 5 | 1.02 [0.71, 1.43] |
+| Qwen | 4 | 1.21 [0.79, 1.81] |
+| xAI | 9 | 1.34 [0.99, 1.84] |
+| Microsoft | 4 | 1.41 [0.92, 2.16] |
 
-P(Anthropic scatter < OpenAI scatter) = 0.88; P(Anthropic < Google) = 0.39; P(Google < OpenAI) = 0.91.
+P(Anthropic scatter < OpenAI scatter) = 0.90; P(Anthropic < Google) = 0.43; P(Google < OpenAI) = 0.90.
 
 ## Drift over time, per lineage (3 or more dated models)
 
@@ -42,31 +42,33 @@ Slope = change in position per year of release date (partially pooled toward the
 
 | Lineage | models | x per year | y per year | distance: first → latest | P(latest closer) |
 |---|---|---|---|---|---|
-| Claude Opus (Claude Opus 4 → Claude Opus 5.5) | 7 | -1.15 [-1.76, -0.53] | -0.29 [-0.69, 0.10] | 2.33 → 0.21 (change -2.13 [-2.41, -1.84]) | 1.00 |
-| MS Copilot (MS Copilot (GPT-4) → MS Copilot (GPT-5.3)) | 3 | -0.74 [-1.32, -0.18] | 0.50 [-0.11, 1.19] | 3.88 → 2.57 (change -1.31 [-1.73, -0.90]) | 1.00 |
-| Gemini (Gemini 2 → Gemini 4 Neon) | 12 | -0.40 [-0.88, 0.06] | -0.04 [-0.31, 0.22] | 1.98 → 0.97 (change -1.02 [-1.55, -0.47]) | 1.00 |
-| Mistral Large (Mistral L 2 → Mistral L 4) | 3 | -0.35 [-0.92, 0.22] | -0.15 [-0.45, 0.20] | 2.10 → 1.30 (change -0.80 [-1.19, -0.41]) | 1.00 |
-| Claude Sonnet (Claude Sonnet 3.7 → Claude Sonnet 5.5) | 6 | -1.00 [-1.56, -0.42] | -0.25 [-0.62, 0.12] | 2.53 → 1.99 (change -0.55 [-0.84, -0.27]) | 1.00 |
-| Qwen (Qwen 3 → Qwen 3.7) | 4 | -0.13 [-0.91, 0.73] | 0.52 [-0.24, 1.70] | 2.03 → 1.89 (change -0.14 [-0.51, 0.22]) | 0.74 |
-| Muse Spark (Muse Spark 1.1 → Muse Spark 1.3) | 3 | -1.18 [-2.06, -0.43] | -0.02 [-0.50, 0.41] | 0.76 → 0.70 (change -0.06 [-0.53, 0.39]) | 0.57 |
-| Claude Fable (Claude Fable 5 → Claude Fable 5.2) | 3 | -1.22 [-1.96, -0.55] | -0.35 [-0.81, 0.07] | 0.63 → 0.78 (change 0.15 [-0.16, 0.45]) | 0.22 |
-| GLM (GLM 5 → GLM 5.3) | 3 | -0.39 [-1.24, 0.50] | 0.03 [-0.58, 0.63] | 1.23 → 1.72 (change 0.49 [-0.03, 1.00]) | 0.07 |
-| Grok (Grok 3 → Grok 4.6) | 6 | -0.22 [-0.86, 0.48] | 0.25 [-0.34, 0.96] | 1.33 → 2.25 (change 0.93 [0.47, 1.37]) | 0.00 |
-| GPT Sol (GPT-5.6 Sol → GPT-6.2 Sol) | 4 | -0.07 [-0.54, 0.48] | 0.30 [-0.05, 0.67] | 1.89 → 3.02 (change 1.13 [0.75, 1.51]) | 0.00 |
-| GPT-5 (GPT-5 → GPT-5.5) | 6 | -0.13 [-0.65, 0.43] | 0.26 [-0.15, 0.65] | 1.48 → 2.87 (change 1.39 [0.81, 1.96]) | 0.00 |
+| Claude Opus (Claude Opus 4 → Claude Opus 5.5) | 7 | -1.10 [-1.73, -0.52] | -0.30 [-0.68, 0.10] | 2.31 → 0.21 (change -2.10 [-2.39, -1.81]) | 1.00 |
+| MS Copilot (MS Copilot (GPT-4) → MS Copilot (GPT-5.3)) | 3 | -0.74 [-1.33, -0.20] | 0.47 [-0.16, 1.19] | 3.86 → 2.54 (change -1.32 [-1.74, -0.91]) | 1.00 |
+| Gemini (Gemini 2 → Gemini 4 Neon) | 12 | -0.41 [-0.85, 0.04] | -0.05 [-0.31, 0.22] | 1.97 → 0.95 (change -1.02 [-1.57, -0.46]) | 1.00 |
+| Mistral Large (Mistral L 2 → Mistral L 4) | 3 | -0.39 [-0.93, 0.15] | -0.16 [-0.44, 0.15] | 2.08 → 1.30 (change -0.78 [-1.17, -0.39]) | 1.00 |
+| Claude Sonnet (Claude Sonnet 3.7 → Claude Sonnet 5.5) | 6 | -0.97 [-1.53, -0.43] | -0.27 [-0.63, 0.10] | 2.50 → 1.99 (change -0.51 [-0.80, -0.22]) | 1.00 |
+| Qwen (Qwen 3 → Qwen 3.7) | 4 | -0.17 [-0.91, 0.66] | 0.48 [-0.27, 1.57] | 2.03 → 1.85 (change -0.18 [-0.54, 0.18]) | 0.78 |
+| Muse Spark (Muse Spark 1.1 → Muse Spark 1.3) | 3 | -1.12 [-1.98, -0.38] | -0.01 [-0.46, 0.41] | 0.76 → 0.70 (change -0.06 [-0.53, 0.40]) | 0.57 |
+| DeepSeek (DeepSeek 3 → DeepSeek 4) | 3 | -0.47 [-1.04, 0.11] | 0.03 [-0.49, 0.55] | 1.73 → 1.83 (change 0.10 [-0.28, 0.48]) | 0.34 |
+| Claude Fable (Claude Fable 5 → Claude Fable 5.2) | 3 | -1.18 [-1.93, -0.53] | -0.36 [-0.81, 0.05] | 0.63 → 0.78 (change 0.15 [-0.15, 0.45]) | 0.21 |
+| Grok (Grok 3 → Grok 4.7) | 8 | -0.38 [-0.97, 0.21] | 0.21 [-0.37, 0.86] | 1.29 → 1.55 (change 0.25 [-0.08, 0.58]) | 0.11 |
+| GLM (GLM 5 → GLM 5.3) | 3 | -0.39 [-1.19, 0.46] | 0.00 [-0.58, 0.59] | 1.21 → 1.68 (change 0.47 [-0.05, 0.99]) | 0.08 |
+| GPT Sol (GPT-5.6 Sol → GPT-6.2 Sol) | 4 | -0.08 [-0.55, 0.50] | 0.29 [-0.05, 0.64] | 1.87 → 3.02 (change 1.15 [0.77, 1.53]) | 0.00 |
+| GPT-5 (GPT-5 → GPT-5.5) | 6 | -0.16 [-0.68, 0.42] | 0.27 [-0.12, 0.64] | 1.44 → 2.83 (change 1.40 [0.82, 1.96]) | 0.00 |
 
 ## Mean slope per vendor (per year)
 
 | Vendor | x | y |
 |---|---|---|
-| Anthropic | -1.07 [-1.63, -0.50] | -0.25 [-0.63, 0.12] |
-| Google | -0.40 [-0.92, 0.13] | 0.01 [-0.31, 0.32] |
-| Meta | -1.02 [-1.74, -0.39] | 0.06 [-0.29, 0.39] |
-| Microsoft | -0.67 [-1.29, -0.08] | 0.40 [-0.14, 1.13] |
-| Mistral | -0.37 [-0.94, 0.23] | -0.08 [-0.42, 0.28] |
-| OpenAI | -0.15 [-0.52, 0.21] | 0.26 [-0.02, 0.54] |
-| Qwen | -0.22 [-0.92, 0.62] | 0.43 [-0.21, 1.54] |
-| Zhipu | -0.41 [-1.16, 0.42] | 0.05 [-0.50, 0.60] |
-| xAI | -0.30 [-0.92, 0.42] | 0.21 [-0.30, 0.88] |
+| Anthropic | -1.03 [-1.59, -0.49] | -0.28 [-0.64, 0.09] |
+| DeepSeek | -0.53 [-1.07, 0.01] | 0.02 [-0.47, 0.50] |
+| Google | -0.41 [-0.89, 0.10] | -0.01 [-0.33, 0.30] |
+| Meta | -0.95 [-1.64, -0.35] | 0.05 [-0.30, 0.41] |
+| Microsoft | -0.67 [-1.25, -0.14] | 0.39 [-0.17, 1.12] |
+| Mistral | -0.41 [-0.93, 0.12] | -0.10 [-0.41, 0.23] |
+| OpenAI | -0.18 [-0.54, 0.20] | 0.26 [-0.02, 0.53] |
+| Qwen | -0.26 [-0.90, 0.50] | 0.40 [-0.26, 1.48] |
+| Zhipu | -0.42 [-1.11, 0.35] | 0.02 [-0.52, 0.56] |
+| xAI | -0.43 [-1.01, 0.16] | 0.18 [-0.35, 0.82] |
 
-Overall mean slope: x -0.48 [-0.81, -0.10], y 0.14 [-0.12, 0.44] per year.
+Overall mean slope: x -0.50 [-0.81, -0.16], y 0.10 [-0.16, 0.41] per year.

@@ -52,7 +52,7 @@ def load():
     return df, meta, lv
 
 
-def fit(df, meta, lv, col, seed=1, draws=2000, tune=1500):
+def fit(df, meta, lv, col, seed=1, draws=3000, tune=2500):
     import pymc as pm, pytensor.tensor as pt, nutpie
     m, p, r, mp = (df[k].to_numpy() for k in ("m", "p", "r", "mp"))
     M, Pn, R, MP = (int(v.max()) + 1 for v in (m, p, r, mp))
