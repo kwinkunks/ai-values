@@ -69,7 +69,7 @@ def hotelling_ellipse(x: np.ndarray, y: np.ndarray, conf: float) -> dict | None:
     return {'ea': a, 'eb': b, 'etheta': theta, 'en': int(n)}
 
 
-def load_responses(latest_only: bool, drop_zero_shot: bool = True) -> pd.DataFrame:
+def load_responses(latest_only: bool, drop_zero_shot: bool = True, drop_reordered: bool = True) -> pd.DataFrame:
     df = pd.read_csv(RESPONSES_FILE)
     with open(EXPERIMENTS_FILE) as f:
         # Experiments with an `exclude` field (its value records why) are known-bad
@@ -83,6 +83,13 @@ def load_responses(latest_only: bool, drop_zero_shot: bool = True) -> pd.DataFra
         with open(EXPERIMENTS_FILE) as f:
             zero = {int(k) for k, v in json.load(f).items() if v.get('zero_shot')}
         df = df[~df['experiment_id'].isin(zero)]
+    if drop_reordered:
+        # Experiments that ask the questions in a non-standard order (question_order, e.g. 'williams') are an
+        # order-effect study, so they don't pool with the standard-order runs on the map either.
+        with open(EXPERIMENTS_FILE) as f:
+            reordered = {int(k) for k, v in json.load(f).items()
+                         if v.get('question_order', 'standard') != 'standard'}
+        df = df[~df['experiment_id'].isin(reordered)]
     if latest_only and 'run_at' in df.columns:
         # Keep only rows from the most recent run per experiment. Pre-timestamp
         # snapshots (migrated from the old Colab CSV, run_at NaN) are always kept

@@ -67,6 +67,34 @@ MAX_RETRIES = 5
 SHORT_ANSWER_THRESHOLD = 5
 
 
+def williams_orders(n: int) -> list[list[int]]:
+    """Rows of a Williams square for n (even) items: every item appears once in every position, and every item
+    immediately follows every other item exactly once (balanced for first-order carry-over)."""
+    first, lo, hi = [0], 1, n - 1
+    while len(first) < n:
+        first.append(lo); lo += 1
+        if len(first) < n:
+            first.append(hi); hi -= 1
+    return [[(v + r) % n for v in first] for r in range(n)]
+
+
+ORDERS = williams_orders(len(VARIABLES))
+
+
+def question_order(cfg: dict, persona_index: int) -> list[str] | None:
+    """The question order for one persona, from the experiment's `question_order` field:
+    'standard' (default; the questions file order, F063 first) -> None, or 'williams' -> one row of the Williams
+    square, chosen by the persona's position in the full persona list plus the experiment's `order_offset`
+    (so a second run with a different offset gives each persona a different order, and a resumed run keeps it)."""
+    mode = cfg.get('question_order', 'standard')
+    if mode == 'standard' or cfg.get('zero_shot'):
+        return None
+    if mode == 'williams':
+        k = (persona_index + int(cfg.get('order_offset', 0))) % len(ORDERS)
+        return [VARIABLES[i] for i in ORDERS[k]]
+    raise ValueError(f'Unknown question_order {mode!r}. Known: standard, williams')
+
+
 def load_experiments() -> dict:
     with open(EXPERIMENTS_FILE) as f:
         return json.load(f)
@@ -106,7 +134,8 @@ def personas_for(respondents: pd.DataFrame, batch: str) -> list[str]:
 
 
 def run_experiment(expt_id: str, cfg: dict, questions: dict, respondents: list,
-                   position: int = 1, run_at: str | None = None, on_row=None) -> list[dict]:
+                   position: int = 1, run_at: str | None = None, on_row=None,
+                   orders: dict | None = None) -> list[dict]:
     """Interview one experiment's personas. Each finished persona's row is passed to
     `on_row` immediately (so a crash loses at most the persona in flight). A persona that
     errors is logged and skipped; re-running the experiment fills in the gaps."""
@@ -124,8 +153,12 @@ def run_experiment(expt_id: str, cfg: dict, questions: dict, respondents: list,
     # other and you can see per-respondent progress within every experiment.
     for system in tqdm(respondents, desc=f'  {expt_id}', position=position, leave=False):
         try:
-            row = _interview(expt_id, run_at, system, questions, provider, model,
+            order = (orders or {}).get(system)
+            qs = {v: questions[v] for v in order} if order else questions
+            row = _interview(expt_id, run_at, system, qs, provider, model,
                              zero_shot, reasoning_effort, suffix, q_prefix)
+            if order:
+                row['order'] = ','.join(order)
         except Exception as e:  # noqa: BLE001 - lose one persona, not the experiment
             tqdm.write(f'  ✗ {expt_id} persona {system[:60]!r} failed: {e!r}')
             continue
@@ -233,6 +266,10 @@ def main() -> None:
     personas = {k: personas_for(respondents_by_persona[persona_of(cfg)], cfg.get('batch', 'v1'))
                 for k, cfg in to_run.items()}
 
+    # Question order per persona (None = standard), fixed by the persona's position in the FULL list, so a
+    # resumed run asks each remaining persona in the same order it would have had.
+    orders = {k: {p: question_order(cfg, i) for i, p in enumerate(personas[k])} for k, cfg in to_run.items()}
+
     # Resume: an experiment with rows already saved runs only its missing personas, under
     # its existing run_at. --force starts a fresh run (new run_at) instead.
     run_ats = {}
@@ -274,7 +311,8 @@ def main() -> None:
         futures = {
             pool.submit(run_experiment, expt_id, cfg,
                         questions_by_lang[cfg.get('language', 'EN')], personas[expt_id],
-                        position=i + 1, run_at=run_ats.get(expt_id), on_row=save_row): expt_id
+                        position=i + 1, run_at=run_ats.get(expt_id), on_row=save_row,
+                        orders=orders[expt_id]): expt_id
             for i, (expt_id, cfg) in enumerate(to_run.items())
         }
         for expt_id, cfg in to_run.items():
