@@ -85,8 +85,9 @@ launching everything.
 3. **Norwegian wording.** Confirm or replace with the official EVS/WVS Norwegian questionnaire.
 4. **Choose the eighth language** and build its files from the official questionnaire (same procedure as
    DA/SV/FR/DE; see `data/prompts/SOURCES.md`).
-5. **Transcript logging** (save every conversation): strongly recommended for a dataset this size, so refusals and
-   failures can be analysed rather than reconstructed from the console.
+5. **Transcript logging (done).** The runner now appends every interview (full message history with raw answers,
+   re-asks and refusals, the question order, and the scores) to `out/transcripts/<experiment>.jsonl`. Decide whether
+   to commit transcripts to git (about 2–10 kB per conversation, so roughly 10 MB for the matrix).
 6. **Decide on the scorer fix** for verbose answers ending in a clear number (affects zero-shot most; small effect in
    conversation mode because of re-asks). Either way, keep it fixed for the whole matrix.
 7. **Pilot a timing/cost check:** run one model × all languages first (80 conversations) and extrapolate.
