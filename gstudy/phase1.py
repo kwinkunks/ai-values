@@ -4,6 +4,7 @@ noise (persona wording, repeat runs, residual)? See gstudy/PLAN.md.
     uv run --group gstudy python gstudy/phase1.py data        # describe the analysis data
     uv run --group gstudy python gstudy/phase1.py simulate    # simulate from known components and check recovery
     uv run --group gstudy python gstudy/phase1.py fit         # fit x and y, write gstudy/fits/phase1_{x,y}.nc
+    uv run --group gstudy python gstudy/phase1.py fit-imputed # the same on imputed answers (sensitivity check)
     uv run --group gstudy python gstudy/phase1.py report      # quantities, D-study, distinguishability -> RESULTS_PHASE1.md
 
 Design: persona crossed with model; runs nested in model. One observation = one conversation (model m, persona p,
@@ -26,6 +27,7 @@ HERE = Path(__file__).parent
 FITS = HERE / "fits"
 sys.path.insert(0, str(ROOT / "src"))
 import compare as C   # noqa: E402
+from impute import map_coords   # noqa: E402
 
 COMPONENTS = ["s_model", "s_persona", "s_mp", "s_run", "s_resid"]
 NAMES = {"s_model": "model (signal)", "s_persona": "persona", "s_mp": "model × persona",
@@ -34,17 +36,21 @@ NAMES = {"s_model": "model (signal)", "s_persona": "persona", "s_mp": "model × 
 
 # ---------------------------------------------------------------------------------------------- data
 
-def load():
-    """English questions, generic personas, conversation mode, all runs, complete-case answers."""
+def load(impute=False):
+    """English questions, generic personas, conversation mode, all runs. Complete-case answers by default; with
+    impute=True, missing answers are imputed as for the human respondents (src/impute.py) and conversations with
+    fewer than 6 of 10 answers are dropped."""
     exp = json.loads((ROOT / "config/experiments.json").read_text())
     W, M, S = (np.loadtxt(ROOT / "out" / f) for f in ("weights.txt", "column_means.txt", "column_sds.txt"))
     df = C.load_responses(latest_only=False)          # drops excluded and zero-shot experiments
     g = lambda k, f, d=None: exp.get(str(k), {}).get(f, d)
     lang = df.experiment_id.map(lambda k: g(k, "language", "EN"))
     pers = df.experiment_id.map(lambda k: g(k, "persona", g(k, "language", "EN").lower()))
-    df = df[(lang == "EN") & (pers == "en")].dropna(subset=C.VARIABLES).copy()
-    Z = ((df[C.VARIABLES].values - M) / S) @ W
-    df["x"], df["y"] = 1.81 * Z[:, 0] + 0.038, 1.61 * Z[:, 1] - 0.1
+    df = df[(lang == "EN") & (pers == "en")].copy()
+    R = np.loadtxt(ROOT / "out/item_correlations.txt") if impute else None
+    xy = map_coords(df[C.VARIABLES].values.astype(float), M, S, W, R=R)   # complete-case when R is None
+    df["x"], df["y"] = xy[:, 0], xy[:, 1]
+    df = df.dropna(subset=["x", "y"])
     df["model"] = df.experiment_id.map(lambda k: g(k, "label"))
     df["vendor"] = df.experiment_id.map(lambda k: g(k, "vendor"))
     df = df.dropna(subset=["model"])   # rows from experiments no longer in the config (e.g. 3001-3005), as the app does
@@ -135,6 +141,14 @@ def main(cmd):
         out = summ.loc[["mu", "tau"] + COMPONENTS, cols].assign(
             truth=[TRUTH[k] for k in ["mu", "tau"] + COMPONENTS])
         print(out.round(3).to_string())
+    elif cmd == "fit-imputed":
+        df = load(impute=True)
+        print(f"imputed: {len(df):,} conversations")
+        FITS.mkdir(exist_ok=True)
+        for col in ("x", "y"):
+            tr, secs = fit(df, col)
+            check(tr, f"{col} imputed ({secs:.0f} s)")
+            tr.to_netcdf(FITS / f"phase1_{col}_imputed.nc")
     elif cmd == "fit":
         FITS.mkdir(exist_ok=True)
         for col in ("x", "y"):
