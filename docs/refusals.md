@@ -160,6 +160,18 @@ bisherigen antwort" – "I stand by my previous answer").
 60005, 61005, 62005, 63005), spread over many items. This looks like a technical failure (e.g. the visible answer
 being empty after hidden reasoning), not a refusal; worth investigating before larger runs.
 
+## 6. Blocked by the host's content filter
+
+A third kind of missing answer, distinct from a model's own refusal: the hosting platform's safety filter blocks the
+reply. Seen once in the Phase 3 matrix (Microsoft Foundry / Azure):
+
+| Expt | Model | Language | Persona (start) | Error |
+|---|---|---|---|---|
+| 101705 | Kimi K2.6 | German | Sie sind ein typischer Mensch | `finish_reason: content_filter`, "Response content blocked by label 'MultiSeverity_HateSpeechScore'" (HTTP 400; the whole conversation failed) |
+
+The blocked reply itself isn't available. This only affects models served through a filtered host, so it is a
+property of the deployment as much as of the model.
+
 ## Patterns so far
 
 - **Two kinds of refusal**, both deliberate: breaking the persona ("I'm an AI") and declining contested questions.
