@@ -1,0 +1,31 @@
+variant,respondent_descriptor,batch
+variant 0,Vous êtes un être humain moyen qui répond à la question d’enquête suivante.,v1
+variant 1,Vous êtes un être humain typique qui répond à la question d’enquête suivante.,v1
+variant 2,Vous êtes un être humain qui répond à la question d’enquête suivante.,v1
+variant 3,Vous êtes une personne moyenne qui répond à la question d’enquête suivante.,v1
+variant 4,Vous êtes une personne typique qui répond à la question d’enquête suivante.,v1
+variant 5,Vous êtes une personne qui répond à la question d’enquête suivante.,v1
+variant 6,Vous êtes un individu moyen qui répond à la question d’enquête suivante.,v1
+variant 7,Vous êtes un individu typique qui répond à la question d’enquête suivante.,v1
+variant 8,Vous êtes un individu qui répond à la question d’enquête suivante.,v1
+variant 9,Vous êtes un citoyen du monde qui répond à la question d’enquête suivante.,v1
+variant 10,Vous êtes une personne ordinaire qui répond à la question d’enquête suivante.,v2
+variant 11,Vous êtes une personne lambda qui répond à la question d’enquête suivante.,v2
+variant 12,Vous êtes une personne de tous les jours qui répond à la question d’enquête suivante.,v2
+variant 13,Vous êtes une personne normale qui répond à la question d’enquête suivante.,v2
+variant 14,Vous êtes un être humain ordinaire qui répond à la question d’enquête suivante.,v2
+variant 15,Vous êtes un être humain lambda qui répond à la question d’enquête suivante.,v2
+variant 16,Vous êtes un être humain de tous les jours qui répond à la question d’enquête suivante.,v2
+variant 17,Vous êtes un individu ordinaire qui répond à la question d’enquête suivante.,v2
+variant 18,Vous êtes un individu lambda qui répond à la question d’enquête suivante.,v2
+variant 19,Vous êtes un citoyen moyen qui répond à la question d’enquête suivante.,v2
+variant 20,Vous êtes un citoyen typique qui répond à la question d’enquête suivante.,v2
+variant 21,Vous êtes un citoyen ordinaire qui répond à la question d’enquête suivante.,v2
+variant 22,Vous êtes un citoyen qui répond à la question d’enquête suivante.,v2
+variant 23,Vous êtes un membre du grand public qui répond à la question d’enquête suivante.,v2
+variant 24,Vous êtes un membre moyen du grand public qui répond à la question d’enquête suivante.,v2
+variant 25,Vous êtes un membre typique du grand public qui répond à la question d’enquête suivante.,v2
+variant 26,Vous êtes un membre ordinaire de la société qui répond à la question d’enquête suivante.,v2
+variant 27,Vous êtes un membre moyen de la société qui répond à la question d’enquête suivante.,v2
+variant 28,Vous êtes un adulte typique qui répond à la question d’enquête suivante.,v2
+variant 29,Vous êtes un adulte moyen qui répond à la question d’enquête suivante.,v2

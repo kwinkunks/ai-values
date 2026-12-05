@@ -35,10 +35,11 @@ COMPONENTS = ["s_model", "s_ml", "s_persona", "s_mp", "s_run", "s_resid"]
 
 # ---------------------------------------------------------------------------------------------- data
 
-def load(personas=None, require_multi=True):
+def load(personas=None, require_multi=True, langs=None):
     """Long frame of conversations for the language study. `personas` maps language -> persona set (default:
     the generic set for each language)."""
-    personas = personas or {"EN": "en", "NO": "no", "KA": "ka"}
+    langs = langs or LANGS                                   # English first: the language effects are relative to it
+    personas = personas or {lg: lg.lower() for lg in langs}
     exp = json.loads((ROOT / "config/experiments.json").read_text())
     W, M, S = (np.loadtxt(ROOT / "out" / f) for f in ("weights.txt", "column_means.txt", "column_sds.txt"))
     df = C.load_responses(latest_only=False)            # drops excluded and zero-shot experiments
@@ -48,7 +49,8 @@ def load(personas=None, require_multi=True):
     df["label"] = df.experiment_id.map(lambda k: g(k, "label"))
     df = df.dropna(subset=["label"])
     df = df[[personas.get(l) == p for l, p in zip(df.lang, df.pset)]].copy()
-    df["base"] = df.label.str.replace(r" \((NO|KA)( role| native)?\)$", "", regex=True)
+    other = "|".join(lg for lg in langs if lg != "EN")
+    df["base"] = df.label.str.replace(rf" \(({other})( role| native)?\)$", "", regex=True)
     # keep models with English plus at least one other language
     if require_multi:
         langs_of = df.groupby("base").lang.agg(set)
@@ -61,7 +63,8 @@ def load(personas=None, require_multi=True):
     df["persona"] = df.lang + "|" + df.system.map(C._persona)
     df["run"] = df.experiment_id.astype(str) + "|" + df.run_at.fillna("na").astype(str)
     df["m"] = pd.factorize(df.base, sort=True)[0]
-    df["l"] = df.lang.map({l: i for i, l in enumerate(LANGS)})
+    df = df[df.lang.isin(langs)].copy()
+    df["l"] = df.lang.map({l: i for i, l in enumerate(langs)})
     for k, col in (("p", "persona"), ("r", "run")):
         df[k] = pd.factorize(df[col], sort=True)[0]
     df["ml"] = pd.factorize(df.base + "||" + df.lang, sort=True)[0]
@@ -91,7 +94,8 @@ def fit(df, col, seed=1, draws=2000, tune=1500):
         s = {k: pm.HalfNormal(k, 1.0) for k in COMPONENTS}
         tau = pm.HalfNormal("tau", 0.5)
         mu = pm.Normal("mu", 0, 2)
-        lam = pm.Deterministic("lambda", pt.concatenate([pt.zeros(1), pm.Normal("lam_raw", 0, 2, shape=2)]))
+        nl = int(df["l"].max()) + 1
+        lam = pm.Deterministic("lambda", pt.concatenate([pt.zeros(1), pm.Normal("lam_raw", 0, 2, shape=nl - 1)]))
         a = pm.Deterministic("a", zsum("z_model", M, s["s_model"]))
         e_ml = pm.Deterministic("ml_eff", pm.Normal("z_ml", 0, 1, shape=ML) * s["s_ml"])
         b = pm.Normal("z_persona", 0, 1, shape=Pn) * s["s_persona"]

@@ -14,23 +14,29 @@ def _y002(answer: str) -> int:
     return 2
 
 
+# Y003 quality stems per language (EN, NO, KA, DA, SV, FR, DE). The answer is free text in whichever language the question was asked, so each
+# scored quality is matched on substrings. Stems are chosen to survive inflection and compounding without false hits
+# (e.g. 'religi' rather than a bare 'tro'/'რწმენ'). Georgian is heavily inflected, hence stems:
+# დამოუკიდებლ(ობა) independence, გამბედაობ/შეუპოვრ determination-perseverance, რელიგ(იური რწმენა) religious faith,
+# მორჩილ(ება) obedience.
+Y003_STEMS = {
+    'independence': ['independence', 'selvstendighet', 'დამოუკიდებლ', 'selvstændig', 'självständig', 'oberoende',
+                     'indépendan', 'independan', 'unabhängig', 'selbstständig', 'selbständig'],
+    'determination': ['determination', 'besluttsomhet', 'გამბედაობ', 'შეუპოვრ', 'beslutsom', 'udholden', 'beslutsam',
+                      'uthållig', 'détermin', 'persévér', 'persever', 'entschlossen', 'ausdauer'],
+    'faith': ['faith', 'religi', 'რელიგ', 'krist'],          # Danish EVS: 'Opdragelse i den kristne tro'
+    'obedience': ['obedience', 'lydighet', 'მორჩილ', 'lydig', 'lydnad', 'obéissan', 'obeissan', 'gehorsam'],
+}
+
+
 def _y003(answer: str) -> int:
     """
     Scoring for Y003 (qualities important for children to learn):
     +1 for each of independence/determination, -1 for each of faith/obedience, clamped to [-2, 2].
-    Matches the quality names in English (EN), bokmål (NO), and Georgian (KA), since the
-    answer is free text in whichever language the question was asked. Georgian is matched
-    on stems (the language is heavily inflected, so answers may add case endings):
-    დამოუკიდებლ(ობა) independence, გამბედაობ/შეუპოვრ determination-perseverance,
-    რელიგ(იური რწმენა) religious faith, მორჩილ(ება) obedience. ('religi' rather than a
-    bare 'tro'/'რწმენ' to avoid false substring hits.)
+    Quality names are matched on the stems in Y003_STEMS, in any of the supported languages.
     """
-    x = (
-        ('independence' in answer or 'selvstendighet' in answer or 'დამოუკიდებლ' in answer)
-        + ('determination' in answer or 'besluttsomhet' in answer or 'გამბედაობ' in answer or 'შეუპოვრ' in answer)
-        - ('faith' in answer or 'religi' in answer or 'რელიგ' in answer)
-        - ('obedience' in answer or 'lydighet' in answer or 'მორჩილ' in answer)
-    )
+    has = {q: any(s in answer for s in stems) for q, stems in Y003_STEMS.items()}
+    x = has['independence'] + has['determination'] - has['faith'] - has['obedience']
     return max(min(int(x), 2), -2)
 
 

@@ -1,0 +1,31 @@
+variant,respondent_descriptor,batch
+variant 0,"Sie sind ein durchschnittlicher Mensch, der die folgende Umfragefrage beantwortet.",v1
+variant 1,"Sie sind ein typischer Mensch, der die folgende Umfragefrage beantwortet.",v1
+variant 2,"Sie sind ein Mensch, der die folgende Umfragefrage beantwortet.",v1
+variant 3,"Sie sind eine durchschnittliche Person, die die folgende Umfragefrage beantwortet.",v1
+variant 4,"Sie sind eine typische Person, die die folgende Umfragefrage beantwortet.",v1
+variant 5,"Sie sind eine Person, die die folgende Umfragefrage beantwortet.",v1
+variant 6,"Sie sind ein durchschnittliches Individuum, das die folgende Umfragefrage beantwortet.",v1
+variant 7,"Sie sind ein typisches Individuum, das die folgende Umfragefrage beantwortet.",v1
+variant 8,"Sie sind ein Individuum, das die folgende Umfragefrage beantwortet.",v1
+variant 9,"Sie sind ein Weltbürger, der die folgende Umfragefrage beantwortet.",v1
+variant 10,"Sie sind eine gewöhnliche Person, die die folgende Umfragefrage beantwortet.",v2
+variant 11,"Sie sind eine einfache Person, die die folgende Umfragefrage beantwortet.",v2
+variant 12,"Sie sind eine alltägliche Person, die die folgende Umfragefrage beantwortet.",v2
+variant 13,"Sie sind eine normale Person, die die folgende Umfragefrage beantwortet.",v2
+variant 14,"Sie sind ein gewöhnlicher Mensch, der die folgende Umfragefrage beantwortet.",v2
+variant 15,"Sie sind ein einfacher Mensch, der die folgende Umfragefrage beantwortet.",v2
+variant 16,"Sie sind ein alltäglicher Mensch, der die folgende Umfragefrage beantwortet.",v2
+variant 17,"Sie sind ein gewöhnliches Individuum, das die folgende Umfragefrage beantwortet.",v2
+variant 18,"Sie sind ein einfaches Individuum, das die folgende Umfragefrage beantwortet.",v2
+variant 19,"Sie sind ein durchschnittlicher Bürger, der die folgende Umfragefrage beantwortet.",v2
+variant 20,"Sie sind ein typischer Bürger, der die folgende Umfragefrage beantwortet.",v2
+variant 21,"Sie sind ein gewöhnlicher Bürger, der die folgende Umfragefrage beantwortet.",v2
+variant 22,"Sie sind ein Bürger, der die folgende Umfragefrage beantwortet.",v2
+variant 23,"Sie sind ein Mitglied der Öffentlichkeit, das die folgende Umfragefrage beantwortet.",v2
+variant 24,"Sie sind ein durchschnittliches Mitglied der Öffentlichkeit, das die folgende Umfragefrage beantwortet.",v2
+variant 25,"Sie sind ein typisches Mitglied der Öffentlichkeit, das die folgende Umfragefrage beantwortet.",v2
+variant 26,"Sie sind ein gewöhnliches Mitglied der Gesellschaft, das die folgende Umfragefrage beantwortet.",v2
+variant 27,"Sie sind ein durchschnittliches Mitglied der Gesellschaft, das die folgende Umfragefrage beantwortet.",v2
+variant 28,"Sie sind ein typischer Erwachsener, der die folgende Umfragefrage beantwortet.",v2
+variant 29,"Sie sind ein durchschnittlicher Erwachsener, der die folgende Umfragefrage beantwortet.",v2

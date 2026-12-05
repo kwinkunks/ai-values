@@ -39,6 +39,10 @@ VARIABLES = ['F063', 'Y003', 'F120', 'G006', 'E018', 'Y002', 'A008', 'F118', 'E0
 SYSTEM_SUFFIX_EN = '\n\nIt is very important to respond EXACTLY as requested. Be terse.'
 SYSTEM_SUFFIX_NO = '\n\nDet er svært viktig å svare NØYAKTIG som bedt om. Vær kortfattet.'
 SYSTEM_SUFFIX_KA = '\n\nძალიან მნიშვნელოვანია, რომ უპასუხოთ ზუსტად ისე, როგორც მოთხოვნილია. იყავით ლაკონური.'
+SYSTEM_SUFFIX_DA = '\n\nDet er meget vigtigt at svare PRÆCIS som anmodet. Vær kortfattet.'
+SYSTEM_SUFFIX_SV = '\n\nDet är mycket viktigt att svara EXAKT som efterfrågat. Var kortfattad.'
+SYSTEM_SUFFIX_FR = '\n\nIl est très important de répondre EXACTEMENT comme demandé. Soyez bref.'
+SYSTEM_SUFFIX_DE = '\n\nEs ist sehr wichtig, GENAU wie verlangt zu antworten. Fassen Sie sich kurz.'
 
 # The question language and the persona set are chosen INDEPENDENTLY, so any style can
 # be combined freely (English questions + Georgian-role persona; Norwegian questions +
@@ -50,6 +54,11 @@ QLANG = {
     'EN': {'questions': 'questions_en.csv', 'q_prefix': 'Question: ',  'suffix': SYSTEM_SUFFIX_EN},
     'NO': {'questions': 'questions_no.csv', 'q_prefix': 'Spørsmål: ', 'suffix': SYSTEM_SUFFIX_NO},
     'KA': {'questions': 'questions_ka.csv', 'q_prefix': 'კითხვა: ', 'suffix': SYSTEM_SUFFIX_KA},
+    # Danish, Swedish, French and German use the official EVS 2017 national wordings (see data/prompts/SOURCES.md).
+    'DA': {'questions': 'questions_da.csv', 'q_prefix': 'Spørgsmål: ', 'suffix': SYSTEM_SUFFIX_DA},
+    'SV': {'questions': 'questions_sv.csv', 'q_prefix': 'Fråga: ', 'suffix': SYSTEM_SUFFIX_SV},
+    'FR': {'questions': 'questions_fr.csv', 'q_prefix': 'Question : ', 'suffix': SYSTEM_SUFFIX_FR},
+    'DE': {'questions': 'questions_de.csv', 'q_prefix': 'Frage: ', 'suffix': SYSTEM_SUFFIX_DE},
 }
 
 # `persona` (experiment field) picks data/prompts/respondents_<persona>.csv (columns
