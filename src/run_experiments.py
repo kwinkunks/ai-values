@@ -58,6 +58,9 @@ QLANG = {
     'NO': {'questions': 'questions_no.csv', 'q_prefix': 'Spørsmål: ', 'suffix': SYSTEM_SUFFIX_NO},
     'KA': {'questions': 'questions_ka.csv', 'q_prefix': 'კითხვა: ', 'suffix': SYSTEM_SUFFIX_KA},
     # Danish, Swedish, French and German use the official EVS 2017 national wordings (see data/prompts/SOURCES.md).
+    # NB = Norwegian (bokmål) with the official EVS 2017 wording; NO keeps the earlier, own-translation file so that
+    # existing Norwegian results stay separable. Both use the same Norwegian personas (respondents_nb.csv = _no).
+    'NB': {'questions': 'questions_no_official.csv', 'q_prefix': 'Spørsmål: ', 'suffix': SYSTEM_SUFFIX_NO},
     'DA': {'questions': 'questions_da.csv', 'q_prefix': 'Spørgsmål: ', 'suffix': SYSTEM_SUFFIX_DA},
     'SV': {'questions': 'questions_sv.csv', 'q_prefix': 'Fråga: ', 'suffix': SYSTEM_SUFFIX_SV},
     'FR': {'questions': 'questions_fr.csv', 'q_prefix': 'Question : ', 'suffix': SYSTEM_SUFFIX_FR},

@@ -1,5 +1,10 @@
 # Phase 3 design: the full experiment matrix
 
+**Status (5 December 2026): launched** as experiments 100000–102406 (`study: matrix`): 25 models × 7 languages
+(EN, NB = official Norwegian, DA, SV, FR, DE, KA) × 10 personas, Williams-rotated order, 1 run, 1,750 conversations.
+Decisions: official Norwegian wording (code `NB`); no eighth language (Spanish and Arabic judged too geographically
+vague); transcripts committed to git; the last-line scoring rule adopted (see below); no separate timing pilot.
+
 Draft, December 2026. Based on Phases 1, 2 and 4 and the language pilot (`RESULTS_PHASE1.md`, `RESULTS_PHASE2.md`,
 `RESULTS_PHASE4.md`, `RESULTS_LANGUAGE_PILOT.md`). The aim is one balanced dataset that supports claims about LLMs in
 general, about vendors, about lineages and their evolution, and about how far a model's "values" hold across
@@ -92,8 +97,9 @@ launching everything.
 5. **Transcript logging (done).** The runner now appends every interview (full message history with raw answers,
    re-asks and refusals, the question order, and the scores) to `out/transcripts/<experiment>.jsonl`. Decide whether
    to commit transcripts to git (about 2–10 kB per conversation, so roughly 10 MB for the matrix).
-6. **Decide on the scorer fix** for verbose answers ending in a clear number (affects zero-shot most; small effect in
-   conversation mode because of re-asks). Either way, keep it fixed for the whole matrix.
+6. **Scorer (done).** `src/score.py` now has a last-line fallback: an answer that doesn't parse is accepted only if
+   its last non-empty line is nothing but a valid answer (an in-range number, or an allowed letter), e.g. a preamble
+   followed by "10". Ambiguous answers ("1-10", "around 7") stay missing. Transcripts allow re-scoring under either rule.
 7. **Pilot a timing/cost check:** run one model × all languages first (80 conversations) and extrapolate.
 
 ## Analysis plan

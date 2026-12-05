@@ -193,3 +193,10 @@ A165 and E025.
 (or `lydig`) match both files. Optionally, the shorter stems `selvstendig` and `besluttsom` would also catch
 inflected/adjectival forms ("selvstendig", "besluttsom"). Only the existing file's list contains
 "utholdenhet", so no stem for it is needed.
+
+## Language codes for Norwegian
+
+- `NO`: `questions_no.csv`, our own translation from English, used for all Norwegian runs before December 2026.
+- `NB`: `questions_no_official.csv`, the official EVS 2017 Norway wording (bokmål), used from the Phase 3 matrix on.
+  Its persona file `respondents_nb.csv` is an identical copy of `respondents_no.csv`, so both codes use the same
+  Norwegian personas.
