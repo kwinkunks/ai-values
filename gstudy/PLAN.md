@@ -163,3 +163,12 @@ The questionnaire is one conversation, so later answers may follow from earlier 
   Item-level analyses would need ordinal models.
 - Provider defaults (temperature, routing, silent model updates) can change over time; record run dates and
   treat findings about defaults as findings about defaults.
+
+## Phase 2 status (December 2026)
+
+Done on existing data: `gstudy/phase2.py`, `gstudy/report2.py`, results in `gstudy/RESULTS_PHASE2.md`.
+Main findings (9 models, wide intervals): the model × language component is as large as the language-general
+model component (about half the model signal is language-specific); asking in Norwegian or Georgian shifts every
+model by about 2 map units toward that country; an English-only measurement predicts a model's language-averaged
+position with G ≈ 0.45 (vs ≈ 0.95 for the English-only universe). Data gaps: GPT-5.6 Luna (KA) has no rows; MAI
+Thinking 1 (KA) has only 3 complete conversations (G006 and A008 mostly unparsed in Georgian).
