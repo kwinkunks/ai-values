@@ -11,6 +11,7 @@ import argparse
 import json
 import sys
 import threading
+import zlib
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -98,7 +99,8 @@ ORDERS = williams_orders(len(VARIABLES))
 
 def question_order(cfg: dict, persona_index: int) -> list[str] | None:
     """The question order for one persona, from the experiment's `question_order` field:
-    'standard' (default; the questions file order, F063 first) -> None, or 'williams' -> one row of the Williams
+    'standard' (default; the questions file order, F063 first) -> None; 'williams-random' (opt-in) -> see below; or
+    'williams' -> one row of the Williams
     square, chosen by the persona's position in the full persona list plus the experiment's `order_offset`
     (so a second run with a different offset gives each persona a different order, and a resumed run keeps it)."""
     mode = cfg.get('question_order', 'standard')
@@ -107,7 +109,16 @@ def question_order(cfg: dict, persona_index: int) -> list[str] | None:
     if mode == 'williams':
         k = (persona_index + int(cfg.get('order_offset', 0))) % len(ORDERS)
         return [VARIABLES[i] for i in ORDERS[k]]
-    raise ValueError(f'Unknown question_order {mode!r}. Known: standard, williams')
+    if mode == 'williams-random':
+        # Opt-in only (the default stays 'standard'). Personas get the Williams rows in a random but reproducible
+        # order, re-shuffled per experiment (seeded by `order_seed`, else by label, language and offset), so persona
+        # and order are independent across languages and runs while every block of 10 personas still uses each row
+        # once.
+        seed = cfg.get('order_seed', zlib.crc32(f"{cfg.get('label')}|{cfg.get('language', 'EN')}|"
+                                                f"{cfg.get('order_offset', 0)}".encode()))
+        perm = np.random.default_rng(int(seed)).permutation(len(ORDERS))
+        return [VARIABLES[i] for i in ORDERS[perm[persona_index % len(ORDERS)]]]
+    raise ValueError(f'Unknown question_order {mode!r}. Known: standard, williams, williams-random')
 
 
 def load_experiments() -> dict:
