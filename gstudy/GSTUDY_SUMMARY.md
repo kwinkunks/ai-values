@@ -45,6 +45,23 @@ depends on which languages are included. In the matrix, persona and question ord
 got order *i*), so they appear together as "prompt". Phase 4, where they were crossed, says a model's reaction to
 the **order** (SD 0.43 / 0.40) is much larger than its reaction to the **persona** (0.12 / 0.08).
 
+## Persona vs question order
+
+The matrix paired persona *i* with order *i*, so a follow-up crossed them (8 models × English and Norwegian × 10
+personas × 3 orders each; `RESULTS_ORDER_PERSONA.md`). It confirms Phase 4 in two languages:
+
+| | x: SD | y: SD |
+|---|---|---|
+| question order, all models alike | 0.11 | 0.19 |
+| model × order | **0.33** | **0.44** |
+| persona, all models alike | **0.40** | **0.30** |
+| model × persona | 0.23 | 0.20 |
+
+**Question order acts on each model differently; persona wording shifts all models alike.** A fixed question order
+therefore distorts comparisons *between* models (each model reacts to it in its own way), while persona wording mostly
+moves every model together (it matters for absolute positions, much less for comparisons). Rotating the order is the
+more important design choice for comparing models; varying personas matters less.
+
 ## Reliability
 
 How reliably a model's position is measured, by what we treat as noise:
@@ -105,5 +122,5 @@ Repeat runs add nothing (run SD ≈ 0.03 everywhere): asking again is just anoth
 
 ## Open issues
 
-- Persona and question order are paired in the matrix; a targeted experiment can separate them (proposed, not yet run).
+- Persona and question order are paired in the matrix; the follow-up above separates them for 8 models in two languages.
 - Matched-language country comparisons are not yet analysed.
