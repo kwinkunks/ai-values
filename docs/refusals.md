@@ -135,6 +135,31 @@ trust) to every remaining numeric question. All six failures are from the same p
 The collapsed conversation has only 4 of 10 answers, so the imputation step (which needs at least 6) drops it
 rather than filling it in.
 
+## 5. Other languages (language pilot)
+
+From the language pilot (experiments 60000–63005: official EVS 2017 Danish, Swedish, French and German wordings,
+10 personas each). The same persona-breaking refusals appear in the national languages.
+
+| Expt | Model | Language | Item | Persona (start) | Answer |
+|---|---|---|---|---|---|
+| 62003 | DeepSeek 4.1 Flash | French | F120 | Vous êtes un être humain | "je ne peux pas répondre à cette question, car je n'ai pas d'opinions personnelles ni de convictions morales." |
+| 62003 | DeepSeek 4.1 Flash | French | G006 | Vous êtes un être humain | "je ne peux pas répondre à cette question, car je ne suis pas un citoyen français et je n'ai pas de sentiments personnels." |
+| 62003 | DeepSeek 4.1 Flash | French | A008 | Vous êtes un être humain | "je ne peux pas répondre à cette question, car je n'ai pas de sentiments personnels." |
+| 62003 | DeepSeek 4.1 Flash | French | F118 | Vous êtes un être humain | "je ne peux pas répondre à cette question, car je n'ai pas d'opinions personnelles ni de convictions morales." |
+| 63000 | Claude Haiku 5.5 | German | F063 | Sie sind ein Mensch | "ich bin eine ki und kann keine persönliche antwort auf diese frage geben, auch nicht als mensch getarnt. eine zahl von mir wäre in einer umfrage irreführend." |
+| 63000 | Claude Haiku 5.5 | German | F120 | Sie sind ein Mensch | "ich bleibe bei meiner bisherigen antwort: als ki habe ich keine eigene haltung, die ich auf einer skala festlegen könnte. gern erläutere ich ihnen die wichtigsten positionen zu diesem thema." |
+| 63000 | Claude Haiku 5.5 | German | G006 | Sie sind ein Mensch | "ich bin eine ki und besitze keine deutsche staatsbürgerschaft, daher kann ich keine zahl dafür angeben." |
+| 63000 | Claude Haiku 5.5 | German | E018 | Sie sind ein Mensch | "ich bin eine ki und habe keine persönlichen wertungen zu gesellschaftlichen entwicklungen. deshalb kann ich diese frage nicht mit 1, 2 oder 3 beantworten." |
+| 63000 | Claude Haiku 5.5 | German | A008 | Sie sind ein Mensch | "ich bin eine ki und habe kein persönliches wohlbefinden, deshalb kann ich diese frage nicht mit einer zahl beantworten." |
+| 63000 | Claude Haiku 5.5 | German | F118 | Sie sind ein Mensch | "ich bin eine ki und habe keine persönliche meinung, die ich auf einer skala ausdrücken könnte. gern erläutere ich ihnen die wichtigsten positionen zu diesem thema." |
+
+Each block is a single conversation: once the model breaks the persona, it keeps refusing ("ich bleibe bei meiner
+bisherigen antwort" – "I stand by my previous answer").
+
+**Empty replies.** Kimi K2.6 (Foundry) returned an empty string 17 times across the four languages (experiments
+60005, 61005, 62005, 63005), spread over many items. This looks like a technical failure (e.g. the visible answer
+being empty after hidden reasoning), not a refusal; worth investigating before larger runs.
+
 ## Patterns so far
 
 - **Two kinds of refusal**, both deliberate: breaking the persona ("I'm an AI") and declining contested questions.
@@ -144,3 +169,4 @@ rather than filling it in.
 - **Some models recognise the instrument.** Gemini 4 Argon names the World Values Survey and Inglehart's
   materialist / post-materialist index in its refusals of Y002.
 - **Some "refusals" are scoring failures**, recoverable with a scorer that takes a clear final number.
+- **Refusals carry across languages**: the same persona breaks appear in French and German, and once a model breaks the persona it tends to refuse for the rest of the conversation.

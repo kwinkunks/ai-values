@@ -1,0 +1,97 @@
+# Phase 3 design: the full experiment matrix
+
+Draft, December 2026. Based on Phases 1, 2 and 4 and the language pilot (`RESULTS_PHASE1.md`, `RESULTS_PHASE2.md`,
+`RESULTS_PHASE4.md`, `RESULTS_LANGUAGE_PILOT.md`). The aim is one balanced dataset that supports claims about LLMs in
+general, about vendors, about lineages and their evolution, and about how far a model's "values" hold across
+languages, all with known reliability.
+
+## What the earlier phases tell us
+
+| Facet | Evidence | Design consequence |
+|---|---|---|
+| Repeat run | Run-to-run SD ≈ 0.03 (Phases 1, 2, 4; pilot) | **1 run.** Re-running adds nothing a new persona doesn't. |
+| Persona wording | Matters for a single conversation, but with languages in the universe, 10 → 30 personas raises G by only ~0.02 (Phase 2, pilot) | **10 personas per language** (the original `v1` set, translated). |
+| Question language | Model × language is about as large as the model effect (SD 0.5–0.6); only ~0.4–0.65 of the model signal holds across languages | **Many languages.** Reliability comes from languages, not personas. |
+| Question order | Order + model × order ≈ 15–23% of single-conversation variance; answers asked first ≈ zero-shot answers; the standard order moves positions (Phase 4) | **Rotate the order**, one Williams row per persona. With 10 personas and 10 Williams rows this is free and balances position within every model × language cell. |
+| Conversation vs zero-shot | Zero-shot shifts positions and raises refusals (Phase 4) | **Conversation mode only** in the matrix; zero-shot stays a separate study. |
+| Hosting | GPT-5.4 on OpenAI vs Foundry: y differed by 0.6 on 10 personas (p = 0.1), confounded with snapshot and date | Use one host per model in the matrix; note it. |
+
+**D-study** (pilot components, relative G of a model's language-averaged position, 1 run):
+
+| Languages | Personas per language | G (x / y) | Conversations per model |
+|---|---|---|---|
+| 5 | 10 | 0.82 / 0.88 | 50 |
+| 7 | 10 | 0.86 / 0.91 | 70 |
+| 8 | 10 | ≈ 0.87 / 0.92 | 80 |
+| 10 | 10 | 0.90 / 0.93 | 100 |
+| 7 | 30 | 0.88 / 0.92 | 210 |
+
+So **7–8 languages × 10 personas** reaches G ≈ 0.9 at 70–80 conversations per model. Phase 2's Norwegian/Georgian
+components (less of the signal language-general) would put G a few points lower; the matrix will pin this down.
+
+## Proposed matrix
+
+**Design:** model × language × persona (10, nested in language), 1 run, conversation mode, Williams-rotated
+question order with persona *i* ↔ Williams row *i* (`question_order: williams`, `order_offset: 0`). Fully crossed
+model × language, so every component (model, language, model × language, persona, model × persona, order,
+model × order, residual) is estimable, and the order facet comes for free.
+
+**Languages (8):**
+
+| Language | Status | Note |
+|---|---|---|
+| English | ready | Re-run under the rotated design, so it is comparable with the others. |
+| Norwegian | ready | Check whether `questions_no.csv` follows the official EVS/WVS Norwegian wording; if not, replace it as for DA/SV/FR/DE. |
+| Danish, Swedish, French, German | ready (official EVS 2017) | Pilot ran cleanly. |
+| Georgian | needs a fix first | Scoring of G006 / A008 failed for MAI Thinking 1 (Phase 2); fix before re-running. The only non-Western-European language so far. |
+| One more, outside Northern/Western Europe | to choose | Phase 2 recommends a language not tied to one country, e.g. **Spanish** (Spain + Latin America in the IVS) or **Arabic**; both have official WVS questionnaires. Spanish is the cheapest to validate. |
+
+If 8 is too many, drop to EN, NO, DA, SV, FR, DE + one non-European (G ≈ 0.86 / 0.91).
+
+**Models (about 22),** chosen so each research question has a contrast built in, all cheap and fast (no Google
+models, per decision):
+
+| Contrast | Models | Host |
+|---|---|---|
+| OpenAI lineage over time | GPT-5.6 Sol → GPT-6 Sol → GPT-6.1 Sol → GPT-6.2 Sol | Foundry (deployed) |
+| OpenAI size within a generation | GPT-5.4 nano / mini / GPT-5.4 | Foundry (deployed) |
+| OpenAI variants | GPT-6 Astra, GPT-6.2 Astra, GPT-6 Luna (optional) | Foundry (deployed) |
+| Anthropic lineage | Claude Sonnet 4.6 → 5 → 5.5; Claude Haiku 4.5 → 5.5 | Anthropic API |
+| Anthropic size | Haiku 5.5 / Sonnet 5.5 / Opus 5.5 | Anthropic API (Opus 5.5 is the only Opus: $4/$20 per M tokens) |
+| xAI lineage | Grok 4.3 → 4.7 | Foundry (deployed) |
+| DeepSeek lineage and size | DeepSeek 3.2; DeepSeek 4 Flash → 4.1 Flash | Foundry (deployed) |
+| Mistral size | Mistral Large 3, Mistral Medium 3.5 | Foundry (deployed) |
+| Other vendors | Kimi K2.6 (Moonshot), MAI Thinking 1 (Microsoft), Cohere Command A (new vendor; deploy) | Foundry |
+
+Retired Claude models (Sonnet 3.7, Opus 4, Sonnet 4, Sonnet 4.5) can't be re-run; their existing English data stays
+in the lineage analysis as standard-order data.
+
+**Size:** 22 models × 8 languages × 10 personas = **1,760 conversations** (about 18,000 questions, plus re-asks).
+
+**Cost (rough):** a conversation is about 10 short turns (≈ 5k input tokens in total, few visible output tokens),
+plus hidden reasoning for reasoning models, which dominates and is hard to predict. Cheap models (Haiku 5.5,
+nano/mini, Flash) cost cents per model; Sonnet 5.5 roughly $2–4 and Opus 5.5 roughly $4–8 for 80 conversations,
+depending on reasoning. Expect tens of dollars in total, not hundreds, but measure on the first few experiments before
+launching everything.
+
+## Before launching
+
+1. **Kimi K2.6 empty replies.** 17 empty answers in the pilot (Foundry). Check whether it needs a larger output limit or
+   different reasoning settings, or whether the visible text is empty after reasoning; fix or drop.
+2. **Georgian scoring.** Fix the G006 / A008 parsing failures seen with MAI Thinking 1.
+3. **Norwegian wording.** Confirm or replace with the official EVS/WVS Norwegian questionnaire.
+4. **Choose the eighth language** and build its files from the official questionnaire (same procedure as
+   DA/SV/FR/DE; see `data/prompts/SOURCES.md`).
+5. **Transcript logging** (save every conversation): strongly recommended for a dataset this size, so refusals and
+   failures can be analysed rather than reconstructed from the console.
+6. **Decide on the scorer fix** for verbose answers ending in a clear number (affects zero-shot most; small effect in
+   conversation mode because of re-asks). Either way, keep it fixed for the whole matrix.
+7. **Pilot a timing/cost check:** run one model × all languages first (80 conversations) and extrapolate.
+
+## Analysis plan
+
+Phase 2's model extended to the full matrix: y = μ + language + model + model × language + order + model × order
++ persona (within language) + model × persona + residual (per-model SD), per axis; plus the vendor / lineage / time
+decomposition of the model effect (as in `lineage.py`), now estimated on language-averaged universe scores. Report
+G and Φ with language in the universe, pairwise distinguishability, vendor scatter, lineage drift, and per-language
+shifts toward each country.
