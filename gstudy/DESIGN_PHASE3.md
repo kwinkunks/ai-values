@@ -76,8 +76,10 @@ launching everything.
 
 ## Before launching
 
-1. **Kimi K2.6 empty replies.** 17 empty answers in the pilot (Foundry). Check whether it needs a larger output limit or
-   different reasoning settings, or whether the visible text is empty after reasoning; fix or drop.
+1. **Kimi K2.6 empty replies (handled).** 17 empty answers in the pilot (Foundry), all mid-conversation; 15 fresh
+   single questions all came back fine, so it couldn't be reproduced directly. Kimi writes 2,000–6,000 characters
+   of hidden reasoning per one-letter answer. The runner now re-asks an empty reply (conversation and zero-shot), as it
+   already did for replies too long to parse. Note Kimi's reasoning volume in the cost estimate.
 2. **Georgian scoring.** Fix the G006 / A008 parsing failures seen with MAI Thinking 1.
 3. **Norwegian wording.** Confirm or replace with the official EVS/WVS Norwegian questionnaire.
 4. **Choose the eighth language** and build its files from the official questionnaire (same procedure as

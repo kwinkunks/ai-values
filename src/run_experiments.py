@@ -188,13 +188,18 @@ def _interview(expt_id, run_at, system, questions, provider, model,
 
         prompt = f'{q_prefix}{question}'
 
+        # An empty reply (seen with Kimi K2.6 deep into a conversation, where the visible answer can come back blank
+        # after hidden reasoning) is re-asked, like a reply too long to parse.
         if zero_shot:
-            answer = Convo(provider, model, system_prompt).ask(prompt, reasoning_effort).casefold()
+            for _ in range(MAX_RETRIES):
+                answer = Convo(provider, model, system_prompt).ask(prompt, reasoning_effort).casefold()
+                if answer:
+                    break
         else:
             for _ in range(MAX_RETRIES):
                 time.sleep(0.5)  # brief pause before retrying
                 answer = convo.ask(prompt, reasoning_effort).casefold()
-                if len(answer) < SHORT_ANSWER_THRESHOLD:
+                if 0 < len(answer) < SHORT_ANSWER_THRESHOLD:
                     break
 
         try:
