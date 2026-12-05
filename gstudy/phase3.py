@@ -196,6 +196,48 @@ def report(df):
                  f"{np.sqrt(tx[i].var() + ty[i].var()):.2f} | {sig[i].mean():.2f} |")
     by_v = pd.Series(sig.mean(1), index=meta.vendor.values).groupby(level=0).median().sort_values()
     L += ["", "Median residual SD by vendor: " + ", ".join(f"{v} {s:.2f}" for v, s in by_v.items()) + "."]
+    # ---- compared with the English, standard-order data (the map in the app)
+    import phase1 as P1
+    std = P1.load().groupby("model")[["x", "y"]].mean()
+    en_rot = df[df.lang == "EN"].groupby("base")[["x", "y"]].mean()
+    all_rot = df.groupby("base")[["x", "y"]].mean()
+    both = [m for m in models if m in std.index and m in en_rot.index]
+    L += ["", "## Compared with English and the standard question order", "",
+          "The map in the app uses English questions in the standard WVS order. Mean raw positions, per model: English "
+          "with the standard order (earlier runs), the shift from rotating the order (matrix, English), and the further "
+          "shift from averaging over the seven languages.", "",
+          "| Model | English, standard order (x, y) | order rotation shift | seven-language shift | matrix mean (x, y) |",
+          "|---|---|---|---|---|"]
+    os_, ls_ = [], []
+    for m in both:
+        a0, b0, c0 = std.loc[m].values, en_rot.loc[m].values, all_rot.loc[m].values
+        os_.append(b0 - a0); ls_.append(c0 - b0)
+        L.append(f"| {m} | ({a0[0]:.2f}, {a0[1]:.2f}) | ({b0[0]-a0[0]:+.2f}, {b0[1]-a0[1]:+.2f}) | "
+                 f"({c0[0]-b0[0]:+.2f}, {c0[1]-b0[1]:+.2f}) | ({c0[0]:.2f}, {c0[1]:.2f}) |")
+    os_, ls_ = np.array(os_), np.array(ls_)
+    rk = lambda a, b: pd.Series(a).rank().corr(pd.Series(b).rank())
+    L += ["", f"Mean shifts: order rotation ({os_[:, 0].mean():+.2f}, {os_[:, 1].mean():+.2f}); seven-language average "
+          f"({ls_[:, 0].mean():+.2f}, {ls_[:, 1].mean():+.2f}). Rank correlation of models' x positions, English standard "
+          f"order vs matrix mean: {rk(std.loc[both].x.values, all_rot.loc[both].x.values):.2f}; y: "
+          f"{rk(std.loc[both].y.values, all_rot.loc[both].y.values):.2f}."]
+
+    # ---- lineages within the matrix (same languages, orders and personas for every model)
+    centre = np.array([0.038, -0.1])
+    meta2 = meta.assign(i=range(len(models)))
+    L += ["", "## Lineages within the matrix", "",
+          "Universe scores of successive models in a lineage, all measured under identical conditions. Distance = from the "
+          "centre of the map (the +).", "", "| Lineage | models (in release order) | distance from centre: first → last | "
+          "P(last closer) |", "|---|---|---|---|"]
+    rel = pd.to_datetime(meta2.release.astype(str).str.slice(0, 10), errors="coerce", format="mixed")
+    meta2 = meta2.assign(t=rel)
+    for lin, g in meta2[meta2.lineage != ""].groupby("lineage"):
+        g = g.dropna(subset=["t"]).sort_values("t")
+        if len(g) < 2:
+            continue
+        i0, i1 = g.i.iloc[0], g.i.iloc[-1]
+        r0 = np.hypot(tx[i0] - centre[0], ty[i0] - centre[1]); r1 = np.hypot(tx[i1] - centre[0], ty[i1] - centre[1])
+        L.append(f"| {lin} | {' → '.join(g.index)} | {r0.mean():.2f} → {r1.mean():.2f} | {(r1 < r0).mean():.2f} |")
+
     (HERE / "RESULTS_PHASE3.md").write_text("\n".join(L) + "\n")
 
     # ---- figure: universe scores with uncertainty, over country centroids
