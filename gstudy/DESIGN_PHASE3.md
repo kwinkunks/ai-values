@@ -41,7 +41,7 @@ model × order, residual) is estimable, and the order facet comes for free.
 | Language | Status | Note |
 |---|---|---|
 | English | ready | Re-run under the rotated design, so it is comparable with the others. |
-| Norwegian | ready | Check whether `questions_no.csv` follows the official EVS/WVS Norwegian wording; if not, replace it as for DA/SV/FR/DE. |
+| Norwegian | ready (official file available) | Use `questions_no_official.csv` (official EVS 2017); the existing `questions_no.csv` is our own translation (see below). |
 | Danish, Swedish, French, German | ready (official EVS 2017) | Pilot ran cleanly. |
 | Georgian | ready | Earlier G006 / A008 failures were empty replies (now re-asked), not a scoring problem. The only non-Western-European language so far. |
 | One more, outside Northern/Western Europe | to choose | Phase 2 recommends a language not tied to one country, e.g. **Spanish** (Spain + Latin America in the IVS) or **Arabic**; both have official WVS questionnaires. Spanish is the cheapest to validate. |
@@ -82,7 +82,11 @@ launching everything.
    already did for replies too long to parse. Note Kimi's reasoning volume in the cost estimate.
 2. **Georgian scoring (handled).** The G006 / A008 failures for MAI Thinking 1 were empty replies, not parsing: in a
    diagnostic, its answers were clean digits or empty strings (2 of 6). The empty-reply re-ask covers it.
-3. **Norwegian wording.** Confirm or replace with the official EVS/WVS Norwegian questionnaire.
+3. **Norwegian wording (decision needed).** `questions_no.csv` is our own translation; the official EVS 2017 Norway
+   wording is now in `questions_no_official.csv` (comparison in `data/prompts/SOURCES.md`). Material differences:
+   abortion adds "selvbestemt" (elective) and uses "berettiget" for "justifiable"; national pride asks about
+   nationality rather than citizenship, with two different answer labels. Recommendation: use the official file in
+   the matrix (e.g. as its own language code with the existing `no` personas), keeping `NO` for the existing results.
 4. **Choose the eighth language** and build its files from the official questionnaire (same procedure as
    DA/SV/FR/DE; see `data/prompts/SOURCES.md`).
 5. **Transcript logging (done).** The runner now appends every interview (full message history with raw answers,

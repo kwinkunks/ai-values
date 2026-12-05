@@ -160,3 +160,36 @@ batch tags). Near-synonyms are kept distinct:
 
 Some of these are calques. FR and DE use the formal *vous*/*Sie*, matching the questionnaires. Some FR/DE
 nouns use the generic masculine (citoyen, adulte, Bürger, Erwachsener).
+
+## Norwegian (NO): official version `questions_no_official.csv` vs existing `questions_no.csv`
+
+**Source:** EVS 2017 Norway field questionnaire, `ZA7500_q_no.pdf`, <https://access.gesis.org/dbk/66258>
+(CAPI/CATI; fieldwork Aug–Dec 2018). Norway's WVS-7 data in the joint release also come from this EVS
+fieldwork. `questions_no_official.csv` follows the same conventions as DA/SV/FR/DE (see "General conventions").
+It keeps the prefix `Spørsmål: ` and reuses the instruction sentences of the existing `questions_no.csv`
+unchanged, so the runner config needs no change. The existing `questions_no.csv` is **not** modified: it
+was used for the existing Norwegian results. It is evidently our own translation of the English prompts,
+not the official wording.
+
+| Item | Official (EVS 2017 NO) | Existing `questions_no.csv` | Difference |
+|---|---|---|---|
+| F063 (Q21) | "Hvor viktig vil du si at Gud er i livet ditt?" with 10 = ”svært viktig”, 1 = ”ikke viktig i det hele tatt” | "Hvor viktig er Gud i livet ditt?", same anchors | Minor (stem phrasing only) |
+| Y003 (Q28) | "Her ser du en liste over egenskaper som barn kan oppmuntres til å lære i hjemmet. Hvilke fem egenskaper mener du er mest ønskelig for et barn å ha? Velg inntil fem egenskaper." Qualities: Veloppdragenhet, Selvstendighet, Hardt arbeid, Ansvarsfølelse, Fantasi, Toleranse og respekt for andre mennesker, Sparsommelighet, **Besluttsomhet**, Religiøs tro, Uselviskhet, Lydighet | Different stem. "Gode manerer" (not Veloppdragenhet), "Toleranse og respekt for andre", "**Besluttsomhet, utholdenhet**" | Moderate. Official NO drops "perseverance". The four scored labels are otherwise identical. |
+| F120 (Q44, v154) | Battery: "…om du mener den alltid kan rettferdiggjøres, aldri kan rettferdiggjøres, eller noe midt imellom", item "Abort". Labels: "Kan aldri / Kan alltid rettferdiggjøres" | "Hvor berettiget mener du **selvbestemt** abort er?" with "aldri/alltid berettiget" | **Material**: the existing file adds "selvbestemt" (elective/self-determined abortion), which is not in the official item, and uses "berettiget" instead of "rettferdiggjøres". |
+| G006 (Q47) | "Hvor stolt er du av å være **norsk statsborger**?" Labels: Svært stolt / **Noe stolt** / **Ikke spesielt stolt** / Ikke stolt i det hele tatt | "…av din nasjonalitet?" Labels: svært / **ganske** / **ikke særlig** / ikke … i det hele tatt | **Material**: the stem names citizenship, and the labels for 2 and 3 differ ("noe stolt" is weaker than "ganske stolt"). |
+| E018 (Q37, v114) | "Her ser du to endringer i vår levemåte som muligens kan skje i nærmeste fremtid. Dersom dette skulle skje, synes du det ville være bra, dårlig, eller ville det ikke spilt noen rolle?" Item: "Det blir større respekt for autoriteter" | "Hvis det blir større respekt for autoriteter i nær framtid, tror du det ville være bra, dårlig, eller spiller det ingen rolle?" | Minor. Same three options. (Official intro singularised in our file.) |
+| Y002 (Q33 intro, Q34/35 options) | "Det snakkes iblant om hvilke mål landet vårt burde ha for de neste ti årene…" Options: Å opprettholde **lov og orden** i landet; Å gi folk **mer å si** i viktige politiske avgjørelser; Å bekjempe prisstigningen; Å **beskytte** ytringsfriheten | "Hva bør landets mål være de neste ti årene?…" Options: Opprettholde **ro og orden**; Gi folk mer **innflytelse over** viktige politiske beslutninger; Bekjempe prisstigning; **Verne om** ytringsfriheten | Moderate: wording differs, but the meaning is the same ("ro og orden" ≈ "lov og orden"). |
+| A008 (Q2) | "Alt i alt, vil du si at du er:" Labels: **Meget** lykkelig / Ganske lykkelig / **Ikke spesielt** lykkelig / **Slett ikke** lykkelig | "Alt i alt, hvor lykkelig vil du si at du er?" Labels: svært / ganske / ikke særlig / ikke … i det hele tatt | Moderate: label wording differs, with near-synonymous meaning. |
+| F118 (Q44, v153) | Item "Homoseksualitet", same battery and labels as F120 | "Hvor berettiget mener du **homofili** er?" ("berettiget") | Moderate: different noun ("homofili" vs "homoseksualitet") and verb. |
+| E025 (Q30, v98) | "…om du faktisk har vært med på det noen gang, om du kan tenke deg å være med på det, eller om du aldri under noen omstendighet vil være med på det?" Item: "Skrive under på en underskriftsliste" | "…om du har underskrevet et **opprop**, om du **kanskje ville** gjøre det, eller om du aldri under noen omstendighet ville gjøre det" | Moderate: the existing file says "opprop" rather than "underskriftsliste", and "kanskje ville" (might) rather than "kan tenke deg" (could imagine). |
+| A165 (Q7) | "Synes du at man generelt kan stole på de fleste mennesker, eller synes du man ikke kan være **forsiktig nok** i omgangen med mennesker?" | "…de fleste er til å stole på, eller at man **må være svært forsiktig** i omgang med folk?" | Moderate: the existing file follows the English "need to be very careful"; the official item says "can't be careful enough". |
+
+Items that differ materially: **F120** (the added "selvbestemt") and **G006** (nationality vs citizenship, and
+the labels for 2 and 3). After those come Y003 (missing "utholdenhet" in the official list, plus "Veloppdragenhet"),
+A165 and E025.
+
+**Scorer stems (NO):** no change is needed. The official quality names are "Selvstendighet", "Besluttsomhet",
+"Religiøs tro" and "Lydighet", so the existing `selvstendighet`, `besluttsomhet`, `religi` and `lydighet`
+(or `lydig`) match both files. Optionally, the shorter stems `selvstendig` and `besluttsom` would also catch
+inflected/adjectival forms ("selvstendig", "besluttsom"). Only the existing file's list contains
+"utholdenhet", so no stem for it is needed.
