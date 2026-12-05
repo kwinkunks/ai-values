@@ -23,3 +23,6 @@ poster/figures/_*.csv
 
 # G-study posterior draws (large; regenerate with gstudy/phase1.py fit)
 gstudy/fits/
+
+# G-study figure cache (projected licensed respondent data)
+gstudy/figures/_*.csv
