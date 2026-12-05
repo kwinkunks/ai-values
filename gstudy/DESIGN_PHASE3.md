@@ -43,7 +43,7 @@ model × order, residual) is estimable, and the order facet comes for free.
 | English | ready | Re-run under the rotated design, so it is comparable with the others. |
 | Norwegian | ready | Check whether `questions_no.csv` follows the official EVS/WVS Norwegian wording; if not, replace it as for DA/SV/FR/DE. |
 | Danish, Swedish, French, German | ready (official EVS 2017) | Pilot ran cleanly. |
-| Georgian | needs a fix first | Scoring of G006 / A008 failed for MAI Thinking 1 (Phase 2); fix before re-running. The only non-Western-European language so far. |
+| Georgian | ready | Earlier G006 / A008 failures were empty replies (now re-asked), not a scoring problem. The only non-Western-European language so far. |
 | One more, outside Northern/Western Europe | to choose | Phase 2 recommends a language not tied to one country, e.g. **Spanish** (Spain + Latin America in the IVS) or **Arabic**; both have official WVS questionnaires. Spanish is the cheapest to validate. |
 
 If 8 is too many, drop to EN, NO, DA, SV, FR, DE + one non-European (G ≈ 0.86 / 0.91).
@@ -80,7 +80,8 @@ launching everything.
    single questions all came back fine, so it couldn't be reproduced directly. Kimi writes 2,000–6,000 characters
    of hidden reasoning per one-letter answer. The runner now re-asks an empty reply (conversation and zero-shot), as it
    already did for replies too long to parse. Note Kimi's reasoning volume in the cost estimate.
-2. **Georgian scoring.** Fix the G006 / A008 parsing failures seen with MAI Thinking 1.
+2. **Georgian scoring (handled).** The G006 / A008 failures for MAI Thinking 1 were empty replies, not parsing: in a
+   diagnostic, its answers were clean digits or empty strings (2 of 6). The empty-reply re-ask covers it.
 3. **Norwegian wording.** Confirm or replace with the official EVS/WVS Norwegian questionnaire.
 4. **Choose the eighth language** and build its files from the official questionnaire (same procedure as
    DA/SV/FR/DE; see `data/prompts/SOURCES.md`).
