@@ -109,3 +109,14 @@ Phase 2's model extended to the full matrix: y = μ + language + model + model �
 decomposition of the model effect (as in `lineage.py`), now estimated on language-averaged universe scores. Report
 G and Φ with language in the universe, pairwise distinguishability, vendor scatter, lineage drift, and per-language
 shifts toward each country.
+
+## Lesson from the matrix (found during the run)
+
+Persona *i* got Williams order *i* in every language (`order_offset: 0`), so question order is aliased with the
+persona's cross-language identity, and with 1 run each model × language × persona cell has a single conversation.
+Model positions, model × language and reliability are unaffected (every cell still has all 10 orders, balanced),
+and order effects were measured separately in Phase 4. But the analysis can only estimate a combined *prompt
+variant* (persona + its order), and because the same variants recur in every language, a model's reaction to a
+variant (SD ≈ 0.33 in the interim fit) doesn't average out as languages are added. **For future rounds:** vary the
+pairing by language (e.g. `order_offset` = language index), so persona and order separate and model × variant error
+shrinks with languages too.
