@@ -4,7 +4,7 @@ noise (persona wording, repeat runs, residual)? See gstudy/PLAN.md.
     uv run --group gstudy python gstudy/phase1.py data        # describe the analysis data
     uv run --group gstudy python gstudy/phase1.py simulate    # simulate from known components and check recovery
     uv run --group gstudy python gstudy/phase1.py fit         # fit x and y, write gstudy/fits/phase1_{x,y}.nc
-    uv run --group gstudy python gstudy/phase1.py fit-imputed # the same on imputed answers (sensitivity check)
+    uv run --group gstudy python gstudy/phase1.py fit-complete-case  # the same without imputation (sensitivity check)
     uv run --group gstudy python gstudy/phase1.py report      # quantities, D-study, distinguishability -> RESULTS_PHASE1.md
 
 Design: persona crossed with model; runs nested in model. One observation = one conversation (model m, persona p,
@@ -36,10 +36,10 @@ NAMES = {"s_model": "model (signal)", "s_persona": "persona", "s_mp": "model × 
 
 # ---------------------------------------------------------------------------------------------- data
 
-def load(impute=False):
-    """English questions, generic personas, conversation mode, all runs. Complete-case answers by default; with
-    impute=True, missing answers are imputed as for the human respondents (src/impute.py) and conversations with
-    fewer than 6 of 10 answers are dropped."""
+def load(impute=True):
+    """English questions, generic personas, conversation mode, all runs. Missing answers are imputed as for the
+    human respondents (src/impute.py) and conversations with fewer than 6 of 10 answers are dropped; impute=False
+    gives complete-case."""
     exp = json.loads((ROOT / "config/experiments.json").read_text())
     W, M, S = (np.loadtxt(ROOT / "out" / f) for f in ("weights.txt", "column_means.txt", "column_sds.txt"))
     df = C.load_responses(latest_only=False)          # drops excluded and zero-shot experiments
@@ -141,14 +141,14 @@ def main(cmd):
         out = summ.loc[["mu", "tau"] + COMPONENTS, cols].assign(
             truth=[TRUTH[k] for k in ["mu", "tau"] + COMPONENTS])
         print(out.round(3).to_string())
-    elif cmd == "fit-imputed":
-        df = load(impute=True)
-        print(f"imputed: {len(df):,} conversations")
+    elif cmd == "fit-complete-case":
+        df = load(impute=False)
+        print(f"complete-case: {len(df):,} conversations")
         FITS.mkdir(exist_ok=True)
         for col in ("x", "y"):
             tr, secs = fit(df, col)
-            check(tr, f"{col} imputed ({secs:.0f} s)")
-            tr.to_netcdf(FITS / f"phase1_{col}_imputed.nc")
+            check(tr, f"{col} complete-case ({secs:.0f} s)")
+            tr.to_netcdf(FITS / f"phase1_{col}_complete_case.nc")
     elif cmd == "fit":
         FITS.mkdir(exist_ok=True)
         for col in ("x", "y"):

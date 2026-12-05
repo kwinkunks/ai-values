@@ -10,7 +10,7 @@ Usage:
   python src/compare.py --out coords.csv # write to file instead of stdout
   python src/compare.py --llm-only       # skip country centroids
   python src/compare.py --language NO --out out/coords_no.js  # Norwegian-run results
-  python src/compare.py --impute         # impute missing answers instead of dropping the row
+  python src/compare.py --complete-case  # drop conversations with any missing answer instead of imputing
 """
 import argparse
 import json
@@ -107,7 +107,7 @@ def load_country_centroids() -> pd.DataFrame:
 
 def compute_llm_coordinates(df: pd.DataFrame, experiments: dict, weights, means, sds,
                             conf: float = 0.80, item_corr: np.ndarray = None,
-                            min_observed: int = MIN_OBSERVED) -> pd.DataFrame:
+                            min_observed: int = MIN_OBSERVED, impute: bool = True) -> pd.DataFrame:
     # `label` is the curated display name (unique per config, incl. effort suffix
     # where needed); `vendor` is the model's true origin, used as the plot region
     # so points colour by vendor. Runs sharing a label are averaged into one point.
@@ -119,9 +119,13 @@ def compute_llm_coordinates(df: pd.DataFrame, experiments: dict, weights, means,
     df['region'] = ids.map(vendor_map)
     df = df.dropna(subset=['country'])
 
-    # Complete-case unless item_corr is given, in which case missing answers (refusals,
-    # unparseable replies) are imputed exactly as for human respondents in
-    # compute_weights.py; either way rows that can't be positioned are dropped.
+    # Missing answers (refusals, unparseable replies) are imputed exactly as for the human respondents behind the
+    # country centroids (src/impute.py, using the item correlations saved by compute_weights.py); conversations with
+    # fewer than `min_observed` answers are dropped. impute=False gives complete-case (any missing answer drops it).
+    if impute and item_corr is None:
+        item_corr = np.loadtxt(CORR_FILE)
+    if not impute:
+        item_corr = None
     xy = map_coords(df[VARIABLES].values.astype(float), means, sds, weights,
                     R=item_corr, min_observed=min_observed)
     df['x'], df['y'] = xy[:, 0], xy[:, 1]
@@ -176,14 +180,14 @@ def main() -> None:
                         help="Only include experiments using this persona set, per their config "
                              "`persona` field (default: the generic set for --language, i.e. "
                              "language.lower(); pass e.g. en_no_role for a role condition)")
-    parser.add_argument('--impute', action='store_true',
-                        help='Impute missing answers (see src/impute.py) instead of dropping the row')
+    parser.add_argument('--complete-case', action='store_true',
+                        help='Drop conversations with any missing answer instead of imputing (see src/impute.py)')
     parser.add_argument('--min-observed', type=int, default=MIN_OBSERVED, metavar='K',
-                        help=f'With --impute, drop rows with fewer than K answers (default: {MIN_OBSERVED})')
+                        help=f'Drop conversations with fewer than K answers (default: {MIN_OBSERVED})')
     args = parser.parse_args()
 
     required = [EXPERIMENTS_FILE, RESPONSES_FILE, WEIGHTS_FILE, MEANS_FILE, SDS_FILE]
-    if args.impute:
+    if not args.complete_case:
         required.append(CORR_FILE)
     if not args.llm_only:
         required.append(CENTROIDS_FILE)
@@ -212,9 +216,8 @@ def main() -> None:
     df = df[(ids.map(lang_map).fillna('EN') == args.language)
             & (ids.map(persona_map).fillna('en') == persona)]
 
-    item_corr = np.loadtxt(CORR_FILE) if args.impute else None
     llm_coords = compute_llm_coordinates(df, experiments, weights, means, sds, conf=args.conf,
-                                         item_corr=item_corr, min_observed=args.min_observed)
+                                         min_observed=args.min_observed, impute=not args.complete_case)
 
     if args.llm_only:
         combined = llm_coords

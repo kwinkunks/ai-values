@@ -26,7 +26,8 @@ ROOT = Path(__file__).parents[1]
 HERE = Path(__file__).parent
 FITS = HERE / "fits"
 sys.path.insert(0, str(ROOT / "src"))
-import compare as C   # noqa: E402
+import compare as C
+from impute import map_coords   # noqa: E402
 
 LANGS = ["EN", "NO", "KA"]
 COMPONENTS = ["s_model", "s_ml", "s_persona", "s_mp", "s_run", "s_resid"]
@@ -45,7 +46,7 @@ def load(personas=None, require_multi=True):
     df["lang"] = df.experiment_id.map(lambda k: g(k, "language", "EN"))
     df["pset"] = df.experiment_id.map(lambda k: g(k, "persona", g(k, "language", "EN").lower()))
     df["label"] = df.experiment_id.map(lambda k: g(k, "label"))
-    df = df.dropna(subset=["label"] + C.VARIABLES)
+    df = df.dropna(subset=["label"])
     df = df[[personas.get(l) == p for l, p in zip(df.lang, df.pset)]].copy()
     df["base"] = df.label.str.replace(r" \((NO|KA)( role| native)?\)$", "", regex=True)
     # keep models with English plus at least one other language
@@ -53,8 +54,10 @@ def load(personas=None, require_multi=True):
         langs_of = df.groupby("base").lang.agg(set)
         keep = langs_of[langs_of.map(lambda s: "EN" in s and len(s) > 1)].index
         df = df[df.base.isin(keep)].copy()
-    Z = ((df[C.VARIABLES].values - M) / S) @ W
-    df["x"], df["y"] = 1.81 * Z[:, 0] + 0.038, 1.61 * Z[:, 1] - 0.1
+    # missing answers imputed as for the human respondents; < 6 of 10 answers -> dropped (src/impute.py)
+    xy = map_coords(df[C.VARIABLES].values.astype(float), M, S, W, R=np.loadtxt(ROOT / "out/item_correlations.txt"))
+    df["x"], df["y"] = xy[:, 0], xy[:, 1]
+    df = df.dropna(subset=["x", "y"])
     df["persona"] = df.lang + "|" + df.system.map(C._persona)
     df["run"] = df.experiment_id.astype(str) + "|" + df.run_at.fillna("na").astype(str)
     df["m"] = pd.factorize(df.base, sort=True)[0]
