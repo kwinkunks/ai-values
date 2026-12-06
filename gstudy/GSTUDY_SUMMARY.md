@@ -88,6 +88,12 @@ What holds up across all three designs:
 - **One fixed order limits how well similar models can be compared.** For these 6 models in English, a single order
   with 10 personas gives G = 0.53 / 0.38; 10 orders × 10 personas give 0.83 / 0.75.
 
+**Which persona words matter.** On x the personas fall into two groups for every model: "an average / a typical
+person, individual, human being" sit toward survival, while plain "a person", "an individual", "a human being" and
+"a world citizen" sit 1–1.5 map units toward self-expression (`figures/fig_persona_vs_order.png`). So the words
+"average" and "typical" themselves pull models toward survival, a large effect shared by all six models. On y,
+"a world citizen" stands out toward secular.
+
 ### Order effects in map units
 
 Shift of the 6 models' positions from their 10-order average, per order (each order is a different full sequence,
