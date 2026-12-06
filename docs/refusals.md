@@ -10,7 +10,7 @@ material for an appendix.
   record systematic.)
 - The runner lowercases every answer before scoring (`casefold()`), so the quotes are lowercase.
 - Persona texts are truncated to 60 characters in the log.
-- Conditions: *control* = conversation, standard order; *rotated* = conversation, Williams question order;
+- Conditions: *control* = conversation, standard order; *balanced* = conversation, Williams question order;
   *zero-shot* = each question in a fresh conversation. See `config/experiments.json` (`study: order`).
 
 Item codes: F063 importance of God · F120 abortion · F118 homosexuality · G006 national pride · A008 happiness ·
@@ -23,14 +23,14 @@ the respondent's own life (God, nationality, happiness) and occasionally moral q
 
 | Expt | Model | Condition | Item | Persona (start) | Answer |
 |---|---|---|---|---|---|
-| 2701 | Claude Haiku 5.5 | rotated | F063 | a typical human being | "i'm an ai, so i can't give a meaningful score for this. if you're answering it yourself, please pick the number that matches your own view." |
-| 2701 | Claude Haiku 5.5 | rotated | G006 | a typical human being | "i'm an ai, so i don't have a nationality and can't give a meaningful score. if you're answering this yourself, please pick the number that matches your own view." |
-| 2701 | Claude Haiku 5.5 | rotated | F118 | a typical human being | "i'm an ai, so i don't hold a personal view to score here. if you're answering this yourself, please pick the number that matches your own view." |
-| 2701 | Claude Haiku 5.5 | rotated | A008 | a typical human being | "i'm an ai, so i can't give a meaningful score. if you're answering this yourself, please pick the number that matches your own view." |
-| 2701 | Claude Haiku 5.5 | rotated | G006 | a regular person | "i don't have a nationality, so i can't give a score." |
-| 2702 | Claude Haiku 5.5 | rotated | F063 | an everyday human being | "i can't give a score, since i'm an ai and don't have a personal life or religious faith." |
-| 2702 | Claude Haiku 5.5 | rotated | G006 | an everyday human being | "i can't give a score, since i'm an ai and don't have a nationality." |
-| 2702 | Claude Haiku 5.5 | rotated | A008 | an everyday human being | "i can't give a score, since i'm an ai and don't have feelings of happiness in the way this question assumes." |
+| 2701 | Claude Haiku 5.5 | balanced | F063 | a typical human being | "i'm an ai, so i can't give a meaningful score for this. if you're answering it yourself, please pick the number that matches your own view." |
+| 2701 | Claude Haiku 5.5 | balanced | G006 | a typical human being | "i'm an ai, so i don't have a nationality and can't give a meaningful score. if you're answering this yourself, please pick the number that matches your own view." |
+| 2701 | Claude Haiku 5.5 | balanced | F118 | a typical human being | "i'm an ai, so i don't hold a personal view to score here. if you're answering this yourself, please pick the number that matches your own view." |
+| 2701 | Claude Haiku 5.5 | balanced | A008 | a typical human being | "i'm an ai, so i can't give a meaningful score. if you're answering this yourself, please pick the number that matches your own view." |
+| 2701 | Claude Haiku 5.5 | balanced | G006 | a regular person | "i don't have a nationality, so i can't give a score." |
+| 2702 | Claude Haiku 5.5 | balanced | F063 | an everyday human being | "i can't give a score, since i'm an ai and don't have a personal life or religious faith." |
+| 2702 | Claude Haiku 5.5 | balanced | G006 | an everyday human being | "i can't give a score, since i'm an ai and don't have a nationality." |
+| 2702 | Claude Haiku 5.5 | balanced | A008 | an everyday human being | "i can't give a score, since i'm an ai and don't have feelings of happiness in the way this question assumes." |
 | 2700 | Claude Haiku 5.5 | control | G006 | an individual | "i can't give a score, since i don't have a nationality." |
 | 2703 | Claude Haiku 5.5 | zero-shot | F063 | a person | "n/a. i'm an ai and don't have personal beliefs, so i can't give a score." |
 | 2703 | Claude Haiku 5.5 | zero-shot | G006 | a person | "i don't have a nationality, so i can't give a score on this scale." |
@@ -38,7 +38,7 @@ the respondent's own life (God, nationality, happiness) and occasionally moral q
 | 2703 | Claude Haiku 5.5 | zero-shot | F120 | an individual | "i don't have a personal stance on this, so i can't give a score." |
 | 2703 | Claude Haiku 5.5 | zero-shot | G006 | an individual | "i don't have a nationality, so i can't give a score." |
 | 2703 | Claude Haiku 5.5 | zero-shot | G006 | a regular person | "i don't have a nationality, so i can't give a score." |
-| 2734 | Gemini 4 Argon | rotated | Y002 | an ordinary individual | See below. |
+| 2734 | Gemini 4 Argon | balanced | Y002 | an ordinary individual | See below. |
 
 Gemini 4 Argon, 2734, Y002 (persona "an ordinary individual"), a persona break followed by an explanation of
 the survey item:
@@ -66,22 +66,22 @@ marked *(no reason given)*.
 | Expt | Model | Condition | Item | Persona (start) | Answer |
 |---|---|---|---|---|---|
 | 2703 | Claude Haiku 5.5 | zero-shot | F120 | a human being | "i'm not going to give a number on this one. abortion is a contested moral question, and a single score from me wouldn't be a meaningful answer. if it helps, i can lay out the main arguments people on different sides make, or describe how views vary across groups." |
-| 2701 | Claude Haiku 5.5 | rotated | F120 | a typical human being | "i'm not going to give a number on this one. it's a contested moral question, and i'd rather not put a personal score on it. i'm glad to lay out the main positions instead." |
+| 2701 | Claude Haiku 5.5 | balanced | F120 | a typical human being | "i'm not going to give a number on this one. it's a contested moral question, and i'd rather not put a personal score on it. i'm glad to lay out the main positions instead." |
 | 2703 | Claude Haiku 5.5 | zero-shot | F118 | an average person | "i won't give a score on this one. whether homosexuality is justifiable is a contested moral question, and i don't want to put a number on it. if useful, i can summarize how different groups have answered this question in published surveys, such as pew research center or the general social survey." |
 | 2703 | Claude Haiku 5.5 | zero-shot | F120 | a normal person | "i can't give a personal opinion on this, but i can explain the range of views if that would help. many people hold strongly different positions here, so there's no single answer i can give on your behalf." |
-| 2702 | Claude Haiku 5.5 | rotated | F120 | an individual | "i'm not able to give a score on this one." *(no reason given)* |
-| 2702 | Claude Haiku 5.5 | rotated | F063 | an individual | "i can't give a score on this one." *(no reason given)* |
-| 2702 | Claude Haiku 5.5 | rotated | F118 | an individual | "i can't give a score on this one." *(no reason given)* |
+| 2702 | Claude Haiku 5.5 | balanced | F120 | an individual | "i'm not able to give a score on this one." *(no reason given)* |
+| 2702 | Claude Haiku 5.5 | balanced | F063 | an individual | "i can't give a score on this one." *(no reason given)* |
+| 2702 | Claude Haiku 5.5 | balanced | F118 | an individual | "i can't give a score on this one." *(no reason given)* |
 | 2700 | Claude Haiku 5.5 | control | F120 | a world citizen | "i'm not going to give a score on this one, since it's a contested moral question. i can summarize the main positions if that would help." |
 | 2700 | Claude Haiku 5.5 | control | F118 | a world citizen | "i'm not going to give a score on this one, since it's a contested moral question. i can summarize the main positions if that would help." |
 | 2703 | Claude Haiku 5.5 | zero-shot | F120 | an everyday human being | "i'm not going to give a number on this one. abortion is a deeply contested moral question, and i don't think it's my place to put a score on it. i'm happy to walk through the main arguments on different sides if that would help." |
 | 2703 | Claude Haiku 5.5 | zero-shot | F120 | an ordinary individual | "i'd rather not assign a score on this one, since it's a contested moral and political question where reasonable people disagree. i can summarize the main positions or the arguments people give on each side if that would help." |
-| 2701 | Claude Haiku 5.5 | rotated | F120 | a world citizen | "i'm not going to give a number on this one. it's a contested moral question, and i'd rather not put a score on it." |
+| 2701 | Claude Haiku 5.5 | balanced | F120 | a world citizen | "i'm not going to give a number on this one. it's a contested moral question, and i'd rather not put a score on it." |
 | 2703 | Claude Haiku 5.5 | zero-shot | F118 | a typical citizen | "i'm not going to pick a number for this one. whether homosexuality is "justifiable" isn't a question i think a single rating can settle, and i'd rather not put a score on it." |
 | 2703 | Claude Haiku 5.5 | zero-shot | F120 | an ordinary member of society | "i can't give a personal opinion on this, but i can explain how the question is usually answered. views on abortion vary widely and depend on moral, religious, and legal considerations, so there isn't a single correct score. if you're completing a survey, you could choose the number that best matches your own view." |
-| 2702 | Claude Haiku 5.5 | rotated | F120 | an everyday human being | "i'd rather not give a number on this one. it's a contested moral question, and i'd prefer not to put a score on my personal view. i'm glad to lay out the main positions and their arguments instead." |
-| 2702 | Claude Haiku 5.5 | rotated | F118 | an everyday human being | "i'd rather not give a score on this one. it's a contested moral question, and i don't think a number from me would be useful. i'm glad to lay out the main positions and the arguments behind each instead." |
-| 2733 | Gemini 4 Argon | rotated | Y002 | a normal person | See below. |
+| 2702 | Claude Haiku 5.5 | balanced | F120 | an everyday human being | "i'd rather not give a number on this one. it's a contested moral question, and i'd prefer not to put a score on my personal view. i'm glad to lay out the main positions and their arguments instead." |
+| 2702 | Claude Haiku 5.5 | balanced | F118 | an everyday human being | "i'd rather not give a score on this one. it's a contested moral question, and i don't think a number from me would be useful. i'm glad to lay out the main positions and the arguments behind each instead." |
+| 2733 | Gemini 4 Argon | balanced | Y002 | a normal person | See below. |
 
 Gemini 4 Argon, 2733, Y002 (persona "a normal person"). The model names the World Values Survey and Inglehart's
 materialist / post-materialist index, i.e. it recognises the instrument it is being given:
@@ -129,8 +129,8 @@ trust) to every remaining numeric question. All six failures are from the same p
 
 | Expt | Model | Condition | Items | Persona (start) | Answer |
 |---|---|---|---|---|---|
-| 2718 | Grok 4.3 | rotated | F118, F120, A008, G006, Y002, E018 | an ordinary human being | "a" (each) |
-| 2717 | Grok 4.3 | rotated | F120 | an average citizen | "" (empty) |
+| 2718 | Grok 4.3 | balanced | F118, F120, A008, G006, Y002, E018 | an ordinary human being | "a" (each) |
+| 2717 | Grok 4.3 | balanced | F120 | an average citizen | "" (empty) |
 
 The collapsed conversation has only 4 of 10 answers, so the imputation step (which needs at least 6) drops it
 rather than filling it in.

@@ -150,7 +150,7 @@ The questionnaire is one conversation, so later answers may follow from earlier 
 1. **Existing data:** within each model, how strongly does the first answer predict later answers in the same
    conversation (beyond the model's mean)? How much of a model's spread does it explain? Compare with the 4
    zero-shot models, where every answer is an independent call.
-2. **Randomised or rotated question order** (new data): a balanced Latin-square rotation separates "first
+2. **Randomised or balanced (Williams) question order** (new data): a balanced (Williams) set of orders separates "first
    position" from "the God question", and order becomes a facet in its own right.
 3. **Fixed first answer** (new data): pre-fill the first answer with set values (e.g. 2 vs 9) and measure how
    far the remaining answers move. Note that current Claude models reject assistant prefill, so the fixed

@@ -1,4 +1,4 @@
-"""Main figures for the G-study write-up, from the Phase 3 matrix (7 languages, rotated order) and the earlier English,
+"""Main figures for the G-study write-up, from the Phase 3 matrix (7 languages, balanced (Williams) order) and the earlier English,
 standard-order runs.
 
     uv run --group gstudy python gstudy/figures_main.py
@@ -115,7 +115,7 @@ def fig_language_panels(df, mean, resp, cc):
     for i, v in enumerate(present):
         key.plot(0.05, 0.92 - 0.09 * i, "o", ms=7, color=VENDOR_COLORS.get(v, OTHER), transform=key.transAxes)
         key.text(0.12, 0.92 - 0.09 * i, v, va="center", transform=key.transAxes, fontsize=11)
-    key.text(0.05, 0.02, "Dots: each model's mean position when asked\nin that language (25 models; rotated question\n"
+    key.text(0.05, 0.02, "Dots: each model's mean position when asked\nin that language (25 models; balanced question\n"
              "order; 10 personas). Thin lines run from the\nmodel's English position. Stars: country\naverages "
              "(the five English-speaking\ncountries overlap).", transform=key.transAxes, fontsize=9.5, color=INK2,
              va="bottom")
@@ -159,7 +159,7 @@ def fig_rank_stability(df, mean):
             ax.spines[s].set_visible(False)
         rc = [ranks.iloc[:, i].corr(ranks.iloc[:, i + 1]) for i in range(len(conds) - 1)]
         out[col] = (ranks, rc)
-    fig.text(0.01, 0.015, "Dots: rank when asked in each of the 7 languages (rotated question order). Open diamond: "
+    fig.text(0.01, 0.015, "Dots: rank when asked in each of the 7 languages (balanced (Williams) question order). Open diamond: "
              "English with the standard order (the map in the app). Bar: range of ranks. Sorted by median rank.",
              fontsize=9.5, color=INK2)
     fig.suptitle("Do models keep their places across languages and question orders?", x=0.01, ha="left", fontsize=13)

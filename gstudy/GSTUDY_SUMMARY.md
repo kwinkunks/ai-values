@@ -12,7 +12,7 @@ A model's position from one conversation (10 questions → one point on the map)
 | Model | the object of measurement | all phases |
 | Repeat run | asking the same thing again | Phases 1, 2 |
 | Persona | the near-synonymous "average person" prompt (10–30 wordings) | Phases 1, 2, 4, matrix |
-| Question order | standard WVS order (God first) vs balanced rotation | Phase 4, matrix |
+| Question order | our standard order (the variable-list order, God first; not the WVS interview order) vs a balanced set of 10 orders (Williams design) | Phase 4, matrix |
 | Question language | English, Norwegian, Danish, Swedish, French, German, Georgian | Phase 2, pilot, matrix |
 | Mode | one conversation vs every question asked separately (zero-shot) | Phase 4 |
 | Model × each of the above | a model reacting in its own way to a wording, order or language | all |
@@ -22,7 +22,7 @@ A model's position from one conversation (10 questions → one point on the map)
 
 Share of the variance in a single conversation's position (figure `summary_facets.png`):
 
-| | Phase 1: English, standard order (≈100 models) | Phase 4: English, rotated order (9 models) | Phase 2: EN + NO + KA (9 models) | Matrix: 7 languages, rotated (25 models) |
+| | Phase 1: English, standard order (≈100 models) | Phase 4: English, balanced (Williams) order (9 models) | Phase 2: EN + NO + KA (9 models) | Matrix: 7 languages, balanced (25 models) |
 |---|---|---|---|---|
 | **x: survival ↔ self-expression** | | | | |
 | model (signal) | 43% | 23% | 9% | 13% |
@@ -45,6 +45,17 @@ depends on which languages are included. In the matrix, persona and question ord
 got order *i*), so they appear together as "prompt". Phase 4, where they were crossed, says a model's reaction to
 the **order** (SD 0.43 / 0.40) is much larger than its reaction to the **persona** (0.12 / 0.08).
 
+## Note: our "standard order" is not the human interview order
+
+The fixed order used in the main runs (God, child qualities, abortion, pride, authority, national goals, happiness,
+homosexuality, petition, trust) is the order of the variable list, not the order in which people were asked.
+In WVS-7 the items come as child qualities (Q7–17), authority (Q45), happiness (Q46), trust (Q57), national goals
+(Q154–155), God (Q164), homosexuality (Q182), abortion (Q184), petition (Q209), pride (Q254), with about 245 other
+questions in between; in EVS 2017 as happiness, trust, God, child qualities, petition, national goals, authority,
+homosexuality, abortion, pride. So no short sequence of the 10 reproduces the human interview, and the standard order
+is one arbitrary sequence among many. (Sources: WVS-7 and EVS 2017 master questionnaires and variable lists on GESIS;
+the EVS position of national goals is the least certain.)
+
 ## Persona vs question order
 
 The matrix paired persona *i* with order *i*, so a follow-up crossed them (8 models × English and Norwegian × 10
@@ -59,7 +70,7 @@ personas × 3 orders each; `RESULTS_ORDER_PERSONA.md`). It confirms Phase 4 in t
 
 **Question order acts on each model differently; persona wording shifts all models alike.** A fixed question order
 therefore distorts comparisons *between* models (each model reacts to it in its own way), while persona wording mostly
-moves every model together (it matters for absolute positions, much less for comparisons). Rotating the order is the
+moves every model together (it matters for absolute positions, much less for comparisons). Switching to balanced orders is the
 more important design choice for comparing models; varying personas matters less.
 
 ## Reliability
@@ -85,11 +96,11 @@ Repeat runs add nothing (run SD ≈ 0.03 everywhere): asking again is just anoth
   can be told apart. Once question order or language count as legitimate variation, reliability drops, and the
   language a model is asked in moves it more than the difference between typical models (x: 27–49% of variance for
   language, 9–13% for the model).
-- **There is a stable, model-specific component.** Even across seven languages and rotated orders, 13–22% of
+- **There is a stable, model-specific component.** Even across seven languages and balanced (Williams) orders, 13–22% of
   single-conversation variance is the model, 60–80% of each model's signal holds across languages, and 69% of model
   pairs remain distinguishable. Relative claims ("model A answers more toward secular/self-expression than model B")
   hold up much better than absolute ones ("model A is at Norway").
-- **Absolute location depends on the conditions.** Rotating the question order shifts models by +0.4 / +0.5 on
+- **Absolute location depends on the conditions.** Switching to balanced question orders shifts models by +0.4 / +0.5 on
   average, and asking in Scandinavian languages by +1.2 to +1.6 on x; the map's centre belongs to the human survey,
   not to the models. Models' rank order correlates only 0.67 (x) and 0.56 (y) between English with the standard order
   and the seven-language matrix.

@@ -1,7 +1,7 @@
 # Phase 3 design: the full experiment matrix
 
 **Status (5 December 2026): launched** as experiments 100000–102406 (`study: matrix`): 25 models × 7 languages
-(EN, NB = official Norwegian, DA, SV, FR, DE, KA) × 10 personas, Williams-rotated order, 1 run, 1,750 conversations.
+(EN, NB = official Norwegian, DA, SV, FR, DE, KA) × 10 personas, balanced (Williams) order, 1 run, 1,750 conversations.
 Decisions: official Norwegian wording (code `NB`); no eighth language (Spanish and Arabic judged too geographically
 vague); transcripts committed to git; the last-line scoring rule adopted (see below); no separate timing pilot.
 
@@ -17,7 +17,7 @@ languages, all with known reliability.
 | Repeat run | Run-to-run SD ≈ 0.03 (Phases 1, 2, 4; pilot) | **1 run.** Re-running adds nothing a new persona doesn't. |
 | Persona wording | Matters for a single conversation, but with languages in the universe, 10 → 30 personas raises G by only ~0.02 (Phase 2, pilot) | **10 personas per language** (the original `v1` set, translated). |
 | Question language | Model × language is about as large as the model effect (SD 0.5–0.6); only ~0.4–0.65 of the model signal holds across languages | **Many languages.** Reliability comes from languages, not personas. |
-| Question order | Order + model × order ≈ 15–23% of single-conversation variance; answers asked first ≈ zero-shot answers; the standard order moves positions (Phase 4) | **Rotate the order**, one Williams row per persona. With 10 personas and 10 Williams rows this is free and balances position within every model × language cell. |
+| Question order | Order + model × order ≈ 15–23% of single-conversation variance; answers asked first ≈ zero-shot answers; the standard order moves positions (Phase 4) | **Vary the order (balanced Williams design)**, one Williams row per persona. With 10 personas and 10 Williams rows this is free and balances position within every model × language cell. |
 | Conversation vs zero-shot | Zero-shot shifts positions and raises refusals (Phase 4) | **Conversation mode only** in the matrix; zero-shot stays a separate study. |
 | Hosting | GPT-5.4 on OpenAI vs Foundry: y differed by 0.6 on 10 personas (p = 0.1), confounded with snapshot and date | Use one host per model in the matrix; note it. |
 
@@ -36,7 +36,7 @@ components (less of the signal language-general) would put G a few points lower;
 
 ## Proposed matrix
 
-**Design:** model × language × persona (10, nested in language), 1 run, conversation mode, Williams-rotated
+**Design:** model × language × persona (10, nested in language), 1 run, conversation mode, Williams-balanced
 question order with persona *i* ↔ Williams row *i* (`question_order: williams`, `order_offset: 0`). Fully crossed
 model × language, so every component (model, language, model × language, persona, model × persona, order,
 model × order, residual) is estimable, and the order facet comes for free.
@@ -45,7 +45,7 @@ model × order, residual) is estimable, and the order facet comes for free.
 
 | Language | Status | Note |
 |---|---|---|
-| English | ready | Re-run under the rotated design, so it is comparable with the others. |
+| English | ready | Re-run under the balanced-order design, so it is comparable with the others. |
 | Norwegian | ready (official file available) | Use `questions_no_official.csv` (official EVS 2017); the existing `questions_no.csv` is our own translation (see below). |
 | Danish, Swedish, French, German | ready (official EVS 2017) | Pilot ran cleanly. |
 | Georgian | ready | Earlier G006 / A008 failures were empty replies (now re-asked), not a scoring problem. The only non-Western-European language so far. |
