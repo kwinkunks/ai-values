@@ -3,6 +3,10 @@
 December 2026. Pulls together Phases 1–4 and the matrix; details in the `RESULTS_*.md` files. All numbers are
 posterior means; SDs are in map units (the map's axes run roughly −2 to +4). Figure: `figures/summary_facets.png`.
 
+**Units.** Positions and shifts are in map units unless stated, always given per axis (x = survival ↔ self-expression,
+y = traditional ↔ secular). For scale: countries spread with SD 1.19 (x) and 0.76 (y); models in English (≈100 models,
+Phase 1) with SD 0.92 (x) and 0.74 (y); the median distance between neighbouring countries is 0.16.
+
 ## The facets
 
 A model's position from one conversation (10 questions → one point on the map) varies with:
@@ -74,13 +78,52 @@ react to each in their own way, by similar amounts** (model × persona 0.45 / 0.
 Persona wording also moves all models alike by a lot (0.70 on x).
 
 What holds up across all three designs:
-- **The first question gets a zero-shot-like answer** (asked first vs later: God +0.56, national goals −0.49,
-  homosexuality +0.36, happiness +0.30, with every question asked first once per persona).
+- **The first question gets a zero-shot-like answer.** Asked first rather than later, God is rated about 1.8 points
+  more important (1–10 scale), homosexuality 1.2 points more justifiable, national goals more materialist and
+  happiness slightly lower. Each of these single answers moves the map position by only about 0.1–0.25 map units,
+  but the whole order matters more (see below).
 - **Our standard order (God first) pulls most models toward survival:** for 5 of 6 models its position lies left of
   the 10-order average, by 0.7 to 4.9 order-SDs (GPT-5.4 nano 0.84 vs 2.37; GPT-6.2 Sol unaffected). (The
   standard-order runs are earlier ones, partly with other persona sets, so a little of the gap may be timing.)
 - **One fixed order limits how well similar models can be compared.** For these 6 models in English, a single order
   with 10 personas gives G = 0.53 / 0.38; 10 orders × 10 personas give 0.83 / 0.75.
+
+### Order effects in map units
+
+Shift of the 6 models' positions from their 10-order average, per order (each order is a different full sequence,
+labelled by its first question), averaged over models and personas; 89% bootstrap intervals in `RESULTS_ORDER_FULL.md`:
+
+| Order starting with… | x | y |
+|---|---|---|
+| God (our standard order) | −0.35 | −0.46 |
+| trust | −0.33 | −0.44 |
+| national pride | −0.22 | +0.15 |
+| abortion | −0.10 | +0.02 |
+| authority | −0.04 | −0.10 |
+| child qualities | −0.03 | −0.09 |
+| national goals | +0.01 | −0.07 |
+| petition | +0.18 | +0.36 |
+| happiness | +0.20 | +0.29 |
+| homosexuality | +0.65 | +0.33 |
+
+From the God-first to the homosexuality-first order is 1.0 map unit on x (about the spread of models in English) and
+0.8 on y (about the spread of countries). The God answer alone accounts for about −0.19 on each axis; the rest is the
+sequence. Models differ in how much each order moves them (SD across models ≈ 0.37 on each axis).
+
+### Spread over orders vs over personas
+
+How much one model's position varies, SD in map units (sampling noise removed):
+
+| | x | y |
+|---|---|---|
+| across the 10 orders | 0.41 | 0.42 |
+| across the 10 personas | 0.83 | 0.45 |
+| (countries) | 1.19 | 0.76 |
+| (models, English) | 0.92 | 0.74 |
+
+On x, persona wording moves a model about twice as much as order; on y they are similar. But persona's effect is
+mostly shared by all models (0.70 of 0.83 on x), so it shifts absolute positions, while order's effect is mostly
+model-specific (0.35 of 0.41), so it is what disturbs comparisons between models.
 
 ## Reliability
 
