@@ -54,7 +54,12 @@ with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 personas.
    noise (`docs/refusals.md`).
 7. **For future testing (D-study):** vary question order and answer-option order; use several personas, not only
    "average/typical" ones; add languages only for cross-language claims; skip repeat runs.
-8. **Not addressed: ecological validity.** Nothing here links these stated answers to how models behave.
+8. **The models' answers have the same structure as people's, only tighter.** The ten items hang together in
+   broadly the same way for models as for people (the same two dimensions, congruence 0.90–0.96), so the map measures
+   something comparable for both. But models' answers are more bundled (53–57% of variance in two components vs 32%
+   within countries), and authority and national goals act as markers of the liberal–conservative split far more
+   than they do for people.
+9. **Not addressed: ecological validity.** Nothing here links these stated answers to how models behave.
 
 ### Figures
 
@@ -62,7 +67,8 @@ with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 personas.
 effects), `fig_order_god_vs_homosexuality.png` and `order_full.png` (question order), `fig_option_order.png`
 (answer-option order), `fig_language_shift_vectors.png` and `fig_language_mean_shifts.png` (language),
 `fig_language_panels.png` (models against the people who answered in each language), `fig_rank_stability.png`,
-`fig_consistency_lean.png`, `fig_zeroshot_main.png`, `fig_gender_shift.png` and `fig_gender_women_minus_men.png`.
+`fig_consistency_lean.png`, `fig_zeroshot_main.png`, `fig_gender_shift.png`, `fig_gender_women_minus_men.png` and
+`fig_measurement_invariance.png` (item structure, LLMs vs people).
 
 ## The facets
 
@@ -237,6 +243,37 @@ How reliably a model's position is measured, by what we treat as noise:
 | | 10 languages × 10 | 0.87 / 0.92 |
 
 Repeat runs add nothing (run SD ≈ 0.03 everywhere): asking again is just another draw of the residual.
+
+## Measurement invariance: do the items mean the same for models?
+
+Do the ten items hang together for LLMs as they do for people, so that the same two dimensions appear? We compared item
+correlation matrices at two levels: between units (model means vs country means) and within units (conversations
+within a model vs people within a country). We used observed answers only, with no imputation, because the imputation
+uses the human correlations. Data: 105 models and 4,011 English conversations with the generic personas and the
+standard order. Each solution was rotated to the project's own human solution, and similarity is Tucker's congruence
+(≥ 0.95 the same dimension, 0.85–0.94 fair similarity). Details are in `RESULTS_MEASUREMENT_INVARIANCE.md`.
+
+| Matrix | r with human individuals' correlations | variance in 2 components | congruence map x | congruence map y |
+|---|---|---|---|---|
+| humans, individuals | 1.00 | 41% | 1.00 | 1.00 |
+| humans, between countries | 0.95 | 74% | 0.99 | 0.92 |
+| humans, within countries | 0.96 | 32% | 0.99 | 0.98 |
+| LLMs, between models | 0.84 | 57% | 0.93 | 0.96 |
+| LLMs, within models | 0.87 | 53% | 0.93 | 0.90 |
+
+- **Same dimensions, with fair-to-good similarity.** Compared like for like, between models vs between countries gives
+  r = 0.84 and congruence 0.94 / 0.84; within models vs within countries gives r = 0.87 and congruence 0.95 / 0.90.
+- **Tighter bundling.** A model's answers, conversation to conversation, are far more correlated than a person's
+  are with those of their compatriots (53% vs 32% of variance in two components). Models answer like a coherent
+  ideological type more than like individual people.
+- **Different item roles.** Authority (map-x loading 0.64–0.73 vs 0.26 for humans) and national goals (0.75–0.83 vs
+  0.38) are tied to the liberal–conservative split for models; petition-signing is weaker between models (−0.26 vs
+  −0.57).
+- **Axis labels need checking.** In the project's individual-level solution, map x is driven by homosexuality,
+  abortion, God (−), child qualities, petition, trust and goals, and map y mainly by pride, happiness and authority.
+  That doesn't match Inglehart–Welzel's textbook groupings, which come from a factor analysis of country means. This
+  affects how the axes are described (e.g. "traditional–secular" on y), not the G-study results. It should be checked
+  against the WVS documentation.
 
 ## What this says about a model's "position"
 

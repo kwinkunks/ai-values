@@ -26,3 +26,4 @@ gstudy/fits/
 
 # G-study figure cache (projected licensed respondent data)
 gstudy/figures/_*.csv
+gstudy/figures/_*.npz
