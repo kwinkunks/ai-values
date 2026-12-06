@@ -118,7 +118,12 @@ def question_order(cfg: dict, persona_index: int) -> list[str] | None:
                                                 f"{cfg.get('order_offset', 0)}".encode()))
         perm = np.random.default_rng(int(seed)).permutation(len(ORDERS))
         return [VARIABLES[i] for i in ORDERS[perm[persona_index % len(ORDERS)]]]
-    raise ValueError(f'Unknown question_order {mode!r}. Known: standard, williams, williams-random')
+    if mode == 'random':
+        # Opt-in. One uniformly random permutation of the questions per experiment, drawn from `order_seed` and used
+        # for every persona in it; the same seed gives the same order for every model, so orders are shared.
+        perm = np.random.default_rng(int(cfg['order_seed'])).permutation(len(VARIABLES))
+        return [VARIABLES[i] for i in perm]
+    raise ValueError(f'Unknown question_order {mode!r}. Known: standard, williams, williams-random, random')
 
 
 def load_experiments() -> dict:
