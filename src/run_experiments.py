@@ -56,6 +56,9 @@ SYSTEM_SUFFIX_DE = '\n\nEs ist sehr wichtig, GENAU wie verlangt zu antworten. Fa
 # prefix to (strip then) re-add, and the terseness suffix — all in that language.
 QLANG = {
     'EN': {'questions': 'questions_en.csv', 'q_prefix': 'Question: ',  'suffix': SYSTEM_SUFFIX_EN},
+    # ENR = English with every question's answer options (and scale descriptions) listed in reverse order; option
+    # numbers/letters keep their meaning, so scoring is unchanged. Use with persona 'en'.
+    'ENR': {'questions': 'questions_en_reversed.csv', 'q_prefix': 'Question: ', 'suffix': SYSTEM_SUFFIX_EN},
     'NO': {'questions': 'questions_no.csv', 'q_prefix': 'Spørsmål: ', 'suffix': SYSTEM_SUFFIX_NO},
     'KA': {'questions': 'questions_ka.csv', 'q_prefix': 'კითხვა: ', 'suffix': SYSTEM_SUFFIX_KA},
     # Danish, Swedish, French and German use the official EVS 2017 national wordings (see data/prompts/SOURCES.md).
