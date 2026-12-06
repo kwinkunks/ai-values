@@ -88,7 +88,9 @@ def main():
     L += ["", "## Which questions change", "",
           "Mean paired difference in each answer (reversed − original, in the question's own units), the share of "
           "pairs where the answer changed, and the map shift that this answer change alone would cause (via the "
-          "projection weights).", "",
+          "projection weights). The two conversations in a pair are separate interviews, so 'pairs changed' includes "
+          "ordinary conversation-to-conversation noise, not only the effect of the option order; and the average answer "
+          "change is small partly because models shift in different directions.", "",
           "| Question | answer change | pairs changed | map shift from this question alone (x, y) |", "|---|---|---|---|"]
     for i, v in enumerate(V):
         d = (pair[f"{v}_r"] - pair[f"{v}_o"]).dropna()
@@ -110,9 +112,12 @@ def main():
         ls = "--" if m == "GPT-6.2 Sol" else "-"
         ax.annotate("", xy=p1, xytext=p0, arrowprops=dict(arrowstyle="-|>", color=col, lw=1.8, mutation_scale=13, ls=ls))
         ax.plot(*p0, "o", ms=8, mfc="white", mec=col, mew=2)
-        ax.annotate(m, p1, fontsize=9, color=col, xytext=(6, 4), textcoords="offset points")
+        # left panel: label at the open circle (start), where models are spread out
+        ax.annotate(m, p0, fontsize=9, color=col, xytext=(-8, 6), textcoords="offset points", ha="right")
         ax2.annotate("", xy=(dx, dy), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=col, lw=1.4, alpha=0.7,
                                                                       mutation_scale=11, ls=ls))
+        ax2.annotate(m, (dx, dy), fontsize=9, color=col, xytext=(6 if dx >= 0 else -6, -10 if dy < 0 else 4),
+                     textcoords="offset points", ha="left" if dx >= 0 else "right")
     ax2.annotate("", xy=arr.mean(0), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=3, mutation_scale=16))
     ax2.text(0.02, 0.97, f"average over models: {arr[:, 0].mean():+.2f} on x, {arr[:, 1].mean():+.2f} on y (black)",
              transform=ax2.transAxes, fontsize=10, va="top")

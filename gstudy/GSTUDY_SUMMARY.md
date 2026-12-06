@@ -155,6 +155,16 @@ women − men within a country is −0.07 on x and −0.08 on y on average: the 
 points the other way, which looks like a stereotype rather than a reflection of the survey data. Directional only:
 6 models, 3 wordings.
 
+## Answer-option order (directional)
+
+6 Foundry models, English, every question's answer options (and scale descriptions) listed in reverse with codes
+unchanged, paired with the original by model, persona and question order (`RESULTS_OPTION_ORDER.md`,
+`figures/fig_option_order.png`). On average nothing consistent changes (+0.08 on x, −0.21 on y; both intervals include
+zero), but individual models move in different directions: DeepSeek 4.1 Flash +0.78 on x, GPT-5.4 nano −0.53 on x,
+Grok 4.7 −0.79 on y, Mistral M 3.5 −0.62 on y; GPT-6.2 Sol and Kimi K2.6 barely move (typical model: 0.36 on x, 0.29
+on y). Like question order, **answer-option order is a model-specific effect**, of similar size to models' reactions
+to question order (SD ≈ 0.35). It is a further reason that comparisons between models depend on presentation details.
+
 ## Reliability
 
 How reliably a model's position is measured, by what we treat as noise:
