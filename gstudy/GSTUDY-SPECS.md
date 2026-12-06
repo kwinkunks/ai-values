@@ -39,6 +39,13 @@ Each phase (`phase1.py`, `phase2.py`, `phase3.py`, `phase4.py`, `order_full.py`,
 6. **Running the probes.** Prompt assembly per facet level, scoring, re-asking empty or verbose replies, refusals,
    content-filter blocks, transcripts, resume after failures, cost.
 
+**Presentation facets matter, and mostly in model-specific ways.** Two of them turned out to be among the
+larger facets: the order of the questions (a model's own reaction SD ≈ 0.35 map units) and the order of the answer
+options within each question (reversing them moved individual models by 0.3–0.8 map units in different directions,
+with almost no average effect). Both are invisible in a design that keeps one fixed presentation, and both mainly
+disturb comparisons between the objects being measured. A library should make presentation facets first-class,
+cheap to add, and paired by default.
+
 Items 1, 3 and 4 are where a library adds real value: they are generic, error-prone and not covered by existing
 packages. Item 2 should be delegated to PyMC/bambi. Item 6 is valuable but AI-specific; it can live in an optional
 module (or be left to tools like `determinate` and project code).
@@ -53,6 +60,13 @@ PyMC/bambi, and the G-theory/D-study layer. Keep the AI-probing layer optional a
 - R2. Generate run plans: full crossing, fractional/balanced crossings, Latin squares, **Williams designs** (balanced
   for position and first-order carry-over; not cyclic rotations), and randomised balanced assignment (e.g. shuffle
   Williams rows per block), with seeds.
+- R2a. **Presentation facets as first-class facets:** question order and **answer-option order** (per item: original,
+  reversed, cyclic rotations, rotations plus reversals, all permutations, or random samples, as in `determinate`'s
+  `rot` / `rot2` / `perms` / `sample`), scale direction, and wording variants. Each is crossed with the object of
+  measurement, and option orderings can be assigned independently of question orders and personas.
+- R2b. **Paired plans:** generate a new condition (e.g. reversed options) as matched pairs of existing observations
+  (same object, persona, question order), so a small add-on experiment can reuse earlier data as its baseline; record
+  the pairing so the analysis can use paired differences.
 - R3. **Check identifiability before running**: report aliased or confounded components (e.g. "persona and order
   are aliased: every persona meets one order"), components with one observation per cell (indistinguishable from the
   residual), and facets with too few levels. Fail loudly or warn.
@@ -85,6 +99,11 @@ PyMC/bambi, and the G-theory/D-study layer. Keep the AI-probing layer optional a
 **AI probing (optional module)**
 - R16. Instruments: items, prompt templates per facet level (persona, language, order, option order, mode
   conversation/zero-shot), scorers returning value or missing-with-reason.
+- R16a. **Items with structured answer options**, so options can be re-ordered programmatically. Two layouts:
+  *code-preserving* (options listed in a new order but keep their original numbers/letters, so the scorer is
+  unchanged; what this study used) and *relabelled* (options renumbered in their new order, with the instrument
+  mapping answers back to the original codes before scoring). The scorer always receives the mapping, so a
+  re-ordering can never silently mis-score. Scale items can also flip their direction, with reverse scoring.
 - R17. Clients: OpenAI-compatible and native SDKs; retries; re-ask policies (empty, unparseable, too long); refusal
   and content-filter classification; transcripts; resume; concurrency; cost and token accounting.
 - R18. Missingness as data: refusal rates per facet level as outputs, imputation options for the outcome.
@@ -100,10 +119,15 @@ design = Design(
         Facet("language", levels=["EN", "NB", "DA", "SV", "FR", "DE", "KA"], kind="fixed"),
         Facet("persona", levels=10, nested_in="language"),   # translated wording differs per language
         Facet("order", levels=plans.williams(10)),           # 10 balanced question orders
+        Facet("options", levels=plans.option_orders("rot2")),  # answer-option orderings per item (code-preserving)
         Facet("run", levels=1),
     ],
     interactions="all-with-object",                   # model × language, model × persona, model × order, ...
 )
+
+# a small add-on condition, paired with observations already collected
+reversed_options = design.paired_plan(existing=plan_v1, change={"options": "reversed"},
+                                      match=["object", "persona", "order"])
 
 plan = design.plan(
     objects=models,                                   # 25 models
@@ -136,7 +160,8 @@ Optional probing module:
 from gstudy.probe import Instrument, Client, Runner
 
 inst = Instrument.from_csv(items="questions_{lang}.csv", personas="respondents_{lang}.csv",
-                           scorer=score_wvs, mode="conversation")
+                           scorer=score_wvs, mode="conversation",
+                           options="items_options.yaml", option_layout="code-preserving")  # or "relabelled"
 runner = Runner(clients={"foundry": Client.openai_compatible(...), "anthropic": Client.anthropic()},
                 reask=["empty", "too_long"], transcripts="out/transcripts/", resume=True)
 results = runner.run(plan, inst)        # one row per observation, with missingness reasons
@@ -146,7 +171,7 @@ results = runner.run(plan, inst)        # one row per observation, with missingn
 
 | Class | Responsibility |
 |---|---|
-| `Facet` | Name, levels, random/fixed, nesting; ordering facets carry the actual sequences. |
+| `Facet` | Name, levels, random/fixed, nesting; ordering facets (question order, answer-option order) carry the actual sequences. |
 | `Design` | Object of measurement, facets, interactions; builds the model specification. |
 | `Plan` | Concrete list of observations to collect; `check()`, `cost()`, `simulate()`, `join()`. |
 | `IdentifiabilityReport` | Aliasing, confounding, singleton cells, degrees of freedom per component. |
@@ -163,7 +188,10 @@ results = runner.run(plan, inst)        # one row per observation, with missingn
 - **From decision-demo:** `simulate.py` (simulate-and-recover, structural zeros via `prepare`, interval-censored
   likelihood), `report.py` (`quantities`, `d_study` search with costs).
 - **From determinate:** ordering schemes (`rot`, `rot2`, `perms`, `sample`) and the repeat/calls machinery, as
-  plan generators for an option-order facet; client wrappers for decision models.
+  plan generators for the answer-option-order facet (directly relevant: in this study reversing the options moved
+  individual models by up to 0.8 map units); client wrappers for decision models.
+- **From this repo (option order):** the reversed-options instrument (`data/prompts/questions_en_reversed.csv`) and
+  the paired analysis (`gstudy/option_order.py`).
 
 ## Out of scope (initially)
 
