@@ -7,6 +7,63 @@ posterior means; SDs are in map units (the map's axes run roughly −2 to +4). F
 y = traditional ↔ secular). For scale: countries spread with SD 1.19 (x) and 0.76 (y); models in English (≈100 models,
 Phase 1) with SD 0.92 (x) and 0.74 (y); the median distance between neighbouring countries is 0.16.
 
+## Conclusions
+
+### The facets at a glance
+
+How much each facet moves a model's position from one conversation, split into the part shared by all models and
+the part specific to each model. Map units, per axis (x / y).
+
+| Facet | Shared by all models | Model-specific | Source |
+|---|---|---|---|
+| **Model** (the signal) | — | **0.92 / 0.74** (English, ≈100 models) | Phase 1 |
+| **Question language** | shift from English on x: Swedish +1.60, Norwegian +1.28, Danish +1.22, German +0.68, French +0.62; Georgian −0.76 / −0.77 | 0.42 / 0.25 | Matrix, 25 models |
+| **Persona wording** | **0.70** / 0.30 ("average/typical" vs plain wordings ≈ 1–1.5 on x) | 0.45 / 0.33 | Full crossing, 6 models |
+| **Gendered persona** | "man" − "person" −0.57 on x; "woman" ≈ "person"; woman − man +0.57 on x (humans −0.07) | shifts scatter widely | Gender experiment, 6 models |
+| **Question order** | 0.22 / 0.24 (God-first vs homosexuality-first orders span 1.0 / 0.8) | **0.35 / 0.35** | Full crossing, 6 models |
+| **Answer-option order** | ≈ 0 (+0.08 / −0.21, intervals include 0) | **typical shift 0.36 / 0.29** | Option experiment, 6 models |
+| **Mode** (zero-shot vs conversation) | −0.34 / +0.25 vs balanced-order conversation; zero-shot scatters less (0.77 vs 1.34) | large for some models (Mistral M 3.5 +1.86 on y) | Phase 4, 9 models |
+| **Repeat run** | ≈ 0.03 | — | Phases 1, 2 |
+| **Residual** (conversation to conversation) | 0.75–0.85 | varies a lot by model | all |
+
+Reliability of a model's position: 0.90 / 0.87 with 10 personas in English with one order (0.96 / 0.95 with 30);
+0.53 / 0.38 for one fixed order × 10 personas when question order counts as noise (6 similar models), 0.83 / 0.75
+with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 personas.
+
+### What we conclude
+
+1. **Models do differ, beyond noise.** A stable, model-specific tilt survives changes of language, question order and
+   persona: 69% of model pairs remain distinguishable in the seven-language matrix. The GPT-6 family consistently
+   leans furthest toward self-expression; most Claude models are the most typical relative to the people who answered
+   in the same language.
+2. **There is no condition-free "position".** Language, persona wording (including gender), question order,
+   answer-option order and mode each move models by amounts comparable to the spread of countries or of models. Only
+   repeat runs don't matter.
+3. **Facets come in two kinds.** *Shared shifters* (language, persona wording, partly mode) move all models together:
+   they change absolute positions and comparisons with countries. *Model-specific facets* (question order,
+   answer-option order, model × language) move each model its own way: they disturb comparisons between models, and a
+   single fixed presentation cannot reveal them.
+4. **The main map is one particular view.** It uses English, our standard order (God first; the variable-list order,
+   not the human interview order) and one option order. That order pulls most models toward survival. The map is
+   sound for tracking models over time under fixed conditions; its positions should be read as relative and
+   condition-specific.
+5. **Some effects look like stereotyping rather than survey realism.** Told they are "a man", models move toward
+   survival far more than real men differ from real women; the words "average" and "typical" alone pull models
+   toward survival.
+6. **Refusals and persona breaks are systematic** (by model, mode, language and question), so they are data, not
+   noise (`docs/refusals.md`).
+7. **For future testing (D-study):** vary question order and answer-option order; use several personas, not only
+   "average/typical" ones; add languages only for cross-language claims; skip repeat runs.
+8. **Not addressed: ecological validity.** Nothing here links these stated answers to how models behave.
+
+### Figures
+
+`figures/summary_facets.png` (variance shares by phase), `fig_persona_vs_order.png` (shared vs model-specific
+effects), `fig_order_god_vs_homosexuality.png` and `order_full.png` (question order), `fig_option_order.png`
+(answer-option order), `fig_language_shift_vectors.png` and `fig_language_mean_shifts.png` (language),
+`fig_language_panels.png` (models against the people who answered in each language), `fig_rank_stability.png`,
+`fig_consistency_lean.png`, `fig_zeroshot_main.png`, `fig_gender_shift.png` and `fig_gender_women_minus_men.png`.
+
 ## The facets
 
 A model's position from one conversation (10 questions → one point on the map) varies with:
@@ -225,5 +282,7 @@ Repeat runs add nothing (run SD ≈ 0.03 everywhere): asking again is just anoth
 
 ## Open issues
 
-- Persona and question order are paired in the matrix; the follow-ups above separate them (fully for 6 models in English).
-- Matched-language country comparisons are not yet analysed.
+- Persona and question order are paired in the matrix; the follow-ups above separate them (fully for 6 models in
+  English). A future multi-language round should assign orders independently of personas (`williams-random`).
+- The gender, answer-option and full-order experiments use 6 Foundry models only: directional.
+- Ecological validity (links to behaviour) is outside this study.
