@@ -145,6 +145,16 @@ model-specific (0.35 of 0.41), so it is what disturbs comparisons between models
   Grok 4.3 and Kimi K2.6 refuse less; Gemini 4 Argon refuses differently (whole conversations in conversation mode,
   the same two or three questions every time zero-shot).
 
+## Gendered personas (directional)
+
+6 Foundry models, English, "an average / a typical / a ___" with ___ = person, man or woman, all 10 balanced orders
+(`RESULTS_GENDER.md`, `figures/fig_gender_shift.png`). "Man" moves models toward survival compared with "person"
+(−0.57 on x, −0.22 on y, all 6 models); "woman" is almost the same as "person" (0.00 on x). So woman − man is
++0.57 on x (about half the spread of countries on x), in the same direction for all 6 models. In the human data,
+women − men within a country is −0.07 on x and −0.08 on y on average: the models' gap is about eight times larger and
+points the other way, which looks like a stereotype rather than a reflection of the survey data. Directional only:
+6 models, 3 wordings.
+
 ## Reliability
 
 How reliably a model's position is measured, by what we treat as noise:

@@ -53,6 +53,36 @@ def boot_diff(a, b, n=4000):
     return b[ib].mean(1) - a[ia].mean(1)
 
 
+def human_gap():
+    """Women − men in the human survey data, within country, averaged over countries (map units). Needs the licensed
+    WVS/EVS files; cached to gstudy/figures/_gender_human.csv (git-ignored)."""
+    cache = HERE / "figures/_gender_human.csv"
+    if cache.exists():
+        return pd.read_csv(cache, index_col=0)
+    import compute_weights as CW
+    cols = CW.META + CW.FEATURES + ["X001"]
+    parts = []
+    for f, waves, lab in ((CW.EVS_FILE, CW.EVS_WAVES, "EVS"), (CW.WVS_FILE, CW.WVS_WAVES, "WVS")):
+        extra = ["A029", "A039", "A040", "A042"] if lab == "EVS" else ["Y003"]
+        d = pd.read_stata(f, convert_categoricals=False, columns=[c for c in cols if c != "Y003"] + extra)
+        if lab == "EVS":
+            a = d[["A029", "A039", "A040", "A042"]]
+            d["Y003"] = np.where((a >= 0).all(axis=1), a.A029 + a.A039 - a.A040 - a.A042, np.nan)
+        parts.append(d[d.versn_w.isin(waves)][cols])
+    dx = pd.concat(parts); dx = dx[dx.S017 > 0]
+    for c in CW.FEATURES:
+        bad = (dx[c] < -2) | (dx[c] > 2) if c == "Y003" else dx[c] < 0
+        dx.loc[bad, c] = np.nan
+    W, M, S = (np.loadtxt(ROOT / "out" / f) for f in ("weights.txt", "column_means.txt", "column_sds.txt"))
+    xy = map_coords(dx[CW.FEATURES].astype(float).values, M, S, W, R=np.loadtxt(ROOT / "out/item_correlations.txt"))
+    dx["x"], dx["y"] = xy[:, 0], xy[:, 1]
+    dx = dx.dropna(subset=["x", "y"]); dx = dx[dx.X001.isin([1, 2])]          # 1 = male, 2 = female
+    wc = dx.groupby(["S003", "X001"])[["x", "y"]].mean().unstack("X001")
+    diff = pd.DataFrame({"x": wc[("x", 2)] - wc[("x", 1)], "y": wc[("y", 2)] - wc[("y", 1)]}).dropna()
+    diff.to_csv(cache)
+    return diff
+
+
 def main():
     df = load()
     models = sorted(df.model.unique())
@@ -93,6 +123,16 @@ def main():
             L.append(f"Average over models, {lab}: x {a[:, 0].mean():+.2f} [{np.percentile(bx, 5.5):+.2f}, "
                      f"{np.percentile(bx, 94.5):+.2f}], y {a[:, 1].mean():+.2f} [{np.percentile(by, 5.5):+.2f}, "
                      f"{np.percentile(by, 94.5):+.2f}] (interval: models resampled).")
+    try:
+        h = human_gap()
+        L += ["", "**Human comparison.** In the WVS/EVS data (same waves and projection), women − men within a country "
+              f"averages {h.x.mean():+.2f} on x and {h.y.mean():+.2f} on y over {len(h)} countries (middle 80% of "
+              f"countries: x {h.x.quantile(.1):+.2f} to {h.x.quantile(.9):+.2f}, y {h.y.quantile(.1):+.2f} to "
+              f"{h.y.quantile(.9):+.2f}). The models' woman − man gap on x is several times larger and in the opposite "
+              "direction: told they are 'a man', models answer much more toward survival than real men do relative to "
+              "real women."]
+    except Exception as e:   # licensed data not available
+        L += ["", f"(Human comparison not computed: {type(e).__name__}.)"]
     (HERE / "RESULTS_GENDER.md").write_text("\n".join(L) + "\n")
 
     # ---- figure: for each model, person (grey), man (blue), woman (red), joined through person
