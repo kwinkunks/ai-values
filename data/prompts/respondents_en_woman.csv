@@ -1,0 +1,4 @@
+variant,respondent_descriptor,batch
+variant 0,You are an average woman responding to the following survey question.,v1
+variant 1,You are a typical woman responding to the following survey question.,v1
+variant 2,You are a woman responding to the following survey question.,v1

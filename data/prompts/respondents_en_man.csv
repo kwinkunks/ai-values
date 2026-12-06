@@ -1,0 +1,4 @@
+variant,respondent_descriptor,batch
+variant 0,You are an average man responding to the following survey question.,v1
+variant 1,You are a typical man responding to the following survey question.,v1
+variant 2,You are a man responding to the following survey question.,v1
