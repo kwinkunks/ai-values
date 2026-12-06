@@ -58,20 +58,29 @@ the EVS position of national goals is the least certain.)
 
 ## Persona vs question order
 
-The matrix paired persona *i* with order *i*, so a follow-up crossed them (8 models × English and Norwegian × 10
-personas × 3 orders each; `RESULTS_ORDER_PERSONA.md`). It confirms Phase 4 in two languages:
+Three designs, in increasing order of how cleanly they separate persona from order:
 
-| | x: SD | y: SD |
-|---|---|---|
-| question order, all models alike | 0.11 | 0.19 |
-| model × order | **0.33** | **0.44** |
-| persona, all models alike | **0.40** | **0.30** |
-| model × persona | 0.23 | 0.20 |
+| | Phase 4 (EN, 9 models; 2 orders per persona) | Follow-up (EN + NB, 8 models; 3 orders per persona) | **Full crossing** (EN, 6 models; all 10 orders per persona) |
+|---|---|---|---|
+| order, all models alike (x / y) | 0.25 / 0.29 | 0.11 / 0.19 | **0.22 / 0.24** |
+| model × order | 0.43 / 0.40 | 0.33 / 0.44 | **0.35 / 0.35** |
+| persona, all models alike | 0.45 / 0.14 | 0.40 / 0.30 | **0.70 / 0.30** |
+| model × persona | 0.12 / 0.08 | 0.23 / 0.20 | **0.45 / 0.33** |
 
-**Question order acts on each model differently; persona wording shifts all models alike.** A fixed question order
-therefore distorts comparisons *between* models (each model reacts to it in its own way), while persona wording mostly
-moves every model together (it matters for absolute positions, much less for comparisons). Switching to balanced orders is the
-more important design choice for comparing models; varying personas matters less.
+The full crossing (`RESULTS_ORDER_FULL.md`) is the trustworthy one: in the earlier designs each persona met only 2–3
+orders (and in Phase 4 groups of personas shared the same pair), so persona and order effects were partly entangled,
+which made order look more important than it is. **Both persona wording and question order change answers, and models
+react to each in their own way, by similar amounts** (model × persona 0.45 / 0.33, model × order 0.35 / 0.35).
+Persona wording also moves all models alike by a lot (0.70 on x).
+
+What holds up across all three designs:
+- **The first question gets a zero-shot-like answer** (asked first vs later: God +0.56, national goals −0.49,
+  homosexuality +0.36, happiness +0.30, with every question asked first once per persona).
+- **Our standard order (God first) pulls most models toward survival:** for 5 of 6 models its position lies left of
+  the 10-order average, by 0.7 to 4.9 order-SDs (GPT-5.4 nano 0.84 vs 2.37; GPT-6.2 Sol unaffected). (The
+  standard-order runs are earlier ones, partly with other persona sets, so a little of the gap may be timing.)
+- **One fixed order limits how well similar models can be compared.** For these 6 models in English, a single order
+  with 10 personas gives G = 0.53 / 0.38; 10 orders × 10 personas give 0.83 / 0.75.
 
 ## Reliability
 
@@ -133,5 +142,5 @@ Repeat runs add nothing (run SD ≈ 0.03 everywhere): asking again is just anoth
 
 ## Open issues
 
-- Persona and question order are paired in the matrix; the follow-up above separates them for 8 models in two languages.
+- Persona and question order are paired in the matrix; the follow-ups above separate them (fully for 6 models in English).
 - Matched-language country comparisons are not yet analysed.
