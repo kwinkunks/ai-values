@@ -131,6 +131,20 @@ On x, persona wording moves a model about twice as much as order; on y they are 
 mostly shared by all models (0.70 of 0.83 on x), so it shifts absolute positions, while order's effect is mostly
 model-specific (0.35 of 0.41), so it is what disturbs comparisons between models.
 
+## Zero-shot vs conversation
+
+9 models, English, 30 personas (`figures/fig_zeroshot_main.png`, `RESULTS_PHASE4.md`):
+- **Position:** against conversations in the balanced orders, zero-shot moves models −0.34 on x and +0.25 on y on
+  average (8 of 9 move toward survival; the y shift is mostly Mistral M 3.5, +1.86, and Claude Haiku 5.5). Against
+  the standard-order conversations the shift is +0.48 on x: the standard order itself pulls models toward survival, so
+  zero-shot positions lie between the two conversation baselines on x.
+- **Consistency:** zero-shot answers scatter less for all 9 models (2-D SD of single interviews 0.77 vs 1.34 map
+  units). (An earlier impression from three older models, that conversation is more consistent, does not hold for
+  current models.)
+- **Refusals:** mixed. Claude Haiku 5.5 refuses far more zero-shot (33% of interviews with a missing answer vs 8%);
+  Grok 4.3 and Kimi K2.6 refuse less; Gemini 4 Argon refuses differently (whole conversations in conversation mode,
+  the same two or three questions every time zero-shot).
+
 ## Reliability
 
 How reliably a model's position is measured, by what we treat as noise:
