@@ -139,7 +139,7 @@ def main():
     plt.rcParams.update({"font.family": ["Palatino", "DejaVu Sans"], "font.size": 11, "axes.edgecolor": RULE,
                          "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
     cc = C.load_country_centroids().set_index("country")
-    fig, ax = plt.subplots(figsize=(10, 7))
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(16, 7), gridspec_kw={"width_ratios": [1.45, 1]})
     ax.scatter(cc.x, cc.y, s=10, color=PALE, lw=0, zorder=0)
     for c in ("Norway", "Sweden", "Germany", "United States", "Japan"):
         ax.annotate(c, (cc.loc[c].x, cc.loc[c].y), fontsize=8.5, color=INK2, style="italic", xytext=(5, 4),
@@ -162,6 +162,43 @@ def main():
                  loc="left", fontsize=11.5)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
+    ax.text(0.01, 0.01, "Each arrow starts at the model's 'person' position (open circle) and ends where the same model "
+            "lands as 'man' or 'woman'.", transform=ax.transAxes, fontsize=8.5, color=INK2)
+
+    # ---- right panel: all shifts from a common origin, per model (thin) and averaged (bold, 89% ellipse)
+    from matplotlib.patches import Ellipse
+    ax2.axhline(0, color=RULE, lw=0.8); ax2.axvline(0, color=RULE, lw=0.8)
+    for w in ("man", "woman"):
+        vec = np.array([per_model[m][w] - per_model[m]["person"] for m in per_model])
+        for v in vec:
+            ax2.annotate("", xy=v, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=GCOL[w], lw=1, alpha=0.35,
+                                                                   mutation_scale=9))
+        boots = np.array([vec[RNG.integers(0, len(vec), len(vec))].mean(0) for _ in range(4000)])
+        cov = np.cov(boots.T); ev, evec = np.linalg.eigh(cov); k = np.sqrt(4.605)   # 89% for 2-D normal
+        ax2.add_patch(Ellipse(vec.mean(0), 2 * k * np.sqrt(ev[1]), 2 * k * np.sqrt(ev[0]),
+                              angle=np.degrees(np.arctan2(evec[1, 1], evec[0, 1])), color=GCOL[w], alpha=0.15, lw=0))
+        ax2.annotate("", xy=vec.mean(0), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=GCOL[w], lw=3,
+                                                                          mutation_scale=16))
+        mx, my = vec.mean(0)
+        ax2.text(0.02, 0.97 - 0.06 * (w == "woman"), f"average '{w}' − 'person': {mx:+.2f} on x, {my:+.2f} on y",
+                 transform=ax2.transAxes, fontsize=10, color=GCOL[w], va="top")
+    try:
+        h = human_gap()
+        hx, hy = h.x.mean(), h.y.mean()
+        ax2.annotate("", xy=(hx, hy), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2,
+                                                                      mutation_scale=12))
+        ax2.text(0.02, 0.85, f"humans, women − men (within country): {hx:+.2f} on x, {hy:+.2f} on y (black arrow)",
+                 transform=ax2.transAxes, fontsize=10, color=INK, va="top")
+    except Exception:
+        pass
+    lim = 1.35
+    ax2.set_xlim(-lim, lim); ax2.set_ylim(-lim * 0.85, lim * 0.85); ax2.set_aspect("equal")
+    ax2.set_xlabel("shift on x (survival ↔ self-expression), map units")
+    ax2.set_ylabel("shift on y (traditional ↔ secular), map units")
+    ax2.set_title("All shifts from 'person', drawn from a common origin\nthin = each model, bold = average over the "
+                  "6 models (shaded: 89% interval)", loc="left", fontsize=11.5)
+    for s in ("top", "right"):
+        ax2.spines[s].set_visible(False)
     fig.tight_layout(); fig.savefig(HERE / "figures/fig_gender_shift.png", dpi=170); plt.close(fig)
     print("\n".join(L))
 
