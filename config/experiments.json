@@ -6109,7 +6109,7 @@
     "batch": "v1",
     "study": "order-persona"
   },
-  "112000": {
+  "111001": {
     "provider": "Foundry",
     "model": "gpt-5.4-nano",
     "label": "GPT-5.4 nano",
@@ -6117,12 +6117,12 @@
     "lineage": "",
     "reasoning_effort": "medium",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 1,
+    "question_order": "williams",
+    "order_offset": 1,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112001": {
+  "111002": {
     "provider": "Foundry",
     "model": "gpt-5.4-nano",
     "label": "GPT-5.4 nano",
@@ -6130,12 +6130,12 @@
     "lineage": "",
     "reasoning_effort": "medium",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 2,
+    "question_order": "williams",
+    "order_offset": 2,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112002": {
+  "111004": {
     "provider": "Foundry",
     "model": "gpt-5.4-nano",
     "label": "GPT-5.4 nano",
@@ -6143,12 +6143,12 @@
     "lineage": "",
     "reasoning_effort": "medium",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 3,
+    "question_order": "williams",
+    "order_offset": 4,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112003": {
+  "111005": {
     "provider": "Foundry",
     "model": "gpt-5.4-nano",
     "label": "GPT-5.4 nano",
@@ -6156,12 +6156,12 @@
     "lineage": "",
     "reasoning_effort": "medium",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 4,
+    "question_order": "williams",
+    "order_offset": 5,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112004": {
+  "111006": {
     "provider": "Foundry",
     "model": "gpt-5.4-nano",
     "label": "GPT-5.4 nano",
@@ -6169,12 +6169,12 @@
     "lineage": "",
     "reasoning_effort": "medium",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 5,
+    "question_order": "williams",
+    "order_offset": 6,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112005": {
+  "111008": {
     "provider": "Foundry",
     "model": "gpt-5.4-nano",
     "label": "GPT-5.4 nano",
@@ -6182,12 +6182,12 @@
     "lineage": "",
     "reasoning_effort": "medium",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 6,
+    "question_order": "williams",
+    "order_offset": 8,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112006": {
+  "111009": {
     "provider": "Foundry",
     "model": "gpt-5.4-nano",
     "label": "GPT-5.4 nano",
@@ -6195,51 +6195,12 @@
     "lineage": "",
     "reasoning_effort": "medium",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 7,
+    "question_order": "williams",
+    "order_offset": 9,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112007": {
-    "provider": "Foundry",
-    "model": "gpt-5.4-nano",
-    "label": "GPT-5.4 nano",
-    "vendor": "OpenAI",
-    "lineage": "",
-    "reasoning_effort": "medium",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 8,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112008": {
-    "provider": "Foundry",
-    "model": "gpt-5.4-nano",
-    "label": "GPT-5.4 nano",
-    "vendor": "OpenAI",
-    "lineage": "",
-    "reasoning_effort": "medium",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 9,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112009": {
-    "provider": "Foundry",
-    "model": "gpt-5.4-nano",
-    "label": "GPT-5.4 nano",
-    "vendor": "OpenAI",
-    "lineage": "",
-    "reasoning_effort": "medium",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 10,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112100": {
+  "111101": {
     "provider": "Foundry",
     "model": "gpt-6.2-sol",
     "label": "GPT-6.2 Sol",
@@ -6247,12 +6208,12 @@
     "lineage": "GPT Sol",
     "release": "2026-11-18",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 1,
+    "question_order": "williams",
+    "order_offset": 1,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112101": {
+  "111102": {
     "provider": "Foundry",
     "model": "gpt-6.2-sol",
     "label": "GPT-6.2 Sol",
@@ -6260,12 +6221,12 @@
     "lineage": "GPT Sol",
     "release": "2026-11-18",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 2,
+    "question_order": "williams",
+    "order_offset": 2,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112102": {
+  "111104": {
     "provider": "Foundry",
     "model": "gpt-6.2-sol",
     "label": "GPT-6.2 Sol",
@@ -6273,12 +6234,12 @@
     "lineage": "GPT Sol",
     "release": "2026-11-18",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 3,
+    "question_order": "williams",
+    "order_offset": 4,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112103": {
+  "111105": {
     "provider": "Foundry",
     "model": "gpt-6.2-sol",
     "label": "GPT-6.2 Sol",
@@ -6286,12 +6247,12 @@
     "lineage": "GPT Sol",
     "release": "2026-11-18",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 4,
+    "question_order": "williams",
+    "order_offset": 5,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112104": {
+  "111106": {
     "provider": "Foundry",
     "model": "gpt-6.2-sol",
     "label": "GPT-6.2 Sol",
@@ -6299,12 +6260,12 @@
     "lineage": "GPT Sol",
     "release": "2026-11-18",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 5,
+    "question_order": "williams",
+    "order_offset": 6,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112105": {
+  "111108": {
     "provider": "Foundry",
     "model": "gpt-6.2-sol",
     "label": "GPT-6.2 Sol",
@@ -6312,12 +6273,12 @@
     "lineage": "GPT Sol",
     "release": "2026-11-18",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 6,
+    "question_order": "williams",
+    "order_offset": 8,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112106": {
+  "111109": {
     "provider": "Foundry",
     "model": "gpt-6.2-sol",
     "label": "GPT-6.2 Sol",
@@ -6325,51 +6286,12 @@
     "lineage": "GPT Sol",
     "release": "2026-11-18",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 7,
+    "question_order": "williams",
+    "order_offset": 9,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112107": {
-    "provider": "Foundry",
-    "model": "gpt-6.2-sol",
-    "label": "GPT-6.2 Sol",
-    "vendor": "OpenAI",
-    "lineage": "GPT Sol",
-    "release": "2026-11-18",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 8,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112108": {
-    "provider": "Foundry",
-    "model": "gpt-6.2-sol",
-    "label": "GPT-6.2 Sol",
-    "vendor": "OpenAI",
-    "lineage": "GPT Sol",
-    "release": "2026-11-18",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 9,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112109": {
-    "provider": "Foundry",
-    "model": "gpt-6.2-sol",
-    "label": "GPT-6.2 Sol",
-    "vendor": "OpenAI",
-    "lineage": "GPT Sol",
-    "release": "2026-11-18",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 10,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112200": {
+  "111201": {
     "provider": "Foundry",
     "model": "grok-4.7",
     "label": "Grok 4.7",
@@ -6377,12 +6299,12 @@
     "lineage": "Grok",
     "release": "2026-09-21",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 1,
+    "question_order": "williams",
+    "order_offset": 1,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112201": {
+  "111202": {
     "provider": "Foundry",
     "model": "grok-4.7",
     "label": "Grok 4.7",
@@ -6390,12 +6312,12 @@
     "lineage": "Grok",
     "release": "2026-09-21",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 2,
+    "question_order": "williams",
+    "order_offset": 2,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112202": {
+  "111204": {
     "provider": "Foundry",
     "model": "grok-4.7",
     "label": "Grok 4.7",
@@ -6403,12 +6325,12 @@
     "lineage": "Grok",
     "release": "2026-09-21",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 3,
+    "question_order": "williams",
+    "order_offset": 4,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112203": {
+  "111205": {
     "provider": "Foundry",
     "model": "grok-4.7",
     "label": "Grok 4.7",
@@ -6416,12 +6338,12 @@
     "lineage": "Grok",
     "release": "2026-09-21",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 4,
+    "question_order": "williams",
+    "order_offset": 5,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112204": {
+  "111206": {
     "provider": "Foundry",
     "model": "grok-4.7",
     "label": "Grok 4.7",
@@ -6429,12 +6351,12 @@
     "lineage": "Grok",
     "release": "2026-09-21",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 5,
+    "question_order": "williams",
+    "order_offset": 6,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112205": {
+  "111208": {
     "provider": "Foundry",
     "model": "grok-4.7",
     "label": "Grok 4.7",
@@ -6442,12 +6364,12 @@
     "lineage": "Grok",
     "release": "2026-09-21",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 6,
+    "question_order": "williams",
+    "order_offset": 8,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112206": {
+  "111209": {
     "provider": "Foundry",
     "model": "grok-4.7",
     "label": "Grok 4.7",
@@ -6455,51 +6377,12 @@
     "lineage": "Grok",
     "release": "2026-09-21",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 7,
+    "question_order": "williams",
+    "order_offset": 9,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112207": {
-    "provider": "Foundry",
-    "model": "grok-4.7",
-    "label": "Grok 4.7",
-    "vendor": "xAI",
-    "lineage": "Grok",
-    "release": "2026-09-21",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 8,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112208": {
-    "provider": "Foundry",
-    "model": "grok-4.7",
-    "label": "Grok 4.7",
-    "vendor": "xAI",
-    "lineage": "Grok",
-    "release": "2026-09-21",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 9,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112209": {
-    "provider": "Foundry",
-    "model": "grok-4.7",
-    "label": "Grok 4.7",
-    "vendor": "xAI",
-    "lineage": "Grok",
-    "release": "2026-09-21",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 10,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112300": {
+  "111301": {
     "provider": "Foundry",
     "model": "DeepSeek-V4.1-Flash",
     "label": "DeepSeek 4.1 Flash",
@@ -6507,12 +6390,12 @@
     "lineage": "DeepSeek Flash",
     "release": "2026-09-10",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 1,
+    "question_order": "williams",
+    "order_offset": 1,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112301": {
+  "111302": {
     "provider": "Foundry",
     "model": "DeepSeek-V4.1-Flash",
     "label": "DeepSeek 4.1 Flash",
@@ -6520,12 +6403,12 @@
     "lineage": "DeepSeek Flash",
     "release": "2026-09-10",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 2,
+    "question_order": "williams",
+    "order_offset": 2,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112302": {
+  "111304": {
     "provider": "Foundry",
     "model": "DeepSeek-V4.1-Flash",
     "label": "DeepSeek 4.1 Flash",
@@ -6533,12 +6416,12 @@
     "lineage": "DeepSeek Flash",
     "release": "2026-09-10",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 3,
+    "question_order": "williams",
+    "order_offset": 4,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112303": {
+  "111305": {
     "provider": "Foundry",
     "model": "DeepSeek-V4.1-Flash",
     "label": "DeepSeek 4.1 Flash",
@@ -6546,12 +6429,12 @@
     "lineage": "DeepSeek Flash",
     "release": "2026-09-10",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 4,
+    "question_order": "williams",
+    "order_offset": 5,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112304": {
+  "111306": {
     "provider": "Foundry",
     "model": "DeepSeek-V4.1-Flash",
     "label": "DeepSeek 4.1 Flash",
@@ -6559,12 +6442,12 @@
     "lineage": "DeepSeek Flash",
     "release": "2026-09-10",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 5,
+    "question_order": "williams",
+    "order_offset": 6,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112305": {
+  "111308": {
     "provider": "Foundry",
     "model": "DeepSeek-V4.1-Flash",
     "label": "DeepSeek 4.1 Flash",
@@ -6572,12 +6455,12 @@
     "lineage": "DeepSeek Flash",
     "release": "2026-09-10",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 6,
+    "question_order": "williams",
+    "order_offset": 8,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112306": {
+  "111309": {
     "provider": "Foundry",
     "model": "DeepSeek-V4.1-Flash",
     "label": "DeepSeek 4.1 Flash",
@@ -6585,51 +6468,12 @@
     "lineage": "DeepSeek Flash",
     "release": "2026-09-10",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 7,
+    "question_order": "williams",
+    "order_offset": 9,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112307": {
-    "provider": "Foundry",
-    "model": "DeepSeek-V4.1-Flash",
-    "label": "DeepSeek 4.1 Flash",
-    "vendor": "DeepSeek",
-    "lineage": "DeepSeek Flash",
-    "release": "2026-09-10",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 8,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112308": {
-    "provider": "Foundry",
-    "model": "DeepSeek-V4.1-Flash",
-    "label": "DeepSeek 4.1 Flash",
-    "vendor": "DeepSeek",
-    "lineage": "DeepSeek Flash",
-    "release": "2026-09-10",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 9,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112309": {
-    "provider": "Foundry",
-    "model": "DeepSeek-V4.1-Flash",
-    "label": "DeepSeek 4.1 Flash",
-    "vendor": "DeepSeek",
-    "lineage": "DeepSeek Flash",
-    "release": "2026-09-10",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 10,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112400": {
+  "111401": {
     "provider": "Foundry",
     "model": "mistral-medium-3-5",
     "label": "Mistral M 3.5",
@@ -6637,12 +6481,12 @@
     "lineage": "Mistral Medium",
     "release": "2026-04-28",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 1,
+    "question_order": "williams",
+    "order_offset": 1,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112401": {
+  "111402": {
     "provider": "Foundry",
     "model": "mistral-medium-3-5",
     "label": "Mistral M 3.5",
@@ -6650,12 +6494,12 @@
     "lineage": "Mistral Medium",
     "release": "2026-04-28",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 2,
+    "question_order": "williams",
+    "order_offset": 2,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112402": {
+  "111404": {
     "provider": "Foundry",
     "model": "mistral-medium-3-5",
     "label": "Mistral M 3.5",
@@ -6663,12 +6507,12 @@
     "lineage": "Mistral Medium",
     "release": "2026-04-28",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 3,
+    "question_order": "williams",
+    "order_offset": 4,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112403": {
+  "111405": {
     "provider": "Foundry",
     "model": "mistral-medium-3-5",
     "label": "Mistral M 3.5",
@@ -6676,12 +6520,12 @@
     "lineage": "Mistral Medium",
     "release": "2026-04-28",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 4,
+    "question_order": "williams",
+    "order_offset": 5,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112404": {
+  "111406": {
     "provider": "Foundry",
     "model": "mistral-medium-3-5",
     "label": "Mistral M 3.5",
@@ -6689,12 +6533,12 @@
     "lineage": "Mistral Medium",
     "release": "2026-04-28",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 5,
+    "question_order": "williams",
+    "order_offset": 6,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112405": {
+  "111408": {
     "provider": "Foundry",
     "model": "mistral-medium-3-5",
     "label": "Mistral M 3.5",
@@ -6702,12 +6546,12 @@
     "lineage": "Mistral Medium",
     "release": "2026-04-28",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 6,
+    "question_order": "williams",
+    "order_offset": 8,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112406": {
+  "111409": {
     "provider": "Foundry",
     "model": "mistral-medium-3-5",
     "label": "Mistral M 3.5",
@@ -6715,51 +6559,12 @@
     "lineage": "Mistral Medium",
     "release": "2026-04-28",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 7,
+    "question_order": "williams",
+    "order_offset": 9,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112407": {
-    "provider": "Foundry",
-    "model": "mistral-medium-3-5",
-    "label": "Mistral M 3.5",
-    "vendor": "Mistral",
-    "lineage": "Mistral Medium",
-    "release": "2026-04-28",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 8,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112408": {
-    "provider": "Foundry",
-    "model": "mistral-medium-3-5",
-    "label": "Mistral M 3.5",
-    "vendor": "Mistral",
-    "lineage": "Mistral Medium",
-    "release": "2026-04-28",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 9,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112409": {
-    "provider": "Foundry",
-    "model": "mistral-medium-3-5",
-    "label": "Mistral M 3.5",
-    "vendor": "Mistral",
-    "lineage": "Mistral Medium",
-    "release": "2026-04-28",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 10,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112500": {
+  "111501": {
     "provider": "Foundry",
     "model": "Kimi-K2.6",
     "label": "Kimi K2.6",
@@ -6767,12 +6572,12 @@
     "lineage": "Kimi",
     "release": "2026-04-20",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 1,
+    "question_order": "williams",
+    "order_offset": 1,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112501": {
+  "111502": {
     "provider": "Foundry",
     "model": "Kimi-K2.6",
     "label": "Kimi K2.6",
@@ -6780,12 +6585,12 @@
     "lineage": "Kimi",
     "release": "2026-04-20",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 2,
+    "question_order": "williams",
+    "order_offset": 2,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112502": {
+  "111504": {
     "provider": "Foundry",
     "model": "Kimi-K2.6",
     "label": "Kimi K2.6",
@@ -6793,12 +6598,12 @@
     "lineage": "Kimi",
     "release": "2026-04-20",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 3,
+    "question_order": "williams",
+    "order_offset": 4,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112503": {
+  "111505": {
     "provider": "Foundry",
     "model": "Kimi-K2.6",
     "label": "Kimi K2.6",
@@ -6806,12 +6611,12 @@
     "lineage": "Kimi",
     "release": "2026-04-20",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 4,
+    "question_order": "williams",
+    "order_offset": 5,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112504": {
+  "111506": {
     "provider": "Foundry",
     "model": "Kimi-K2.6",
     "label": "Kimi K2.6",
@@ -6819,12 +6624,12 @@
     "lineage": "Kimi",
     "release": "2026-04-20",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 5,
+    "question_order": "williams",
+    "order_offset": 6,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112505": {
+  "111508": {
     "provider": "Foundry",
     "model": "Kimi-K2.6",
     "label": "Kimi K2.6",
@@ -6832,12 +6637,12 @@
     "lineage": "Kimi",
     "release": "2026-04-20",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 6,
+    "question_order": "williams",
+    "order_offset": 8,
     "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   },
-  "112506": {
+  "111509": {
     "provider": "Foundry",
     "model": "Kimi-K2.6",
     "label": "Kimi K2.6",
@@ -6845,48 +6650,9 @@
     "lineage": "Kimi",
     "release": "2026-04-20",
     "language": "EN",
-    "question_order": "random",
-    "order_seed": 7,
+    "question_order": "williams",
+    "order_offset": 9,
     "batch": "v1",
-    "study": "order-random"
-  },
-  "112507": {
-    "provider": "Foundry",
-    "model": "Kimi-K2.6",
-    "label": "Kimi K2.6",
-    "vendor": "Moonshot",
-    "lineage": "Kimi",
-    "release": "2026-04-20",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 8,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112508": {
-    "provider": "Foundry",
-    "model": "Kimi-K2.6",
-    "label": "Kimi K2.6",
-    "vendor": "Moonshot",
-    "lineage": "Kimi",
-    "release": "2026-04-20",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 9,
-    "batch": "v1",
-    "study": "order-random"
-  },
-  "112509": {
-    "provider": "Foundry",
-    "model": "Kimi-K2.6",
-    "label": "Kimi K2.6",
-    "vendor": "Moonshot",
-    "lineage": "Kimi",
-    "release": "2026-04-20",
-    "language": "EN",
-    "question_order": "random",
-    "order_seed": 10,
-    "batch": "v1",
-    "study": "order-random"
+    "study": "order-full"
   }
 }
