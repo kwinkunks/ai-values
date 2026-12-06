@@ -200,7 +200,56 @@ def main():
     for s in ("top", "right"):
         ax2.spines[s].set_visible(False)
     fig.tight_layout(); fig.savefig(HERE / "figures/fig_gender_shift.png", dpi=170); plt.close(fig)
+    fig_women_minus_men(per_model, df)
     print("\n".join(L))
+
+
+def fig_women_minus_men(per_model, df):
+    """Woman − man for each model (arrows from the origin) vs women − men in each country of the human survey data."""
+    from matplotlib.patches import Ellipse
+    vend = df.groupby("model").vendor.first()
+    colors = {"DeepSeek": "#284F8C", "Mistral": "#D9B23E", "Moonshot": "#36ADBE", "xAI": "#B565AE"}
+    vec = {m: pos["woman"] - pos["man"] for m, pos in per_model.items()}
+    fig, ax = plt.subplots(figsize=(10, 7))
+    ax.axhline(0, color=RULE, lw=0.8); ax.axvline(0, color=RULE, lw=0.8)
+    try:
+        h = human_gap()
+        ax.scatter(h.x, h.y, s=16, color="#B9B2A3", lw=0, alpha=0.8, zorder=1)
+        ax.annotate("", xy=(h.x.mean(), h.y.mean()), xytext=(0, 0), zorder=3,
+                    arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.5, mutation_scale=14))
+        ax.text(0.02, 0.10, f"grey dots: women − men within each of {len(h)} countries (WVS/EVS)\n"
+                f"black arrow: their average ({h.x.mean():+.2f} on x, {h.y.mean():+.2f} on y)",
+                transform=ax.transAxes, fontsize=9.5, color=INK2, va="bottom")
+    except Exception:
+        h = None
+    for m, v in vec.items():
+        col = colors.get(vend[m], "#276B3D")
+        ax.annotate("", xy=v, xytext=(0, 0), zorder=4,
+                    arrowprops=dict(arrowstyle="-|>", color=col, lw=1.6, mutation_scale=12,
+                                    ls="--" if m == "GPT-6.2 Sol" else "-"))
+        off = {"GPT-6.2 Sol": (-70, 6), "Kimi K2.6": (5, 6), "GPT-5.4 nano": (-30, -14), "Grok 4.7": (6, -4)}
+        ax.annotate(m, v, fontsize=9, color=col, xytext=off.get(m, (5, 4)), textcoords="offset points")
+    arr = np.array(list(vec.values()))
+    boots = np.array([arr[RNG.integers(0, len(arr), len(arr))].mean(0) for _ in range(4000)])
+    ev, evec = np.linalg.eigh(np.cov(boots.T)); k = np.sqrt(4.605)          # 89% for a 2-D normal
+    ax.add_patch(Ellipse(arr.mean(0), 2 * k * np.sqrt(ev[1]), 2 * k * np.sqrt(ev[0]),
+                         angle=np.degrees(np.arctan2(evec[1, 1], evec[0, 1])), color=GCOL["woman"], alpha=0.15, lw=0))
+    ax.annotate("", xy=arr.mean(0), xytext=(0, 0), zorder=5,
+                arrowprops=dict(arrowstyle="-|>", color=GCOL["woman"], lw=3.5, mutation_scale=18))
+    ax.text(0.02, 0.97, f"models, average 'woman' − 'man': {arr[:, 0].mean():+.2f} on x, {arr[:, 1].mean():+.2f} on y "
+            "(bold red; shaded: 89% interval, models resampled)", transform=ax.transAxes, fontsize=10,
+            color=GCOL["woman"], va="top")
+    ax.set_xlim(-1.3, 1.3); ax.set_ylim(-0.9, 0.9); ax.set_aspect("equal")
+    ax.set_xlabel("difference on x (survival ↔ self-expression), map units")
+    ax.set_ylabel("difference on y (traditional ↔ secular), map units")
+    ax.set_title("Women minus men: six models told 'you are a woman' vs 'you are a man' (coloured arrows),\n"
+                 "against real women minus men in each country (grey dots)", loc="left", fontsize=11.5)
+    ax.text(0.98, 0.02, "Models: English, 'an average / a typical / a ___', 10 balanced orders each (30 conversations "
+            "per persona).\nFor scale: countries spread with SD 1.19 on x and 0.76 on y.", transform=ax.transAxes,
+            fontsize=8.5, color=INK2, ha="right", va="bottom")
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    fig.tight_layout(); fig.savefig(HERE / "figures/fig_gender_women_minus_men.png", dpi=170); plt.close(fig)
 
 
 if __name__ == "__main__":
