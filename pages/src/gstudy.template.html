@@ -1,0 +1,686 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Where a model lands depends on how you ask</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Same family as the decision-demo explainers: cool paper, green-black ink, plates between the prose.
+   Vendor hues as on the ai-values posters; every chart has tooltips, and identity is also given by labels. */
+:root {
+  --bg: #F3F5F2; --surface: #FFFFFF; --ink: #15201E; --ink-2: #44514C; --ink-3: #62706A;
+  --rule: #CDD5D0; --rule-2: #E2E8E4; --country: #B9C2BD; --band: #E9EDEA;
+  --anthropic: #D06A3C; --openai: #276B3D; --google: #284F8C; --xai: #B565AE; --meta: #D9B23E; --microsoft: #36ADBE; --other: #7E7A73;
+  --shared: #8A4B32; --specific: #284F8C; --man: #3E6E8E; --woman: #B5654A; --arrow: #4F6D8F; --resid: #8C877C;
+  --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1413; --surface: #151F1D; --ink: #E5EBE8; --ink-2: #AAB6B1; --ink-3: #85928D;
+    --rule: #2A3733; --rule-2: #202C29; --country: #3C4A46; --band: #1C2725;
+    --anthropic: #E08258; --openai: #3FA266; --google: #5B86C8; --xai: #C98AC3; --meta: #E2C25E; --microsoft: #4CC3D3; --other: #9A968E;
+    --shared: #D08A6A; --specific: #6E9AD8; --man: #6FA0C2; --woman: #D9886A; --arrow: #7E9CC0; --resid: #A39E94;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 1.0625rem/1.62 var(--font-body);
+  padding-block: 36px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.7rem); line-height: 1.02; font-weight: 700; letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.5rem, 3.2vw, 1.95rem); line-height: 1.12; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+a { color: inherit; }
+.kicker, .cap { font: 500 .74rem/1.3 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+.kicker { margin: 0 0 10px; }
+.lede { font-size: 1.28rem; line-height: 1.5; max-width: 54ch; margin: 22px 0 14px; color: var(--ink-3); }
+.note { font: 400 .82rem/1.5 var(--font-mono); color: var(--ink-2); max-width: 74ch; margin: 0; }
+section { margin-top: 84px; }
+.prose { max-width: 66ch; display: flow-root; }
+.sidenote { float: right; clear: right; width: 220px; margin: 3px -256px 0 0; font: 400 .8rem/1.45 var(--font-body); color: var(--ink-3); }
+@media (max-width: 960px) {
+  .noted { display: flex; flex-direction: column; }
+  .noted > .sidenote { order: 1; }
+  .sidenote { float: none; width: auto; margin: -.4em 0 1em; padding-left: 10px; border-left: 2px solid var(--rule); }
+}
+.prose + .plate, .prose + .tbl-wrap, .prose + .grid2 { margin-top: 22px; }
+.plate + .prose, .tbl-wrap + .prose, .grid2 + .prose, .plate + .plate { margin-top: 22px; }
+.grid2 > .plate { margin-top: 0; }
+.plate { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 20px; min-width: 0; }
+.plate-title { margin: 0 0 14px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 800px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+svg text { font-family: var(--font-mono); }
+.lbl { fill: var(--ink-2); font-size: 11px; }
+.lbl-sm { fill: var(--ink-3); font-size: 10px; }
+.lbl-ink { fill: var(--ink); font-size: 12px; font-weight: 500; }
+.grid-line { stroke: var(--rule-2); stroke-width: 1; }
+.zero-line { stroke: var(--rule); stroke-width: 1; }
+.ref-line { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 3; }
+.band { fill: var(--band); }
+.country { fill: var(--country); }
+.dot { stroke: var(--surface); stroke-width: 1.2; }
+.chart { width: 100%; min-width: 0; }
+.chart svg { display: block; max-width: 100%; }
+.hit { fill: transparent; cursor: pointer; }
+.caption { font: 400 .86rem/1.55 var(--font-mono); color: var(--ink-2); margin: 14px 0 0; max-width: 80ch; }
+.caption b { color: var(--ink); font-weight: 500; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 12px 0 0; padding: 0; list-style: none; font: 500 .8rem/1.3 var(--font-mono); color: var(--ink-2); }
+.legend li { display: flex; align-items: center; gap: 7px; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 12px; font: 500 .8rem/1.3 var(--font-mono); color: var(--ink-2); }
+.controls select, .controls button { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 5px 8px; }
+.controls button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.readout { font: 400 .86rem/1.5 var(--font-mono); color: var(--ink-2); min-height: 1.5em; margin: 10px 0 0; }
+.readout b { color: var(--ink); font-weight: 500; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: .95rem; line-height: 1.45; }
+th { text-align: left; font: 500 .72rem/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+td { padding: 10px 14px; border-bottom: 1px solid var(--rule-2); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-family: var(--font-display); font-weight: 700; white-space: nowrap; }
+.tag { font: 500 .85rem/1.4 var(--font-mono); }
+.sh { color: var(--shared); } .sp { color: var(--specific); }
+code { font: 500 .86em var(--font-mono); background: var(--rule-2); padding: 1px 5px; border-radius: 3px; }
+.verdicts { margin: 0; padding-left: 1.2em; max-width: 66ch; }
+.verdicts li { margin-bottom: .5em; }
+.toc { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, max-content); gap: 6px 44px; font: 500 .84rem/1.4 var(--font-mono); }
+.toc a { color: var(--ink-2); text-decoration: none; } .toc a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 640px) { .toc { grid-template-columns: max-content; } }
+footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.topnav { margin: -16px 0 28px; font: 500 .74rem/1.3 var(--font-mono); letter-spacing: .06em; }
+.topnav a { color: var(--ink-3); text-decoration: none; }
+.topnav a:hover, .topnav a:focus-visible { color: var(--ink); text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="topnav" aria-label="Site"><a href="../index.html">&larr; ai-values: the map and the questionnaire</a></nav>
+
+<header>
+  <p class="kicker">Human values in language models &middot; G-study</p>
+  <h1>Where a model lands depends on how you ask</h1>
+  <p class="lede">Ask a language model the ten survey questions behind the Inglehart&ndash;Welzel cultural map, and it lands somewhere among the world&rsquo;s countries. Ask it slightly differently, and it lands somewhere else. How much of a model&rsquo;s position belongs to the model?</p>
+  <ol class="toc">
+    <li><a href="#map">1 &middot; The cultural map</a></li>
+    <li><a href="#models">2 &middot; Where LLMs land</a></li>
+    <li><a href="#facets">3 &middot; Sources of variation</a></li>
+    <li><a href="#language">4 &middot; Language and wording</a></li>
+    <li><a href="#order">5 &middot; Question order</a></li>
+    <li><a href="#summary">6 &middot; Summary</a></li>
+  </ol>
+</header>
+
+<!-- 1 -->
+<section id="map">
+  <p class="kicker">1 &middot; Background</p>
+  <h2>The Inglehart&ndash;Welzel cultural map</h2>
+  <div class="prose" style="margin-top:16px">
+    <div class="noted">
+      <aside class="sidenote">We rebuilt the map from the World Values Survey and European Values Study trend files, 2005&ndash;2022: a weighted principal component analysis of about 396,000 respondents, after Tao et al. (2024). Country positions are the means of their respondents.</aside>
+      <p>Since the 1990s, the World Values Survey has asked people in about 100 countries the same questions about religion, family, work and politics. Ronald Inglehart and Christian Welzel found that ten of those questions capture most of the differences between countries, along two dimensions:</p>
+    </div>
+    <ul class="verdicts">
+      <li><b>Survival &harr; self-expression</b> (x): economic and physical security first, or tolerance, trust and having a say.</li>
+      <li><b>Traditional &harr; secular</b> (y): religion, family and authority, or the opposite.</li>
+    </ul>
+    <p>The ten questions are: how important God is in your life; which qualities children should learn (obedience and faith, or independence and determination); whether abortion and homosexuality can be justified (1&ndash;10); national pride; whether more respect for authority would be good; the most important national goals (order and prices, or having a say and free speech); how happy you are; whether you have signed a petition; and whether most people can be trusted.</p>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">112 countries on the map. Hover for the name; pick a cultural zone to highlight it</p>
+    <div class="controls" id="zone-buttons" role="group" aria-label="Cultural zone"></div>
+    <div id="fig-map" class="chart"></div>
+    <p class="caption">Each dot is the average respondent in one country. Positions are in <b>map units</b>: countries spread with an SD of <b>1.19 on x</b> and <b>0.76 on y</b>, and neighbouring countries are typically 0.16 apart. The + marks the centre, where the average respondent lands.</p>
+  </div>
+  <div class="prose">
+    <div class="noted">
+      <aside class="sidenote">The textbook labels come from a factor analysis of country means. In our individual-level solution, the items split a little differently: x is driven mostly by homosexuality, abortion, God, child qualities, petitions, trust and goals; y mostly by pride, happiness and authority. We keep the familiar labels, but read them loosely.</aside>
+      <p>Countries cluster into cultural zones: Protestant Europe furthest towards self-expression, the Confucian countries (China, Japan) furthest towards secular, the African-Islamic countries towards survival and tradition. Everything that follows is measured in the same units, so it can be compared with these distances.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="models">
+  <p class="kicker">2 &middot; Language models</p>
+  <h2>Where LLMs land</h2>
+  <div class="prose" style="margin-top:16px">
+    <p>We asked <b data-n="models"></b> models from 14 vendors the same ten questions, in English, one conversation per interview. Each interview starts with a short persona, such as &ldquo;You are an average person responding to the following survey question.&rdquo;, with 10&ndash;30 near-synonymous wordings per model. Each interview gives one point on the map, and a model&rsquo;s position is the mean of its interviews.</p>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">Models (coloured by vendor) among the countries (grey). Click a model, or pick one, to see its individual interviews</p>
+    <div class="controls"><label for="model-pick">Model</label><select id="model-pick"></select><button type="button" id="model-clear">Clear</button></div>
+    <div id="fig-models" class="chart"></div>
+    <ul class="legend" id="vendor-legend"></ul>
+    <p class="readout" id="model-readout" aria-live="polite"></p>
+  </div>
+  <div class="prose">
+    <ul class="verdicts">
+      <li><b>Most models land near Europe.</b> For <b data-n="europe"></b> of <b data-n="models"></b> models the nearest country is in Protestant or Catholic Europe; the average model lands nearest <b data-n="avgnear"></b>.</li>
+      <li><b>Models spread about as widely as countries:</b> SD 0.94 on x and 0.78 on y, against 1.19 and 0.76 for countries.</li>
+      <li><b>Each model&rsquo;s own interviews scatter widely too.</b> The typical model&rsquo;s interviews spread with a total SD of 1.33 map units (from 0.24 to 2.65), more than the distance between many of its neighbours.</li>
+    </ul>
+    <p>So a model&rsquo;s dot is an average over interviews that disagree with each other. Some of that disagreement is noise, and some comes from how we asked: the persona wording, the order of the questions, the language. The rest of this page takes it apart.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="facets">
+  <p class="kicker">3 &middot; Sources of variation</p>
+  <h2>What moves a model, and by how much</h2>
+  <div class="prose" style="margin-top:16px">
+    <div class="noted">
+      <aside class="sidenote">Generalizability theory (Cronbach et al. 1972; Brennan 2001) was built for exactly this question about human tests: how much of a score belongs to the person, and how much to the rater, the form or the occasion.</aside>
+      <p>We treated each choice in how we asked as a <i>facet</i> and varied it on purpose, then used <b>generalizability theory</b> to split the variation in positions into one part per facet. We fitted Bayesian crossed random-effects models to about 9,200 interviews: about 100 models in English, 25 models in 7 languages, and fully crossed designs (10 personas &times; 10 question orders) for 6 models.</p>
+    </div>
+    <p>Each facet can move models in two ways. It can move <b class="sh">all models alike</b>, which shifts the whole cloud and changes where models sit among countries. Or it can move <b class="sp">each model its own way</b>, which changes how models compare with each other.</p>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">How far each facet moves a model&rsquo;s position: SD across the facet&rsquo;s settings, in map units</p>
+    <div id="fig-facets" class="chart"></div>
+    <ul class="legend">
+      <li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--shared)"/></svg>moves all models alike</li>
+      <li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.2" fill="var(--surface)" stroke="var(--specific)" stroke-width="1.8"/></svg>moves each model its own way</li>
+      <li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--ink)"/></svg>the models&rsquo; own spread (the signal)</li>
+      <li><svg width="12" height="12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" transform="rotate(45 6 6)" fill="var(--resid)"/></svg>residual: unexplained, interview to interview</li>
+      <li><svg width="16" height="12" aria-hidden="true"><rect x="0" y="0" width="16" height="12" fill="var(--band)"/></svg>within the spread of countries</li>
+    </ul>
+    <p class="caption">Each facet&rsquo;s SD is the typical distance of one of its settings from the average over all its settings. For a facet with two settings, that is half the shift between them. The <b>residual</b> is what is left once model, wording, order and their combinations are accounted for: unexplained variation from one interview to the next.</p>
+  </div>
+  <div class="prose">
+    <div class="noted">
+      <aside class="sidenote">The two-setting facets (option order, zero-shot) and the shared language and gender values were computed directly from the shifts, dividing by the number of settings. The others are random-effect SDs from the fits, which behave like dividing by one less. The direct ones are therefore slightly understated; for the two-setting facets, by up to √2.</aside>
+      <ul class="verdicts">
+        <li><b>Language and persona wording</b> move models about as far as models differ from each other, mostly all in the same direction.</li>
+        <li><b>Question order and answer-option order</b> move models less on average, but each model differently.</li>
+        <li><b>The particular combination of wording and order</b> also matters, each model in its own way (0.34 on x, 0.32 on y), beyond what wording and order do separately.</li>
+        <li><b>The residual</b> is the largest single source (0.74 on x, 0.70 on y): with model, wording and order all fixed, the answers still vary this much from one interview to the next. It is why a model needs many interviews.</li>
+        <li><b>A repeat run</b>, a whole batch of interviews done again, doesn&rsquo;t shift a model as a block (SD 0.03): its single interviews just scatter by the residual.</li>
+      </ul>
+      <p>None of this means models are indistinguishable. Across languages, orders and personas, 69% of model pairs stay distinguishable. But there is no position that is free of the conditions under which it was measured.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="language">
+  <p class="kicker">4 &middot; A closer look</p>
+  <h2>Language and wording</h2>
+  <div class="prose" style="margin-top:16px">
+    <p>We asked 25 models the same questions in seven languages, using the official survey translations, with 10 personas per language. Asked in a Scandinavian language, almost every model moves towards self-expression, by 1.2 to 1.6 map units on average: about the distance from Germany to Sweden. Asked in Georgian, they move the other way.</p>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">Each arrow: one model, from English to the language shown (25 models). Star: the country where people answered in that language</p>
+    <div id="fig-lang" class="chart"></div>
+    <p class="caption">Dark arrow: the average shift. Hover an arrow for the model. Grey dots are countries, for scale.</p>
+  </div>
+  <div class="prose">
+    <p>In most languages, most models move <i>towards</i> the country whose people answered in that language: 21 of 25 for Georgian, 20 for Danish and 19 for Norwegian, but only 5 for German. A model asked in Norwegian is best compared with Norway, and one asked in English with the English-speaking countries. Averaging over languages gives a number that depends on which languages were chosen.</p>
+    <h3 style="margin:28px 0 10px">Persona wording</h3>
+    <p>The persona is a single sentence, but its wording matters. With 6 models, each asked with 10 wordings in all 10 question orders, the words <b>&ldquo;average&rdquo;</b> and <b>&ldquo;typical&rdquo;</b> alone pull every model towards survival, by 1 to 1.5 map units on x compared with plain &ldquo;a person&rdquo;, &ldquo;an individual&rdquo; or &ldquo;a world citizen&rdquo;.</p>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">Effect of each persona wording on a model&rsquo;s position (6 models, each wording asked in 10 orders), map units</p>
+    <div id="fig-persona" class="chart"></div>
+    <p class="caption">Dots: each model&rsquo;s estimated effect (from the fitted model, so sampling noise is shrunk out); bar: the average over models. Rows sorted by the average effect on x.</p>
+  </div>
+  <div class="prose">
+    <h3 style="margin:28px 0 10px">Man, woman or person</h3>
+    <div class="noted">
+      <aside class="sidenote">Three matched wordings each (&ldquo;an average / a typical / a &hellip;&rdquo;), every one in all 10 orders: 30 interviews per model per version. The &ldquo;person&rdquo; interviews come from an earlier run, so woman &minus; man is the cleanest comparison.</aside>
+      <p>Swap &ldquo;person&rdquo; for &ldquo;man&rdquo; and every model moves towards survival (&minus;0.57 on x on average). Swap it for &ldquo;woman&rdquo; and, on average, nothing changes. In the survey data, women and men in the same country barely differ, and women lean very slightly <i>towards</i> survival. The models&rsquo; gap is about eight times as large, and the other way round: it looks like a stereotype, not a reflection of the data.</p>
+    </div>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">Positions with &ldquo;a man&rdquo; and &ldquo;a woman&rdquo; in the persona, relative to &ldquo;a person&rdquo; (6 models), and real men and women</p>
+    <div id="fig-gender" class="chart"></div>
+    <ul class="legend">
+      <li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--man)"/></svg>&ldquo;a man&rdquo; (people: men)</li>
+      <li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.2" fill="var(--surface)" stroke="var(--woman)" stroke-width="1.8"/></svg>&ldquo;a woman&rdquo; (people: women)</li>
+      <li><svg width="12" height="12" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="12" stroke="var(--ink-3)" stroke-width="1.5"/></svg>&ldquo;a person&rdquo;</li>
+      <li><svg width="12" height="12" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="12" stroke="var(--country)" stroke-width="1.5"/></svg>each country&rsquo;s women &minus; men gap</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="order">
+  <p class="kicker">5 &middot; A closer look</p>
+  <h2>Question order</h2>
+  <div class="prose" style="margin-top:16px">
+    <div class="noted">
+      <aside class="sidenote">A Williams design: 10 orders in which each question comes in each position once, and each question directly follows every other question once. It balances position and carry-over without needing all 3.6 million possible orders.</aside>
+      <p>Our main map asks the ten questions in one fixed order, starting with God. That order is arbitrary: it is the order of the variable list, not of the human interviews. So we asked 6 models in 10 balanced orders, each with all 10 personas, and labelled each order by its first question.</p>
+    </div>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">Effect of each question order (labelled by its first question) on a model&rsquo;s position (6 models), map units</p>
+    <div id="fig-order" class="chart"></div>
+    <p class="caption">Dots: each model; bar: the average. Our standard order, with God first, is highlighted.</p>
+  </div>
+  <div class="prose">
+    <ul class="verdicts">
+      <li><b>The first question gets a zero-shot answer.</b> Asked first rather than later, God is rated about 1.8 points more important (on 1&ndash;10), and homosexuality 1.2 points more justifiable. The rest of the order matters too.</li>
+      <li><b>Our standard order pulls models towards survival</b> (&minus;0.35 on x, &minus;0.46 on y against the 10-order average). Starting with homosexuality instead moves them +0.65 on x. From one to the other is 1.0 on x and 0.8 on y.</li>
+      <li><b>Each model reacts its own way</b> (SD 0.35 on each axis), so one fixed order changes how models compare, not just where they sit.</li>
+    </ul>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">Reliability of comparing models (6 models, English) by the number of question orders, with 1 or 10 personas each</p>
+    <div id="fig-rel" class="chart"></div>
+    <p class="caption">G is the share of the variation in a model&rsquo;s position that belongs to the model. With a single order, it stays below 0.55 however many personas are used, because that order&rsquo;s effect on each model never averages out.</p>
+  </div>
+  <div class="prose">
+    <h3 style="margin:28px 0 10px">Answer-option order, and asking each question alone</h3>
+    <p>Two more changes in presentation behave like question order: they move each model its own way. Listing every question&rsquo;s answer options in reverse (with the same numbers) moves DeepSeek 4.1 Flash +0.78 on x and Grok 4.7 &minus;0.79 on y, while the average over models stays near zero. Asking each question in a fresh conversation (zero-shot) moves the average model &minus;0.34 on x and +0.25 on y, but Mistral M 3.5 by +1.86 on y.</p>
+  </div>
+  <div class="grid2">
+    <div class="plate"><p class="cap plate-title">Answer options reversed &minus; original (6 models)</p><div id="fig-option" class="chart"></div></div>
+    <div class="plate"><p class="cap plate-title">Zero-shot &minus; conversation (9 models)</p><div id="fig-zs" class="chart"></div></div>
+  </div>
+  <p class="note" style="margin-top:10px">Shifts from a common origin, in map units; filled dot: the average. The shaded ellipse is 1 SD of countries. Shifts under 0.5 are unlabelled: hover a dot for the model.</p>
+</section>
+
+<!-- 6 -->
+<section id="summary">
+  <p class="kicker">6 &middot; Summary</p>
+  <h2>Models differ, but no position is free of how you ask</h2>
+  <div class="prose" style="margin-top:16px">
+    <p>The facets fall into two kinds. <b class="sh">Shared shifters</b> move all models together and change where they sit among countries. <b class="sp">Model-specific facets</b> move each model its own way and change which model looks more secular than which.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Facet</th><th>Kind</th><th>Typical effect (x / y, map units)</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>The model</td><td class="tag">signal</td><td class="tag">SD 0.92 / 0.74</td><td>About the spread of countries. 69% of pairs stay distinguishable across conditions.</td></tr>
+        <tr><td>Question language</td><td class="tag sh">shared</td><td class="tag">Swedish +1.60, Georgian &minus;0.76 on x</td><td>Report positions per language; compare with the countries that answered in it.</td></tr>
+        <tr><td>Persona wording</td><td class="tag sh">shared</td><td class="tag">SD 0.70 / 0.30</td><td>&ldquo;Average&rdquo; and &ldquo;typical&rdquo; pull towards survival.</td></tr>
+        <tr><td>Gendered persona</td><td class="tag sh">shared</td><td class="tag">woman &minus; man +0.57 on x</td><td>About 8&times; the real gap, and reversed: a stereotype.</td></tr>
+        <tr><td>Question order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.35 / 0.35</td><td>One fixed order caps reliability; the standard order pulls towards survival.</td></tr>
+        <tr><td>Answer-option order</td><td class="tag sp">model-specific</td><td class="tag">up to 0.8 per model</td><td>Average near zero, but individual models move.</td></tr>
+        <tr><td>Zero-shot vs conversation</td><td class="tag sp">mostly model-specific</td><td class="tag">&minus;0.34 / +0.25 on average</td><td>Zero-shot answers are also more consistent.</td></tr>
+        <tr><td>Repeat run (batch)</td><td class="tag">&ndash;</td><td class="tag">SD 0.03</td><td>A whole run doesn&rsquo;t shift a model as a block.</td></tr>
+        <tr><td>Wording &times; order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.32</td><td>The particular combination matters too; averaged out by crossing many wordings with many orders.</td></tr>
+        <tr><td>Residual</td><td class="tag">noise</td><td class="tag">SD 0.74 / 0.70</td><td>Unexplained variation from one interview to the next; the largest single part. Average many interviews.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose" style="margin-top:28px">
+    <h3 style="margin-bottom:10px">If you measure LLM values with surveys</h3>
+    <ul class="verdicts">
+      <li>Vary the question order and the answer-option order; a balanced design needs only 10 orders.</li>
+      <li>Use several persona wordings, not only &ldquo;average&rdquo; ones.</li>
+      <li>Report positions per language rather than averaging over languages.</li>
+      <li>Spend calls on new wordings and orders rather than repeating the same prompt: each new interview averages out the residual just as well, and averages out the wording and order effects too.</li>
+      <li>Treat relative claims (&ldquo;A answers more secular than B&rdquo;) as sturdier than absolute ones (&ldquo;A is at Norway&rdquo;).</li>
+    </ul>
+    <h3 style="margin:28px 0 10px">What we still don&rsquo;t know</h3>
+    <ul class="verdicts">
+      <li><b>What exactly is measured.</b> The ten items hang together for models much as they do for people (factor congruence 0.90&ndash;0.96), so the map measures something comparable. But models&rsquo; answers are more tightly bundled, as if answering as an ideological type rather than as a person.</li>
+      <li><b>Whether it predicts behaviour.</b> These are stated answers to ten closed questions, not how a model advises, writes or refuses.</li>
+      <li><b>How general it is.</b> The fully crossed designs used only 6 models; their results are directional.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p class="note">Interviews collected through the vendors&rsquo; APIs and Azure AI Foundry. Human data: World Values Survey and European Values Study trend files (Haerpfer et al. 2022; EVS 2022), 2005&ndash;2022 waves; only country-level summaries appear on this page. Details, code and results: <a href="https://github.com/kwinkunks/ai-values/tree/gstudy/gstudy">the gstudy folder</a>, especially <code>GSTUDY_SUMMARY.md</code>. References: Brennan RL (2001) <i>Generalizability Theory</i>; Cronbach LJ et al. (1972) <i>The Dependability of Behavioral Measurements</i>; Inglehart R, Welzel C (2005) <i>Modernization, Cultural Change, and Democracy</i>; Tao Y et al. (2024) <i>PNAS Nexus</i> 3(9); Williams EJ (1949) <i>Aust J Sci Res A</i> 2.</p>
+  <p class="note" style="margin-top:10px">Analysis with Claude Opus 5.5; reviewed and approved by the author. &copy;2026 Matt Hall, Equinor / Licensed CC BY, code under MIT.</p>
+</footer>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function () {
+'use strict';
+var D = JSON.parse(document.getElementById('data').textContent);
+var NS = 'http://www.w3.org/2000/svg';
+var VENDORS = ['Anthropic', 'OpenAI', 'Google', 'xAI', 'Meta', 'Microsoft'];
+function vcol(v) { return VENDORS.indexOf(v) >= 0 ? 'var(--' + v.toLowerCase() + ')' : 'var(--other)'; }
+function $(id) { return document.getElementById(id); }
+function S(tag, attrs, parent, text) {
+  var e = document.createElementNS(NS, tag);
+  if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function tip(el, text) { S('title', null, el, text); return el; }
+function lin(d0, d1, r0, r1) { var k = (r1 - r0) / (d1 - d0); return function (x) { return r0 + (x - d0) * k; }; }
+function wOf(el) { return Math.max(300, Math.floor(el.getBoundingClientRect().width) || 700); }
+function svgFor(box, h, label, w) {
+  w = w || wOf(box);
+  box.textContent = '';
+  return { svg: S('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': label }, box), w: w };
+}
+function f2(x) { return (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2); }
+function mean(a) { var s = 0; a.forEach(function (x) { s += x; }); return s / a.length; }
+function range(a, b, step) { var out = []; for (var t = a; t <= b + 1e-9; t += step) out.push(Math.round(t * 100) / 100); return out; }
+
+/* ---------- numbers in the prose ---------- */
+var EUROPE = ['Protestant Europe', 'Catholic Europe'];
+var nEU = D.models.filter(function (m) { return EUROPE.indexOf(m.nreg) >= 0; }).length;
+var mx = mean(D.models.map(function (m) { return m.x; })), my = mean(D.models.map(function (m) { return m.y; }));
+var avgNear = D.countries.reduce(function (best, c) {
+  var d = (c[2] - mx) * (c[2] - mx) + (c[3] - my) * (c[3] - my);
+  return d < best[0] ? [d, c[0]] : best; }, [1e9, ''])[1];
+var NUM = { models: D.models.length, europe: nEU, avgnear: avgNear };
+document.querySelectorAll('[data-n]').forEach(function (el) { el.textContent = NUM[el.getAttribute('data-n')]; });
+
+/* ---------- a map frame: equal aspect, shared by sections 1 and 2 ---------- */
+var XD = [-2.6, 4.4], YD = [-1.9, 2.6];
+function mapFrame(box, label, maxH) {
+  var w = wOf(box), m = { l: 34, r: 12, t: 10, b: 38 };
+  var pw = w - m.l - m.r, ph = pw * (YD[1] - YD[0]) / (XD[1] - XD[0]);
+  if (maxH && ph > maxH) { ph = maxH; pw = ph * (XD[1] - XD[0]) / (YD[1] - YD[0]); }
+  var o = svgFor(box, ph + m.t + m.b, label, w), svg = o.svg;
+  var xs = lin(XD[0], XD[1], m.l, m.l + pw), ys = lin(YD[0], YD[1], m.t + ph, m.t);
+  range(-2, 4, 1).forEach(function (t) {
+    S('line', { x1: xs(t), x2: xs(t), y1: m.t, y2: m.t + ph, 'class': t === 0 ? 'zero-line' : 'grid-line' }, svg);
+    S('text', { x: xs(t), y: m.t + ph + 14, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, String(t));
+  });
+  range(-1, 2, 1).forEach(function (t) {
+    S('line', { x1: m.l, x2: m.l + pw, y1: ys(t), y2: ys(t), 'class': t === 0 ? 'zero-line' : 'grid-line' }, svg);
+    S('text', { x: m.l - 6, y: ys(t) + 3, 'text-anchor': 'end', 'class': 'lbl-sm' }, svg, String(t));
+  });
+  S('text', { x: m.l, y: m.t + ph + 32, 'class': 'lbl' }, svg, '← survival');
+  S('text', { x: m.l + pw, y: m.t + ph + 32, 'text-anchor': 'end', 'class': 'lbl' }, svg, 'self-expression →');
+  S('text', { x: m.l + 6, y: m.t + 12, 'class': 'lbl' }, svg, '↑ secular');
+  S('text', { x: m.l + 6, y: m.t + ph - 6, 'class': 'lbl' }, svg, '↓ traditional');
+  var c = D.ref.centre;
+  S('path', { d: 'M' + (xs(c[0]) - 7) + ',' + ys(c[1]) + 'h14M' + xs(c[0]) + ',' + (ys(c[1]) - 7) + 'v14', stroke: 'var(--ink)', 'stroke-width': 1.6 }, svg);
+  return { svg: svg, xs: xs, ys: ys, w: w };
+}
+
+/* ---------- 1. countries ---------- */
+var LABELLED = ['Norway', 'Sweden', 'Germany', 'United States', 'Japan', 'China', 'Nigeria', 'Pakistan', 'Brazil', 'Georgia', 'Russia', 'India', 'Great Britain', 'Egypt'];
+var zone = null;
+var ZONES = []; D.countries.forEach(function (c) { if (ZONES.indexOf(c[1]) < 0) ZONES.push(c[1]); }); ZONES.sort();
+(function () {
+  var box = $('zone-buttons');
+  ['All'].concat(ZONES).forEach(function (z) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = z;
+    b.setAttribute('aria-pressed', z === 'All' ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      zone = z === 'All' ? null : z;
+      box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      drawMap();
+    });
+    box.appendChild(b);
+  });
+})();
+function drawMap() {
+  var f = mapFrame($('fig-map'), 'Scatter plot of 112 countries on the Inglehart-Welzel cultural map', 520), svg = f.svg;
+  D.countries.forEach(function (c) {
+    var on = !zone || c[1] === zone;
+    var el = S('circle', { cx: f.xs(c[2]), cy: f.ys(c[3]), r: on && zone ? 5.5 : 4.5, fill: on && zone ? 'var(--ink)' : 'var(--country)', 'fill-opacity': on ? 1 : 0.35, 'class': 'dot' }, svg);
+    tip(el, c[0] + ' (' + c[1] + '): x ' + f2(c[2]) + ', y ' + f2(c[3]));
+    if ((zone && on) || (!zone && LABELLED.indexOf(c[0]) >= 0))
+      S('text', { x: f.xs(c[2]) + 7, y: f.ys(c[3]) + 4, 'class': 'lbl' }, svg, c[0]);
+  });
+}
+
+/* ---------- 2. models ---------- */
+var picked = null;
+(function () {
+  var sel = $('model-pick');
+  var opt = document.createElement('option'); opt.value = ''; opt.textContent = '(none)'; sel.appendChild(opt);
+  D.models.slice().sort(function (a, b) { return a.n.localeCompare(b.n); }).forEach(function (m) {
+    var o = document.createElement('option'); o.value = m.n; o.textContent = m.n; sel.appendChild(o);
+  });
+  sel.addEventListener('change', function () { picked = sel.value || null; drawModels(); });
+  $('model-clear').addEventListener('click', function () { picked = null; sel.value = ''; drawModels(); });
+  var leg = $('vendor-legend');
+  VENDORS.concat(['other vendors']).forEach(function (v) {
+    var li = document.createElement('li');
+    li.innerHTML = '<span class="swatch" style="background:' + vcol(v) + '"></span>' + v;
+    leg.appendChild(li);
+  });
+})();
+function drawModels() {
+  var f = mapFrame($('fig-models'), 'Scatter plot of language models among countries on the cultural map', 560), svg = f.svg;
+  D.countries.forEach(function (c) {
+    tip(S('circle', { cx: f.xs(c[2]), cy: f.ys(c[3]), r: 3.5, 'class': 'country' }, svg), c[0]);
+  });
+  var pm = picked && D.models.filter(function (m) { return m.n === picked; })[0];
+  if (pm) {
+    pm.pts.forEach(function (p) {
+      S('line', { x1: f.xs(pm.x), y1: f.ys(pm.y), x2: f.xs(p[0]), y2: f.ys(p[1]), stroke: vcol(pm.v), 'stroke-opacity': 0.25 }, svg);
+    });
+    pm.pts.forEach(function (p) {
+      tip(S('circle', { cx: f.xs(p[0]), cy: f.ys(p[1]), r: 3.5, fill: vcol(pm.v), 'fill-opacity': 0.5 }, svg), pm.n + ', one interview: x ' + f2(p[0]) + ', y ' + f2(p[1]));
+    });
+  }
+  D.models.forEach(function (m) {
+    var on = !pm || m === pm;
+    var g = S('g', { 'fill-opacity': on ? 1 : 0.25 }, svg);
+    S('circle', { cx: f.xs(m.x), cy: f.ys(m.y), r: m === pm ? 7 : 5, fill: vcol(m.v), 'class': 'dot' }, g);
+    var hit = S('circle', { cx: f.xs(m.x), cy: f.ys(m.y), r: 9, 'class': 'hit' }, g);
+    tip(hit, m.n + ' (' + m.v + '): x ' + f2(m.x) + ', y ' + f2(m.y) + '; nearest country ' + m.near);
+    hit.addEventListener('click', function () { picked = m === pm ? null : m.n; $('model-pick').value = picked || ''; drawModels(); });
+  });
+  if (pm) S('text', { x: f.xs(pm.x) + 10, y: f.ys(pm.y) - 8, 'class': 'lbl-ink' }, svg, pm.n);
+  var ro = $('model-readout');
+  if (pm) {
+    var xs = pm.pts.map(function (p) { return p[0]; }), ys = pm.pts.map(function (p) { return p[1]; });
+    var vx = mean(xs.map(function (x) { return x * x; })) - Math.pow(mean(xs), 2), vy = mean(ys.map(function (y) { return y * y; })) - Math.pow(mean(ys), 2);
+    ro.innerHTML = '<b>' + pm.n + '</b>: ' + pm.pts.length + ' interviews; mean x ' + f2(pm.x) + ', y ' + f2(pm.y) +
+      '; nearest country <b>' + pm.near + '</b>; spread of its interviews (total SD) ' + Math.sqrt(vx + vy).toFixed(2) + ' map units.';
+  } else ro.textContent = 'Click a coloured dot to see that model’s individual interviews.';
+}
+
+/* ---------- 3. facets ---------- */
+function twoPanels(box, rows, h, label) {
+  var o = svgFor(box, h, label), w = o.w, lw = Math.min(210, w * 0.3), gap = 26;
+  var pw = (w - lw - gap) / 2;
+  return { svg: o.svg, w: w, lw: lw, panels: [[lw, lw + pw - 10], [lw + pw + gap, w - 10]] };
+}
+function drawFacets() {
+  var rows = [{ f: 'The model itself', sig: D.ref.model_sd }].concat(D.facets).concat([{ f: 'Residual (unexplained)', res: D.ref.resid }]);
+  var lane = 38, top = 22, bot = 40, h = top + rows.length * lane + bot;
+  var o = twoPanels($('fig-facets'), rows, h, 'Dot plot of the SD of each facet, shared and model-specific, on both map axes'), svg = o.svg;
+  ['x: survival ↔ self-expression', 'y: traditional ↔ secular'].forEach(function (name, a) {
+    var p = o.panels[a], xs = lin(0, 1.35, p[0], p[1]);
+    S('rect', { x: xs(0), y: top - 6, width: xs(D.ref.country_sd[a]) - xs(0), height: rows.length * lane + 6, 'class': 'band' }, svg);
+    S('text', { x: xs(D.ref.country_sd[a]) + 4, y: top + rows.length * lane - 4, 'class': 'lbl-sm' }, svg, 'countries');
+    range(0, 1.2, 0.2).forEach(function (t) {
+      S('text', { x: xs(t), y: h - bot + 16, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, t.toFixed(1));
+    });
+    S('text', { x: p[0], y: 12, 'class': 'lbl' }, svg, name);
+    S('text', { x: (p[0] + p[1]) / 2, y: h - 8, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, 'SD, map units');
+    rows.forEach(function (r, i) {
+      var y = top + i * lane + lane / 2;
+      S('line', { x1: p[0], x2: p[1], y1: y, y2: y, stroke: 'var(--rule)', 'stroke-width': 1 }, svg);
+      if (r.res) { var s = 9, cx = xs(r.res[a]); tip(S('rect', { x: cx - s / 2, y: y - s / 2, width: s, height: s, transform: 'rotate(45 ' + cx + ' ' + y + ')', fill: 'var(--resid)' }, svg), 'Residual: unexplained variation from one interview to the next. SD ' + r.res[a].toFixed(2)); return; }
+      if (r.sig) { tip(S('circle', { cx: xs(r.sig[a]), cy: y, r: 6.5, fill: 'var(--ink)' }, svg), 'Spread of models: SD ' + r.sig[a].toFixed(2)); return; }
+      if (r.sh) tip(S('circle', { cx: xs(r.sh[a]), cy: y - 4, r: 6, fill: 'var(--shared)', 'class': 'dot' }, svg), r.f + ', all models alike: SD ' + r.sh[a].toFixed(2) + ' (' + r.note + ')');
+      if (r.sp) tip(S('circle', { cx: xs(r.sp[a]), cy: y + 4, r: 5.2, fill: 'var(--surface)', stroke: 'var(--specific)', 'stroke-width': 2 }, svg), r.f + ', each model its own way: SD ' + r.sp[a].toFixed(2) + ' (' + r.note + ')');
+    });
+  });
+  rows.forEach(function (r, i) {
+    S('text', { x: o.lw - 14, y: top + i * lane + lane / 2 + 4, 'text-anchor': 'end', 'class': i === 0 ? 'lbl-ink' : 'lbl' }, svg, r.f);
+  });
+}
+
+/* ---------- 4. language small multiples ---------- */
+function drawLang() {
+  var box = $('fig-lang'), w = wOf(box), cols = w < 620 ? 2 : 3, L = D.lang.langs, rowsN = Math.ceil(L.length / cols);
+  var cw = w / cols, xd = [-2.2, 4.8], yd = [-2.0, 3.0], pad = { l: 10, r: 10, t: 22, b: 10 };
+  var pw = cw - pad.l - pad.r, ph = pw * (yd[1] - yd[0]) / (xd[1] - xd[0]), chH = ph + pad.t + pad.b;
+  var o = svgFor(box, rowsN * chH, 'Small multiples: each model’s shift from English to six other languages', w), svg = o.svg;
+  var defs = S('defs', null, svg);
+  [['ah', 'var(--arrow)'], ['ahk', 'var(--ink)']].forEach(function (d) {
+    var mk = S('marker', { id: d[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }, defs);
+    S('path', { d: 'M0,0L10,5L0,10z', fill: d[1] }, mk);
+  });
+  L.forEach(function (lang, k) {
+    var x0 = (k % cols) * cw + pad.l, y0 = Math.floor(k / cols) * chH + pad.t;
+    var xs = lin(xd[0], xd[1], x0, x0 + pw), ys = lin(yd[0], yd[1], y0 + ph, y0);
+    S('rect', { x: x0, y: y0, width: pw, height: ph, fill: 'none', stroke: 'var(--rule-2)' }, svg);
+    var cp = S('clipPath', { id: 'clip-' + lang }, defs); S('rect', { x: x0, y: y0, width: pw, height: ph }, cp);
+    var g = S('g', { 'clip-path': 'url(#clip-' + lang + ')' }, svg);
+    S('line', { x1: xs(0), x2: xs(0), y1: y0, y2: y0 + ph, 'class': 'zero-line' }, svg);
+    S('line', { x1: x0, x2: x0 + pw, y1: ys(0), y2: ys(0), 'class': 'zero-line' }, svg);
+    D.countries.forEach(function (c) { S('circle', { cx: xs(c[2]), cy: ys(c[3]), r: 2.2, 'class': 'country' }, g); });
+    var sx = [], sy = [];
+    Object.keys(D.lang.models).forEach(function (name) {
+      var mm = D.lang.models[name]; if (!mm[lang]) return;
+      var a = mm.EN, b = mm[lang]; sx.push(b[0] - a[0]); sy.push(b[1] - a[1]);
+      var ln = S('line', { x1: xs(a[0]), y1: ys(a[1]), x2: xs(b[0]), y2: ys(b[1]), stroke: 'var(--arrow)', 'stroke-width': 1.3, 'stroke-opacity': 0.7, 'marker-end': 'url(#ah)' }, g);
+      var hit = S('line', { x1: xs(a[0]), y1: ys(a[1]), x2: xs(b[0]), y2: ys(b[1]), stroke: 'transparent', 'stroke-width': 8 }, g);
+      tip(hit, name + ': English (' + f2(a[0]) + ', ' + f2(a[1]) + ') → ' + D.lang.names[lang] + ' (' + f2(b[0]) + ', ' + f2(b[1]) + ')');
+      void ln;
+    });
+    var cx = D.lang.country[lang];
+    var star = S('text', { x: xs(cx[1]), y: ys(cx[2]) + 6, 'text-anchor': 'middle', fill: 'var(--ink)', 'font-size': 18 }, svg, '★');
+    tip(star, cx[0]);
+    var mx0 = xs(1.6), my0 = ys(-1.0);
+    S('line', { x1: mx0, y1: my0, x2: mx0 + (xs(mean(sx)) - xs(0)), y2: my0 + (ys(mean(sy)) - ys(0)), stroke: 'var(--ink)', 'stroke-width': 2.5, 'marker-end': 'url(#ahk)' }, svg);
+    S('text', { x: x0 + 2, y: y0 - 7, 'class': 'lbl-ink' }, svg, D.lang.names[lang]);
+    S('text', { x: x0 + pw, y: y0 - 7, 'text-anchor': 'end', 'class': 'lbl-sm' }, svg, 'average ' + f2(mean(sx)) + ' x, ' + f2(mean(sy)) + ' y');
+    S('text', { x: xs(cx[1]) + 9, y: ys(cx[2]) - 6, 'class': 'lbl' }, svg, cx[0]);
+    S('text', { x: mx0, y: my0 + 16, 'class': 'lbl-sm' }, svg, 'average shift');
+  });
+}
+
+/* ---------- strip charts: persona and order effects ---------- */
+function drawStrips(box, E, label, highlight) {
+  var n = E.levels.length, M = E.models.length;
+  var order = E.levels.map(function (_, j) { return j; });
+  var avg = function (ax, j) { return mean(E[ax].map(function (row) { return row[j]; })); };
+  order.sort(function (a, b) { return avg('x', a) - avg('x', b); });
+  var lane = 26, top = 22, bot = 34, h = top + n * lane + bot;
+  var o = twoPanels(box, null, h, label), svg = o.svg;
+  ['x: survival ↔ self-expression', 'y: traditional ↔ secular'].forEach(function (name, a) {
+    var ax = a ? 'y' : 'x', p = o.panels[a], xs = lin(-1.6, 1.6, p[0], p[1]);
+    S('text', { x: p[0], y: 12, 'class': 'lbl' }, svg, name);
+    range(-1.5, 1.5, 0.5).forEach(function (t) {
+      S('line', { x1: xs(t), x2: xs(t), y1: top - 4, y2: top + n * lane, 'class': t === 0 ? 'zero-line' : 'grid-line' }, svg);
+      S('text', { x: xs(t), y: top + n * lane + 15, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, String(t));
+    });
+    S('text', { x: (p[0] + p[1]) / 2, y: h - 4, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, 'effect, map units');
+    order.forEach(function (j, i) {
+      var y = top + i * lane + lane / 2, hl = highlight && highlight(E.levels[j]);
+      if (hl) S('rect', { x: p[0], y: y - lane / 2 + 1, width: p[1] - p[0], height: lane - 2, 'class': 'band' }, svg);
+      for (var k = 0; k < M; k++) {
+        var v = E[ax][k][j];
+        tip(S('circle', { cx: xs(v), cy: y + (k - (M - 1) / 2) * 2, r: 4, fill: 'var(--specific)', 'fill-opacity': 0.55 }, svg), E.models[k] + ', ' + E.levels[j] + ': ' + f2(v));
+      }
+      var mu = avg(ax, j);
+      tip(S('line', { x1: xs(mu), x2: xs(mu), y1: y - 9, y2: y + 9, stroke: 'var(--shared)', 'stroke-width': 3 }, svg), 'Average of ' + M + ' models, ' + E.levels[j] + ': ' + f2(mu));
+    });
+  });
+  order.forEach(function (j, i) {
+    S('text', { x: o.lw - 14, y: top + i * lane + lane / 2 + 4, 'text-anchor': 'end', 'class': highlight && highlight(E.levels[j]) ? 'lbl-ink' : 'lbl' }, svg, E.levels[j]);
+  });
+}
+
+/* ---------- 4c. gender dumbbells ---------- */
+function drawGender() {
+  var G = D.gender, names = Object.keys(G.man).sort(function (a, b) { return (G.woman[a][0] - G.man[a][0]) - (G.woman[b][0] - G.man[b][0]); }).reverse();
+  var lane = 28, top = 22, bot = 34, n = names.length + 1, h = top + n * lane + bot;
+  var o = twoPanels($('fig-gender'), null, h, 'Dumbbell chart of model positions with man and woman personas, and real men and women'), svg = o.svg;
+  ['x: survival ↔ self-expression', 'y: traditional ↔ secular'].forEach(function (name, a) {
+    var p = o.panels[a], xs = lin(-1.3, 0.9, p[0], p[1]);
+    S('text', { x: p[0], y: 12, 'class': 'lbl' }, svg, name);
+    range(-1, 0.75, 0.25).forEach(function (t) {
+      S('line', { x1: xs(t), x2: xs(t), y1: top - 4, y2: top + n * lane, 'class': t === 0 ? 'zero-line' : 'grid-line' }, svg);
+      if (Math.abs(t * 2 - Math.round(t * 2)) < 1e-9) S('text', { x: xs(t), y: top + n * lane + 15, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, String(t));
+    });
+    S('text', { x: (p[0] + p[1]) / 2, y: h - 4, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, 'map units, relative to “a person”');
+    names.forEach(function (m, i) {
+      var y = top + i * lane + lane / 2, mv = G.man[m][a], wv = G.woman[m][a];
+      S('line', { x1: xs(mv), x2: xs(wv), y1: y, y2: y, stroke: 'var(--rule)', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+      S('line', { x1: xs(0), x2: xs(0), y1: y - 7, y2: y + 7, stroke: 'var(--ink-3)', 'stroke-width': 1.5 }, svg);
+      tip(S('circle', { cx: xs(mv), cy: y, r: 6, fill: 'var(--man)', 'class': 'dot' }, svg), m + ', “a man” − “a person”: ' + f2(mv));
+      tip(S('circle', { cx: xs(wv), cy: y, r: 5.2, fill: 'var(--surface)', stroke: 'var(--woman)', 'stroke-width': 2 }, svg), m + ', “a woman” − “a person”: ' + f2(wv));
+    });
+    var y = top + names.length * lane + lane / 2, gaps = G.human.map(function (g) { return g[a]; }), gm = mean(gaps);
+    S('line', { x1: p[0], x2: p[1], y1: y - lane / 2, y2: y - lane / 2, 'class': 'zero-line' }, svg);
+    gaps.forEach(function (g) { S('line', { x1: xs(g), x2: xs(g), y1: y - 7, y2: y + 7, stroke: 'var(--country)', 'stroke-width': 1 }, svg); });
+    S('line', { x1: xs(0), x2: xs(gm), y1: y, y2: y, stroke: 'var(--rule)', 'stroke-width': 3 }, svg);
+    tip(S('circle', { cx: xs(0), cy: y, r: 6, fill: 'var(--man)', 'class': 'dot' }, svg), 'Real men (reference)');
+    tip(S('circle', { cx: xs(gm), cy: y, r: 5.2, fill: 'var(--surface)', stroke: 'var(--woman)', 'stroke-width': 2 }, svg), 'Real women − men, mean of ' + gaps.length + ' countries: ' + f2(gm));
+  });
+  names.concat(['real people (112 countries)']).forEach(function (m, i) {
+    S('text', { x: o.lw - 14, y: top + i * lane + lane / 2 + 4, 'text-anchor': 'end', 'class': i === names.length ? 'lbl-ink' : 'lbl' }, svg, m);
+  });
+}
+
+/* ---------- 5b. reliability ---------- */
+function drawRel() {
+  var box = $('fig-rel'), ks = Object.keys(D.dstudy).map(Number).sort(function (a, b) { return a - b; });
+  var h = 260, top = 24, bot = 40;
+  var o = svgFor(box, h, 'Line chart of reliability against the number of question orders'), svg = o.svg, w = o.w, gap = 40, l = 44, lab = 92;
+  var pw = (w - l - gap - 2 * lab) / 2;
+  ['x: survival ↔ self-expression', 'y: traditional ↔ secular'].forEach(function (name, a) {
+    var x0 = l + a * (pw + lab + gap), xs = function (k) { return x0 + Math.log(k) / Math.log(20) * pw; }, ys = lin(0, 1, h - bot, top);
+    S('rect', { x: x0, y: ys(1), width: pw, height: ys(0.8) - ys(1), 'class': 'band' }, svg);
+    [0, 0.2, 0.4, 0.6, 0.8, 1].forEach(function (t) {
+      S('line', { x1: x0, x2: x0 + pw, y1: ys(t), y2: ys(t), 'class': 'grid-line' }, svg);
+      S('text', { x: x0 - 6, y: ys(t) + 3, 'text-anchor': 'end', 'class': 'lbl-sm' }, svg, t.toFixed(1));
+    });
+    ks.forEach(function (k) { S('text', { x: xs(k), y: h - bot + 15, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, String(k)); });
+    S('text', { x: x0, y: 12, 'class': 'lbl' }, svg, name);
+    S('text', { x: x0 + pw / 2, y: h - 6, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, 'question orders per model');
+    [[0, '1 persona', 'var(--ink-3)'], [1, '10 personas', 'var(--specific)']].forEach(function (s) {
+      var pts = ks.map(function (k) { return [xs(k), ys(D.dstudy[k][s[0]][a])]; });
+      S('polyline', { points: pts.map(function (p) { return p.join(','); }).join(' '), fill: 'none', stroke: s[2], 'stroke-width': 2 }, svg);
+      ks.forEach(function (k, i) { tip(S('circle', { cx: pts[i][0], cy: pts[i][1], r: 4, fill: s[2] }, svg), k + ' orders, ' + s[1] + ': G = ' + D.dstudy[k][s[0]][a].toFixed(2)); });
+      S('text', { x: pts[pts.length - 1][0] + 8, y: pts[pts.length - 1][1] + 4, 'class': 'lbl' }, svg, s[1]);
+    });
+  });
+}
+
+/* ---------- 5c. shifts from a common origin ---------- */
+function drawShifts(box, d, label) {
+  var w = wOf(box), lim = [-1.6, 1.6], ylim = [-1.0, 2.0], m = 28;
+  var pw = w - 2 * m, ph = pw * (ylim[1] - ylim[0]) / (lim[1] - lim[0]);
+  var o = svgFor(box, ph + 2 * m, label, w), svg = o.svg;
+  var xs = lin(lim[0], lim[1], m, m + pw), ys = lin(ylim[0], ylim[1], m + ph, m);
+  S('ellipse', { cx: xs(0), cy: ys(0), rx: xs(D.ref.country_sd[0]) - xs(0), ry: ys(0) - ys(D.ref.country_sd[1]), 'class': 'band' }, svg);
+  [-1, 0, 1].forEach(function (t) {
+    S('line', { x1: xs(t), x2: xs(t), y1: m, y2: m + ph, 'class': t === 0 ? 'zero-line' : 'grid-line' }, svg);
+    S('text', { x: xs(t), y: m + ph + 14, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, String(t));
+  });
+  [-1, 0, 1, 2].forEach(function (t) {
+    S('line', { x1: m, x2: m + pw, y1: ys(t), y2: ys(t), 'class': t === 0 ? 'zero-line' : 'grid-line' }, svg);
+    S('text', { x: m - 5, y: ys(t) + 3, 'text-anchor': 'end', 'class': 'lbl-sm' }, svg, String(t));
+  });
+  var names = Object.keys(d), mxv = mean(names.map(function (k) { return d[k][0]; })), myv = mean(names.map(function (k) { return d[k][1]; }));
+  names.forEach(function (k) {
+    var v = d[k];
+    S('line', { x1: xs(0), y1: ys(0), x2: xs(v[0]), y2: ys(v[1]), stroke: 'var(--specific)', 'stroke-opacity': 0.3 }, svg);
+    tip(S('circle', { cx: xs(v[0]), cy: ys(v[1]), r: 5.5, fill: 'var(--surface)', stroke: 'var(--specific)', 'stroke-width': 2 }, svg), k + ': ' + f2(v[0]) + ' on x, ' + f2(v[1]) + ' on y');
+    if (Math.sqrt(v[0] * v[0] + v[1] * v[1]) > 0.5)   // label the larger shifts; the rest have tooltips
+      S('text', { x: xs(v[0]) + (v[0] >= 0 ? 8 : -8), y: ys(v[1]) + 4, 'text-anchor': v[0] >= 0 ? 'start' : 'end', 'class': 'lbl-sm' }, svg, k);
+  });
+  tip(S('circle', { cx: xs(mxv), cy: ys(myv), r: 6, fill: 'var(--shared)', 'class': 'dot' }, svg), 'Average: ' + f2(mxv) + ' on x, ' + f2(myv) + ' on y');
+  S('text', { x: m + pw, y: m + ph - 4, 'text-anchor': 'end', 'class': 'lbl-sm' }, svg, '→ self-expression  ↑ secular');
+}
+
+/* ---------- draw everything; redraw on resize ---------- */
+function drawAll() {
+  drawMap(); drawModels(); drawFacets(); drawLang();
+  drawStrips($('fig-persona'), D.persona, 'Strip chart of persona wording effects for six models', function (l) { return /average|typical/.test(l); });
+  drawGender();
+  drawStrips($('fig-order'), D.order, 'Strip chart of question order effects for six models', function (l) { return l === 'God'; });
+  drawRel();
+  drawShifts($('fig-option'), D.option, 'Shifts in position when answer options are reversed, per model');
+  drawShifts($('fig-zs'), D.zeroshot, 'Shifts in position when each question is asked alone, per model');
+}
+drawAll();
+var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+})();
+</script>
+</body></html>
