@@ -23,8 +23,9 @@ the part specific to each model. Map units, per axis (x / y).
 | **Question order** | 0.22 / 0.24 (God-first vs homosexuality-first orders span 1.0 / 0.8) | **0.35 / 0.35** | Full crossing, 6 models |
 | **Answer-option order** | ≈ 0 (+0.08 / −0.21, intervals include 0) | **typical shift 0.36 / 0.29** | Option experiment, 6 models |
 | **Mode** (zero-shot vs conversation) | −0.34 / +0.25 vs balanced-order conversation; zero-shot scatters less (0.77 vs 1.34) | large for some models (Mistral M 3.5 +1.86 on y) | Phase 4, 9 models |
-| **Repeat run** | ≈ 0.03 | — | Phases 1, 2 |
-| **Residual** (conversation to conversation) | 0.75–0.85 | varies a lot by model | all |
+| **Repeat run** (a whole batch, as a block) | ≈ 0.03 | — | Phases 1, 2 |
+| **Persona × order combination** (three-way, model × persona × order) | 0.09 / 0.05 | 0.34 / 0.32 | Replicated full crossing, 6 models |
+| **Residual** (pure repeat: same model, persona and order, a different conversation) | 0.74 / 0.70 (0.75–0.85 where not separated) | varies a lot by model (Mistral M 3.5 0.46 / 0.26, DeepSeek 4.1 Flash 1.07 / 1.04) | Replicated full crossing; all |
 
 Reliability of a model's position: 0.90 / 0.87 with 10 personas in English with one order (0.96 / 0.95 with 30);
 0.53 / 0.38 for one fixed order × 10 personas when question order counts as noise (6 similar models), 0.83 / 0.75
@@ -37,8 +38,9 @@ with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 personas.
    leans furthest toward self-expression; most Claude models are the most typical relative to the people who answered
    in the same language.
 2. **There is no condition-free "position".** Language, persona wording (including gender), question order,
-   answer-option order and mode each move models by amounts comparable to the spread of countries or of models. Only
-   repeat runs don't matter.
+   answer-option order and mode each move models by amounts comparable to the spread of countries or of models. A
+   repeat run doesn't shift a model as a block, but single conversations with the same prompt still scatter by the
+   residual (SD ≈ 0.8).
 3. **Facets come in two kinds.** *Shared shifters* (language, persona wording, partly mode) move all models together:
    they change absolute positions and comparisons with countries. *Model-specific facets* (question order,
    answer-option order, model × language) move each model its own way: they disturb comparisons between models, and a
@@ -53,7 +55,8 @@ with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 personas.
 6. **Refusals and persona breaks are systematic** (by model, mode, language and question), so they are data, not
    noise (`docs/refusals.md`).
 7. **For future testing (D-study):** vary question order and answer-option order; use several personas, not only
-   "average/typical" ones; add languages only for cross-language claims; skip repeat runs.
+   "average/typical" ones; add languages only for cross-language claims; spend conversations on new wordings and
+   orders rather than repeating the same prompt (each averages the residual equally, and also averages those effects).
 8. **The models' answers have the same structure as people's, only tighter.** The ten items hang together in
    broadly the same way for models as for people (the same two dimensions, congruence 0.90–0.96), so the map measures
    something comparable for both. But models' answers are more bundled (53–57% of variance in two components vs 32%
@@ -242,7 +245,20 @@ How reliably a model's position is measured, by what we treat as noise:
 | | 7 languages × 10 | 0.85 / 0.91 |
 | | 10 languages × 10 | 0.87 / 0.92 |
 
-Repeat runs add nothing (run SD ≈ 0.03 everywhere): asking again is just another draw of the residual.
+A repeat run doesn't shift a model as a block (run SD ≈ 0.03 everywhere): asking again is just another draw of the residual, which is large (SD ≈ 0.8).
+
+## Three-way effect vs pure repeat noise (replicated full crossing)
+
+The full crossing (6 models × 10 personas × 10 orders) was asked a second time (600 conversations, `study:
+order-replicate`; `RESULTS_ORDER_REPLICATE.md`). With two conversations per model × persona × order cell, the old
+residual (0.81 / 0.76) splits into a **three-way model × persona × order effect** (0.34 / 0.32: the particular
+combination of wording and order, beyond what each does separately, model by model) and **pure repeat noise** (0.74 /
+0.70). So about 18% of the old residual variance was a real, reproducible effect; the rest is noise from one
+conversation to the next with everything fixed. Models differ a lot: Mistral M 3.5 is nearly deterministic for a given
+prompt (pure repeat 0.40 / 0.25 directly, against 0.70 / 0.43 when mixed with the three-way effect), DeepSeek 4.1 Flash
+and Grok 4.7 are the noisiest (about 0.9–1.0). A whole replicate batch barely shifts a model (batch SD 0.06 / 0.07;
+largest Grok 4.7, −0.19 / −0.34). D-study: repeating the same prompt adds little (1 order × 10 personas: G 0.57 / 0.32
+with one repeat, 0.61 / 0.35 with three); more orders and personas help much more (10 × 10: 0.85 / 0.64).
 
 ## Measurement invariance: do the items mean the same for models?
 
