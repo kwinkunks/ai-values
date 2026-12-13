@@ -27,3 +27,9 @@ gstudy/fits/
 # G-study figure cache (projected licensed respondent data)
 gstudy/figures/_*.csv
 gstudy/figures/_*.npz
+
+# Poster build outputs (regenerate with poster/build.py), and the spread figure, which embeds projected
+# individual respondents from the licensed survey data
+poster/*/*.html
+poster/*/*.pdf
+poster/figures/fig_spread.svg
