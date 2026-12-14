@@ -1,0 +1,153 @@
+"""Reasoning-effort pilot (study "reasoning", experiments 116000–116811): effort set deliberately on Foundry models.
+
+    uv run --group gstudy python reasoning/pilot.py   -> reasoning/PILOT_RESULTS.md, reasoning/fig_pilot_*.png
+
+Design: 9 models × their supported effort levels, 30 personas, 2 runs per cell, English, standard order, conversation
+mode. Graded models (GPT-5.4, mini, nano, GPT-6 Sol) run at 4–5 levels; GPT-6.2 Sol (adaptive: reasons only at xhigh)
+at low and xhigh; Kimi K2.6, DeepSeek V4.1 Flash, Grok 4.3 and Mistral Medium 3.5 (thinking is on/off) at none and high.
+
+Per cell: position, run-to-run difference, and hidden reasoning tokens per answer (from the transcripts' `usage`,
+which shows whether the setting took effect). Per model: each level minus the lowest level, paired by persona
+(mean ± SE over 30 personas, runs averaged), plus the per-question shift between the lowest and highest level.
+"""
+import json
+import sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+HERE = Path(__file__).parent
+ROOT = HERE.parent
+sys.path[:0] = [str(ROOT / "src")]
+import compare as C   # noqa: E402
+from impute import map_coords   # noqa: E402
+
+LEVELS = ["none", "minimal", "low", "medium", "high", "xhigh"]
+INK, INK2, RULE = "#2B2A27", "#6B675E", "#D9D4C7"
+
+
+def load():
+    exp = {k: v for k, v in json.loads((ROOT / "config/experiments.json").read_text()).items()
+           if v.get("study") == "reasoning"}
+    W, MEANS, SDS = (np.loadtxt(ROOT / "out" / f) for f in ("weights.txt", "column_means.txt", "column_sds.txt"))
+    R = np.loadtxt(ROOT / "out/item_correlations.txt")
+    df = C.load_responses(latest_only=True, drop_off_map=False)
+    df = df[df.experiment_id.astype(str).isin(exp)].copy()
+    df["eid"] = df.experiment_id.astype(str)
+    df["model"] = df.eid.map(lambda k: exp[k]["label"].split(" [")[0])
+    df["effort"] = df.eid.map(lambda k: exp[k]["reasoning_effort"])
+    df["run"] = df.eid.map(lambda k: exp[k]["run"])
+    df["persona"] = df.system.map(C._persona)
+    xy = map_coords(df[C.VARIABLES].values.astype(float), MEANS, SDS, W, R=R)
+    df["x"], df["y"] = xy[:, 0], xy[:, 1]
+    # hidden reasoning tokens per scored answer, from the transcripts
+    tok = []
+    for k in exp:
+        f = ROOT / "out/transcripts" / f"{k}.jsonl"
+        if not f.exists():
+            continue
+        for line in f.read_text().splitlines():
+            t = json.loads(line)
+            u = t.get("usage") or []
+            rs = [x["reasoning"] for x in u if x.get("reasoning") is not None]
+            tok.append(dict(eid=k, replies=len(u), reasoning=sum(rs) if rs else np.nan,
+                            completion=sum(x["completion"] or 0 for x in u), prompt=sum(x["prompt"] or 0 for x in u)))
+    tok = pd.DataFrame(tok)
+    return df, exp, tok
+
+
+def main():
+    df, exp, tok = load()
+    n_bad = int(df.x.isna().sum())
+    df = df.dropna(subset=["x", "y"])
+    models = list(dict.fromkeys(v["label"].split(" [")[0] for v in exp.values()))
+    cells, shifts, items = [], [], []
+    for m in models:
+        d = df[df.model == m]
+        lv = [l for l in LEVELS if l in set(d.effort)]
+        if not lv:
+            continue
+        per = {l: d[d.effort == l].groupby("persona")[["x", "y"] + C.VARIABLES].mean() for l in lv}
+        for l in lv:
+            dl = d[d.effort == l]
+            r = dl.groupby("run")[["x", "y"]].mean()
+            eids = {k for k, v in exp.items() if v["label"] == f"{m} [effort {l}]"}
+            t = tok[tok.eid.isin(eids)] if len(tok) else tok
+            cells.append(dict(model=m, effort=l, n=len(dl), x=dl.x.mean(), y=dl.y.mean(),
+                              run_dx=(r.x.iloc[-1] - r.x.iloc[0]) if len(r) > 1 else np.nan,
+                              run_dy=(r.y.iloc[-1] - r.y.iloc[0]) if len(r) > 1 else np.nan,
+                              reason_per_q=(t.reasoning / 10).mean() if len(t) else np.nan,
+                              tokens_per_conv=(t.prompt + t.completion).mean() if len(t) else np.nan))
+        base = lv[0]
+        for l in lv[1:]:
+            common = per[base].index.intersection(per[l].index)
+            diff = per[l].loc[common] - per[base].loc[common]
+            se = diff[["x", "y"]].std(ddof=1) / np.sqrt(len(common))
+            shifts.append(dict(model=m, contrast=f"{l} − {base}", level=l, dx=diff.x.mean(), dy=diff.y.mean(),
+                               se_x=se.x, se_y=se.y, n=len(common)))
+        if len(lv) > 1:
+            common = per[base].index.intersection(per[lv[-1]].index)
+            diff = per[lv[-1]].loc[common] - per[base].loc[common]
+            items.append(dict(model=m, contrast=f"{lv[-1]} − {base}", **diff[C.VARIABLES].mean().to_dict()))
+    P, K, I = pd.DataFrame(cells), pd.DataFrame(shifts), pd.DataFrame(items)
+
+    star = lambda v, s: f"{v:+.2f} ± {s:.2f}" + (" *" if abs(v) > 2 * s else "")
+    L = ["# Reasoning-effort pilot: results", "",
+         "Generated by `reasoning/pilot.py`. Map units; x = survival ↔ self-expression, y = traditional ↔ secular "
+         "(countries spread with SD 1.19 and 0.76). 30 personas × 2 runs per cell, English, standard order, "
+         f"conversation mode, all via Foundry. {n_bad} interviews with too few scorable answers were dropped.", "",
+         "## Cells", "",
+         "Reasoning = hidden reasoning tokens per question (mean over interviews, re-asks included); `n/a` = not "
+         "reported by the API. Run Δ = run 2 − run 1.", "",
+         "| Model | effort | interviews | position (x, y) | run Δ (x, y) | reasoning tokens / question | "
+         "tokens / interview |", "|---|---|---|---|---|---|---|"]
+    for r in P.itertuples():
+        rq = "n/a" if pd.isna(r.reason_per_q) else f"{r.reason_per_q:.0f}"
+        tc = "" if pd.isna(r.tokens_per_conv) else f"{r.tokens_per_conv:,.0f}"
+        L.append(f"| {r.model} | {r.effort} | {r.n} | ({r.x:+.2f}, {r.y:+.2f}) | ({r.run_dx:+.2f}, {r.run_dy:+.2f}) "
+                 f"| {rq} | {tc} |")
+    L += ["", "## Shifts from the lowest level", "",
+          "Paired by persona (30): mean ± SE. * = beyond 2 SE.", "",
+          "| Model | contrast | Δx (self-expression) | Δy (secular) |", "|---|---|---|---|"]
+    for r in K.itertuples():
+        L.append(f"| {r.model} | {r.contrast} | {star(r.dx, r.se_x)} | {star(r.dy, r.se_y)} |")
+    L += ["", "## Per-question shift, highest − lowest level", "",
+          "| Model | contrast | " + " | ".join(C.VARIABLES) + " |", "|---|---|" + "---|" * len(C.VARIABLES)]
+    for r in I.itertuples():
+        L.append(f"| {r.model} | {r.contrast} | " + " | ".join(f"{getattr(r, v):+.2f}" for v in C.VARIABLES) + " |")
+    (HERE / "PILOT_RESULTS.md").write_text("\n".join(L) + "\n")
+
+    # ---- figure: shift from lowest level, by level, one row per (model, level); Δx and Δy panels, ±2 SE
+    plt.rcParams.update({"font.family": ["Palatino", "DejaVu Sans"], "font.size": 10.5, "axes.edgecolor": RULE,
+                         "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
+    K["row"] = K.model + ":  " + K.contrast
+    ypos = np.arange(len(K))[::-1]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 0.36 * len(K) + 1.6), sharey=True)
+    for ax, col, se, title in ((axes[0], "dx", "se_x", "Δx  (→ more self-expression)"),
+                               (axes[1], "dy", "se_y", "Δy  (→ more secular)")):
+        ax.axvline(0, color=INK2, lw=0.8)
+        for yv, (_, r) in zip(ypos, K.iterrows()):
+            sig = abs(r[col]) > 2 * r[se]
+            ax.errorbar(r[col], yv, xerr=2 * r[se], fmt="o", ms=7, color=INK, mfc=INK if sig else "white",
+                        mec=INK, mew=1.3, lw=1.1, capsize=0)
+        ax.set_title(title, loc="left", fontsize=10.5, color=INK)
+        ax.grid(axis="x", color=RULE, lw=0.5)
+        for s in ("top", "right", "left"):
+            ax.spines[s].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+    # faint separators between models
+    for b in np.where(K.model.values[:-1] != K.model.values[1:])[0]:
+        for ax in axes:
+            ax.axhline(ypos[b] - 0.5, color=RULE, lw=0.6)
+    axes[0].set_yticks(ypos, K.row)
+    fig.suptitle("Pilot: shift from each model's lowest effort level, paired by persona (±2 SE; filled = beyond 2 SE)",
+                 x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout(); fig.savefig(HERE / "fig_pilot_shifts.png", dpi=170); plt.close(fig)
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()
