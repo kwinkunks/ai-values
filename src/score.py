@@ -51,13 +51,14 @@ VALID = {
 
 def _last_line(variable: str, answer: str):
     """Fallback for an answer that doesn't parse: accept its last non-empty line only if that line is nothing but a
-    valid answer (ignoring surrounding spaces, '*', quotes, brackets and a final full stop), e.g. a refusal-like
-    preamble followed by "\n\n10". Anything less clear-cut ("1-10", "around 7") stays unscorable. Single-value items
-    only; returns None if the rule doesn't apply."""
+    valid answer (ignoring surrounding spaces, '*', quotes, brackets and a final full stop). This covers a one-line
+    answer with decoration, e.g. "7." or "**7**", and a refusal-like preamble followed by "\n\n10". Anything less
+    clear-cut ("1-10", "around 7") stays unscorable. Single-value items only; returns None if the rule doesn't
+    apply."""
     if variable not in VALID:
         return None
     lines = [l for l in answer.strip().splitlines() if l.strip()]
-    if len(lines) < 2:                      # a one-line answer has already had its chance
+    if not lines:
         return None
     last = lines[-1].strip().strip('*"\'()[] ').rstrip('.').strip()
     return last if last in VALID[variable] else None
