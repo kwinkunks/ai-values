@@ -43,6 +43,7 @@ def shares(stem, col, mapping):
         var["language: all models alike"] = f("lambda").var(axis=0)
     var["residual (conversation to conversation)"] = (f("sigma_resid") ** 2).mean(axis=0)
     tot = sum(var.values())
+    # Posterior mean shares, not medians: the bars stack, and mean shares sum to 1 while medians need not.
     return {g: float(np.mean(v / tot)) for g, v in var.items()}
 
 

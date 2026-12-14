@@ -36,10 +36,18 @@ NAMES = {"s_model": "model (signal)", "s_persona": "persona", "s_mp": "model × 
 
 # ---------------------------------------------------------------------------------------------- data
 
-def load(impute=True):
+def fit_time(path):
+    """When a saved fit was made (the posterior's `created_at`), for load(as_of=...)."""
+    import xarray as xr
+    with xr.open_dataset(path, group="posterior") as ds:
+        return ds.attrs["created_at"]
+
+
+def load(impute=True, as_of=None):
     """English questions, generic personas, conversation mode, all runs. Missing answers are imputed as for the
     human respondents (src/impute.py) and conversations with fewer than 6 of 10 answers are dropped; impute=False
-    gives complete-case."""
+    gives complete-case. as_of (a timestamp, e.g. fit_time(...)) keeps only rows run up to then, so a report on a
+    saved fit sees the data that fit saw, even after newer English runs have been added to responses.csv."""
     exp = json.loads((ROOT / "config/experiments.json").read_text())
     W, M, S = (np.loadtxt(ROOT / "out" / f) for f in ("weights.txt", "column_means.txt", "column_sds.txt"))
     df = C.load_responses(latest_only=False)          # drops excluded and zero-shot experiments
@@ -47,6 +55,9 @@ def load(impute=True):
     lang = df.experiment_id.map(lambda k: g(k, "language", "EN"))
     pers = df.experiment_id.map(lambda k: g(k, "persona", g(k, "language", "EN").lower()))
     df = df[(lang == "EN") & (pers == "en")].copy()
+    if as_of is not None:
+        ra = pd.to_datetime(df.run_at, utc=True, errors="coerce")
+        df = df[ra.isna() | (ra <= pd.Timestamp(as_of))]
     R = np.loadtxt(ROOT / "out/item_correlations.txt") if impute else None
     xy = map_coords(df[C.VARIABLES].values.astype(float), M, S, W, R=R)   # complete-case when R is None
     df["x"], df["y"] = xy[:, 0], xy[:, 1]

@@ -36,10 +36,10 @@ def release_years(s):
     return (ts - T0).days / 365.25
 
 
-def load():
+def load(as_of=None):
     exp = json.loads((P.ROOT / "config/experiments.json").read_text())
     lab = {v["label"]: v for v in exp.values()}
-    df = P.load()
+    df = P.load(as_of=as_of)
     meta = pd.DataFrame({"model": sorted(df.model.unique())})       # index == df.m (factorized with sort=True)
     meta["vendor"] = meta.model.map(lambda m: lab[m]["vendor"])
     meta["lineage"] = meta.model.map(lambda m: lab[m].get("lineage") or m)    # blank -> own lineage
@@ -105,7 +105,8 @@ def check(tr, label):
 
 
 def main(cmd):
-    df, meta, lv = load()
+    # a report uses the data as it was when the saved fit was made
+    df, meta, lv = load(as_of=P.fit_time(P.FITS / "lineage_x.nc") if cmd == "report" else None)
     if cmd == "fit":
         P.FITS.mkdir(exist_ok=True)
         for col in ("x", "y"):

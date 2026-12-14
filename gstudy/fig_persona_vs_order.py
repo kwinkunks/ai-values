@@ -44,10 +44,10 @@ def effects(df, col):
     mo = f("z_mo") * s["s_mo"]; mp = f("z_mp") * s["s_mp"]                # (cells, draws)
     mo_idx = df.drop_duplicates("mo").set_index(["m", "o"]).mo
     mp_idx = df.drop_duplicates("mp").set_index(["m", "p"]).mp
-    E_o = np.array([[(order_main[o] + mo[mo_idx[(m, o)]]).mean() for o in range(Om)] for m in range(M)])
-    E_p = np.array([[(pers_main[p] + mp[mp_idx[(m, p)]]).mean() for p in range(P)] for m in range(M)])
+    E_o = np.array([[np.median(order_main[o] + mo[mo_idx[(m, o)]]) for o in range(Om)] for m in range(M)])
+    E_p = np.array([[np.median(pers_main[p] + mp[mp_idx[(m, p)]]) for p in range(P)] for m in range(M)])
     E_o -= E_o.mean(1, keepdims=True); E_p -= E_p.mean(1, keepdims=True)  # centre each model
-    return E_p, E_o, {k: v.mean() for k, v in s.items()}
+    return E_p, E_o, {k: np.median(v) for k, v in s.items()}
 
 
 def main():

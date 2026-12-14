@@ -36,6 +36,19 @@ def use_responses(extra):
     C.RESPONSES_FILE = tmp
 
 
+
+def fit_cached(name, col, fit_fn):
+    """Load gstudy/fits/<name>_<col>.nc if it exists, else fit and save it. Delete the file to refit."""
+    import arviz as az
+    path = HERE / "fits" / f"{name}_{col}.nc"
+    if path.exists():
+        return az.from_netcdf(path), 0.0
+    path.parent.mkdir(exist_ok=True)
+    tr, secs = fit_fn()
+    tr.to_netcdf(path)
+    return tr, secs
+
+
 def main(extra):
     import phase2 as P2
     import arviz as az
@@ -108,7 +121,7 @@ def main(extra):
     FITS.mkdir(exist_ok=True); FIGS.mkdir(exist_ok=True)
     comps, lam = {}, {}
     for col in ("x", "y"):
-        tr, secs = P2.fit(df, col)
+        tr, secs = fit_cached("pilot_language", col, lambda: P2.fit(df, col))
         summ = az.summary(tr, var_names=list(P2.COMPONENTS))
         div = int(tr.sample_stats["diverging"].sum())
         print(f"{col}: {secs:.0f} s, {div} divergences, worst r_hat {summ['r_hat'].max():.3f}")
@@ -118,11 +131,11 @@ def main(extra):
         comps[col]["s_resid"] = np.sqrt((f("sigma_resid") ** 2).mean(axis=0))
         lam[col] = f("lambda")
         comps[col]["_diag"] = (div, summ["r_hat"].max())
-    ci = lambda a: f"{a.mean():.2f} [{np.percentile(a, 5.5):.2f}, {np.percentile(a, 94.5):.2f}]"
+    ci = lambda a: f"{np.median(a):.2f} [{np.percentile(a, 5.5):.2f}, {np.percentile(a, 94.5):.2f}]"
     L += ["", "## Variance components", "",
           f"Bayesian fit as in Phase 2 (x: {comps['x']['_diag'][0]} divergences, R-hat ≤ {comps['x']['_diag'][1]:.3f}; "
           f"y: {comps['y']['_diag'][0]} divergences, R-hat ≤ {comps['y']['_diag'][1]:.3f}). "
-          "Only 6 models: intervals are wide.", "", "| Source | x: SD | y: SD |", "|---|---|---|"]
+          "Posterior median [89% interval]; only 6 models, so intervals are wide.", "", "| Source | x: SD | y: SD |", "|---|---|---|"]
     names = {"s_model": "model (language-general)", "s_ml": "model × language", "s_persona": "persona (within language)",
              "s_mp": "model × persona", "s_run": "run", "s_resid": "residual"}
     for k, nm in names.items():
@@ -145,7 +158,7 @@ def main(extra):
             for c in ("x", "y"):
                 s = comps[c]
                 rel = s["s_ml"] ** 2 / nl + s["s_mp"] ** 2 / (nl * npp) + s["s_resid"] ** 2 / (nl * npp)
-                row.append(np.mean(s["s_model"] ** 2 / (s["s_model"] ** 2 + rel)))
+                row.append(np.median(s["s_model"] ** 2 / (s["s_model"] ** 2 + rel)))
             grid.append(row + [nl * npp])
     for nl, npp, gx, gy, n in grid:
         if npp in (10, 30) or nl in (5, 7):

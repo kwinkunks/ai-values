@@ -174,7 +174,7 @@ def fig_consistency_lean(df, mean, resp):
     vend = df.groupby("base").vendor.first()
     sx = az.from_netcdf(HERE / "fits/phase3_x.nc").posterior["sigma_resid"].stack(s=("chain", "draw")).values
     sy = az.from_netcdf(HERE / "fits/phase3_y.nc").posterior["sigma_resid"].stack(s=("chain", "draw")).values
-    noise = np.sqrt(sx ** 2 + sy ** 2).mean(axis=1)               # model order = sorted base names (phase3.load)
+    noise = np.median(np.sqrt(sx ** 2 + sy ** 2), axis=1)               # model order = sorted base names (phase3.load)
     # lean: Mahalanobis distance of the model's mean position from the matched population, averaged over languages
     stats = {}
     for lg in LANGS:

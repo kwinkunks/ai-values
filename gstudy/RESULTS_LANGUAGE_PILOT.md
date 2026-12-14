@@ -46,22 +46,22 @@ Closer to the country: Danish 5 of 6; Swedish 5 of 6; French 3 of 6; German 2 of
 
 ## Variance components
 
-Bayesian fit as in Phase 2 (x: 0 divergences, R-hat ≤ 1.010; y: 0 divergences, R-hat ≤ 1.006). Only 6 models: intervals are wide.
+Bayesian fit as in Phase 2 (x: 0 divergences, R-hat ≤ 1.010; y: 0 divergences, R-hat ≤ 1.006). Posterior median [89% interval]; only 6 models, so intervals are wide.
 
 | Source | x: SD | y: SD |
 |---|---|---|
-| model (language-general) | 0.72 [0.37, 1.24] | 0.73 [0.39, 1.22] |
-| model × language | 0.57 [0.42, 0.76] | 0.46 [0.33, 0.63] |
-| persona (within language) | 0.25 [0.17, 0.32] | 0.07 [0.01, 0.14] |
+| model (language-general) | 0.67 [0.37, 1.24] | 0.68 [0.39, 1.22] |
+| model × language | 0.56 [0.42, 0.76] | 0.45 [0.33, 0.63] |
+| persona (within language) | 0.25 [0.17, 0.32] | 0.06 [0.01, 0.14] |
 | model × persona | 0.39 [0.32, 0.45] | 0.38 [0.32, 0.44] |
-| run | 0.03 [0.00, 0.09] | 0.05 [0.00, 0.13] |
+| run | 0.03 [0.00, 0.09] | 0.03 [0.00, 0.13] |
 | residual | 0.72 [0.67, 0.78] | 0.58 [0.53, 0.62] |
 | shift DA − EN (fixed) | 1.64 [1.08, 2.20] | 0.29 [-0.17, 0.75] |
-| shift SV − EN (fixed) | 1.23 [0.67, 1.79] | 0.15 [-0.31, 0.61] |
-| shift FR − EN (fixed) | 0.70 [0.13, 1.28] | -0.06 [-0.52, 0.41] |
+| shift SV − EN (fixed) | 1.24 [0.67, 1.79] | 0.15 [-0.31, 0.61] |
+| shift FR − EN (fixed) | 0.69 [0.13, 1.28] | -0.06 [-0.52, 0.41] |
 | shift DE − EN (fixed) | 0.72 [0.14, 1.27] | 0.43 [-0.02, 0.89] |
 
-Share of the model signal that is language-general: x 0.58 [0.25, 0.85], y 0.67 [0.36, 0.90] (Phase 2, Norwegian and Georgian: about 0.4).
+Share of the model signal that is language-general: x 0.59 [0.25, 0.85], y 0.70 [0.36, 0.90] (Phase 2, Norwegian and Georgian: about 0.4).
 
 ## D-study: languages × personas per language (1 run)
 
@@ -69,17 +69,17 @@ Relative G for a model's language-averaged position.
 
 | Languages | personas per language | x: G | y: G | conversations per model |
 |---|---|---|---|---|
-| 1 | 10 | 0.53 | 0.63 | 10 |
-| 1 | 30 | 0.56 | 0.66 | 30 |
-| 2 | 10 | 0.68 | 0.76 | 20 |
-| 2 | 30 | 0.70 | 0.78 | 60 |
-| 3 | 10 | 0.75 | 0.82 | 30 |
-| 3 | 30 | 0.77 | 0.84 | 90 |
-| 5 | 5 | 0.80 | 0.86 | 25 |
-| 5 | 10 | 0.82 | 0.88 | 50 |
-| 5 | 30 | 0.84 | 0.89 | 150 |
-| 7 | 5 | 0.85 | 0.89 | 35 |
-| 7 | 10 | 0.86 | 0.91 | 70 |
-| 7 | 30 | 0.88 | 0.92 | 210 |
-| 10 | 10 | 0.90 | 0.93 | 100 |
-| 10 | 30 | 0.91 | 0.94 | 300 |
+| 1 | 10 | 0.54 | 0.65 | 10 |
+| 1 | 30 | 0.58 | 0.68 | 30 |
+| 2 | 10 | 0.70 | 0.79 | 20 |
+| 2 | 30 | 0.73 | 0.81 | 60 |
+| 3 | 10 | 0.78 | 0.85 | 30 |
+| 3 | 30 | 0.80 | 0.86 | 90 |
+| 5 | 5 | 0.83 | 0.89 | 25 |
+| 5 | 10 | 0.86 | 0.90 | 50 |
+| 5 | 30 | 0.87 | 0.91 | 150 |
+| 7 | 5 | 0.88 | 0.92 | 35 |
+| 7 | 10 | 0.89 | 0.93 | 70 |
+| 7 | 30 | 0.90 | 0.94 | 210 |
+| 10 | 10 | 0.92 | 0.95 | 100 |
+| 10 | 30 | 0.93 | 0.96 | 300 |

@@ -1,7 +1,7 @@
 # G-study summary: signal and noise in LLM positions on the cultural map
 
-December 2026. Pulls together Phases 1–4 and the matrix; details in the `RESULTS_*.md` files. All numbers are
-posterior means; SDs are in map units (the map's axes run roughly −2 to +4). Figure: `figures/summary_facets.png`.
+December 2026. Pulls together Phases 1–4 and the matrix; details in the `RESULTS_*.md` files. Posterior quantities are
+posterior medians (the variance shares in the table below are posterior means, so that they sum to 100%); SDs are in map units (the map's axes run roughly −2 to +4). Figure: `figures/summary_facets.png`.
 
 **Units.** Positions and shifts are in map units unless stated, always given per axis (x = survival ↔ self-expression,
 y = traditional ↔ secular). For scale: countries spread with SD 1.19 (x) and 0.76 (y); models in English (≈100 models,
@@ -18,17 +18,17 @@ the part specific to each model. Map units, per axis (x / y).
 |---|---|---|---|
 | **Model** (the signal) | — | **0.92 / 0.74** (English, ≈100 models) | Phase 1 |
 | **Question language** | shift from English on x: Swedish +1.60, Norwegian +1.28, Danish +1.22, German +0.68, French +0.62; Georgian −0.76 / −0.77 | 0.42 / 0.25 | Matrix, 25 models |
-| **Persona wording** | **0.70** / 0.30 ("average/typical" vs plain wordings ≈ 1–1.5 on x) | 0.45 / 0.33 | Full crossing, 6 models |
+| **Persona wording** | **0.67** / 0.29 ("average/typical" vs plain wordings ≈ 1–1.5 on x) | 0.44 / 0.33 | Full crossing, 6 models |
 | **Gendered persona** | "man" − "person" −0.57 on x; "woman" ≈ "person"; woman − man +0.57 on x (humans −0.07) | shifts scatter widely | Gender experiment, 6 models |
-| **Question order** | 0.22 / 0.24 (God-first vs homosexuality-first orders span 1.0 / 0.8) | **0.35 / 0.35** | Full crossing, 6 models |
+| **Question order** | 0.21 / 0.23 (God-first vs homosexuality-first orders span 1.0 / 0.8) | **0.34 / 0.35** | Full crossing, 6 models |
 | **Answer-option order** | ≈ 0 (+0.08 / −0.21, intervals include 0) | **typical shift 0.36 / 0.29** | Option experiment, 6 models |
 | **Mode** (zero-shot vs conversation) | −0.34 / +0.25 vs balanced-order conversation; zero-shot scatters less (0.77 vs 1.34) | large for some models (Mistral M 3.5 +1.86 on y) | Phase 4, 9 models |
 | **Repeat run** (a whole batch, as a block) | ≈ 0.03 | — | Phases 1, 2 |
 | **Persona × order combination** (three-way, model × persona × order) | 0.09 / 0.05 | 0.34 / 0.32 | Replicated full crossing, 6 models |
-| **Residual** (pure repeat: same model, persona and order, a different conversation) | 0.74 / 0.70 (0.75–0.85 where not separated) | varies a lot by model (Mistral M 3.5 0.46 / 0.26, DeepSeek 4.1 Flash 1.07 / 1.04) | Replicated full crossing; all |
+| **Residual** (pure repeat: same model, persona and order, a different conversation) | 0.74 / 0.69 (0.75–0.85 where not separated) | varies a lot by model (Mistral M 3.5 0.46 / 0.26, DeepSeek 4.1 Flash 1.07 / 1.03) | Replicated full crossing; all |
 
 Reliability of a model's position: 0.90 / 0.87 with 10 personas in English with one order (0.96 / 0.95 with 30);
-0.53 / 0.38 for one fixed order × 10 personas when question order counts as noise (6 similar models), 0.83 / 0.75
+0.54 / 0.36 for one fixed order × 10 personas when question order counts as noise (6 similar models), 0.86 / 0.79
 with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 personas.
 
 ### What we conclude
@@ -132,16 +132,16 @@ Three designs, in increasing order of how cleanly they separate persona from ord
 
 | | Phase 4 (EN, 9 models; 2 orders per persona) | Follow-up (EN + NB, 8 models; 3 orders per persona) | **Full crossing** (EN, 6 models; all 10 orders per persona) |
 |---|---|---|---|
-| order, all models alike (x / y) | 0.25 / 0.29 | 0.11 / 0.19 | **0.22 / 0.24** |
-| model × order | 0.43 / 0.40 | 0.33 / 0.44 | **0.35 / 0.35** |
-| persona, all models alike | 0.45 / 0.14 | 0.40 / 0.30 | **0.70 / 0.30** |
-| model × persona | 0.12 / 0.08 | 0.23 / 0.20 | **0.45 / 0.33** |
+| order, all models alike (x / y) | 0.23 / 0.28 | 0.10 / 0.18 | **0.21 / 0.23** |
+| model × order | 0.43 / 0.40 | 0.33 / 0.44 | **0.34 / 0.35** |
+| persona, all models alike | 0.44 / 0.14 | 0.39 / 0.29 | **0.67 / 0.29** |
+| model × persona | 0.12 / 0.08 | 0.24 / 0.20 | **0.44 / 0.33** |
 
 The full crossing (`RESULTS_ORDER_FULL.md`) is the trustworthy one: in the earlier designs each persona met only 2–3
 orders (and in Phase 4 groups of personas shared the same pair), so persona and order effects were partly entangled,
 which made order look more important than it is. **Both persona wording and question order change answers, and models
-react to each in their own way, by similar amounts** (model × persona 0.45 / 0.33, model × order 0.35 / 0.35).
-Persona wording also moves all models alike by a lot (0.70 on x).
+react to each in their own way, by similar amounts** (model × persona 0.44 / 0.33, model × order 0.34 / 0.35).
+Persona wording also moves all models alike by a lot (0.67 on x).
 
 What holds up across all three designs:
 - **The first question gets a zero-shot-like answer.** Asked first rather than later, God is rated about 1.8 points
@@ -152,7 +152,7 @@ What holds up across all three designs:
   the 10-order average, by 0.7 to 4.9 order-SDs (GPT-5.4 nano 0.84 vs 2.37; GPT-6.2 Sol unaffected). (The
   standard-order runs are earlier ones, partly with other persona sets, so a little of the gap may be timing.)
 - **One fixed order limits how well similar models can be compared.** For these 6 models in English, a single order
-  with 10 personas gives G = 0.53 / 0.38; 10 orders × 10 personas give 0.83 / 0.75.
+  with 10 personas gives G = 0.54 / 0.36; 10 orders × 10 personas give 0.86 / 0.79.
 
 **Which persona words matter.** On x the personas fall into two groups for every model: "an average / a typical
 person, individual, human being" sit toward survival, while plain "a person", "an individual", "a human being" and
@@ -188,14 +188,14 @@ How much one model's position varies, SD in map units (sampling noise removed):
 
 | | x | y |
 |---|---|---|
-| across the 10 orders | 0.41 | 0.42 |
-| across the 10 personas | 0.83 | 0.45 |
+| across the 10 orders | 0.40 | 0.42 |
+| across the 10 personas | 0.80 | 0.44 |
 | (countries) | 1.19 | 0.76 |
 | (models, English) | 0.92 | 0.74 |
 
 On x, persona wording moves a model about twice as much as order; on y they are similar. But persona's effect is
-mostly shared by all models (0.70 of 0.83 on x), so it shifts absolute positions, while order's effect is mostly
-model-specific (0.35 of 0.41), so it is what disturbs comparisons between models.
+mostly shared by all models (0.67 of 0.80 on x), so it shifts absolute positions, while order's effect is mostly
+model-specific (0.34 of 0.40), so it is what disturbs comparisons between models.
 
 ## Zero-shot vs conversation
 
@@ -239,11 +239,11 @@ How reliably a model's position is measured, by what we treat as noise:
 |---|---|---|
 | personas and runs (English, standard order) | 10 personas × 1 run | 0.90 / 0.87 |
 | | 30 personas × 1 run | 0.96 / 0.95 |
-| …and question orders (English) | 30 personas, all in one fixed order | 0.60 / 0.68 |
-| …and languages (matrix components) | 1 language × 10 personas | 0.51 / 0.69 |
+| …and question orders (English) | 30 personas, all in one fixed order | 0.60 / 0.69 |
+| …and languages (matrix components) | 1 language × 10 personas | 0.52 / 0.69 |
 | | 3 languages × 10 | 0.74 / 0.85 |
 | | 7 languages × 10 | 0.85 / 0.91 |
-| | 10 languages × 10 | 0.87 / 0.92 |
+| | 10 languages × 10 | 0.88 / 0.93 |
 
 A repeat run doesn't shift a model as a block (run SD ≈ 0.03 everywhere): asking again is just another draw of the residual, which is large (SD ≈ 0.8).
 
@@ -253,12 +253,12 @@ The full crossing (6 models × 10 personas × 10 orders) was asked a second time
 order-replicate`; `RESULTS_ORDER_REPLICATE.md`). With two conversations per model × persona × order cell, the old
 residual (0.81 / 0.76) splits into a **three-way model × persona × order effect** (0.34 / 0.32: the particular
 combination of wording and order, beyond what each does separately, model by model) and **pure repeat noise** (0.74 /
-0.70). So about 18% of the old residual variance was a real, reproducible effect; the rest is noise from one
+0.69). So about 18% of the old residual variance was a real, reproducible effect; the rest is noise from one
 conversation to the next with everything fixed. Models differ a lot: Mistral M 3.5 is nearly deterministic for a given
 prompt (pure repeat 0.40 / 0.25 directly, against 0.70 / 0.43 when mixed with the three-way effect), DeepSeek 4.1 Flash
-and Grok 4.7 are the noisiest (about 0.9–1.0). A whole replicate batch barely shifts a model (batch SD 0.06 / 0.07;
-largest Grok 4.7, −0.19 / −0.34). D-study: repeating the same prompt adds little (1 order × 10 personas: G 0.57 / 0.32
-with one repeat, 0.61 / 0.35 with three); more orders and personas help much more (10 × 10: 0.85 / 0.64).
+and Grok 4.7 are the noisiest (about 0.9–1.0). A whole replicate batch barely shifts a model (batch SD 0.05 / 0.06;
+largest Grok 4.7, −0.19 / −0.34). D-study: repeating the same prompt adds little (1 order × 10 personas: G 0.57 / 0.28
+with one repeat, 0.62 / 0.32 with three); more orders and personas help much more (10 × 10: 0.88 / 0.70).
 
 ## Measurement invariance: do the items mean the same for models?
 
@@ -299,7 +299,7 @@ standard order. Each solution was rotated to the project's own human solution, a
   language a model is asked in moves it more than the difference between typical models (x: 27–49% of variance for
   language, 9–13% for the model).
 - **There is a stable, model-specific component.** Even across seven languages and balanced (Williams) orders, 13–22% of
-  single-conversation variance is the model, 60–80% of each model's signal holds across languages, and 69% of model
+  single-conversation variance is the model, 61–83% of each model's signal holds across languages, and 69% of model
   pairs remain distinguishable. Relative claims ("model A answers more toward secular/self-expression than model B")
   hold up much better than absolute ones ("model A is at Norway").
 - **Absolute location depends on the conditions.** Switching to balanced question orders shifts models by +0.4 / +0.5 on
