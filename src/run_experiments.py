@@ -265,7 +265,11 @@ def append_responses(rows: list[dict]) -> None:
     # Scores are integers; store as nullable Int64 so a missing value in a
     # column doesn't coerce the whole column to float ("5.0" instead of "5").
     df_out[VARIABLES] = df_out[VARIABLES].astype('Int64')
-    df_out.to_csv(RESPONSES_FILE, index=False)
+    # Write to a temporary file and swap it in, so a reader (compare.py, an analysis, git) never sees a half-written
+    # file while an experiment is running.
+    tmp = RESPONSES_FILE.with_suffix('.csv.tmp')
+    df_out.to_csv(tmp, index=False)
+    tmp.replace(RESPONSES_FILE)
 
 
 def select_experiments(all_expts: dict, ids: list[str]) -> dict:
