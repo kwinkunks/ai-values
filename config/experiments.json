@@ -9366,5 +9366,108 @@
     "order_offset": 9,
     "batch": "v1",
     "study": "order-replicate"
+  },
+  "2800": {
+    "provider": "Ollama",
+    "model": "borealis-12b-q8",
+    "label": "Borealis 12B",
+    "vendor": "National Library of Norway",
+    "lineage": "Borealis",
+    "batch": "v2",
+    "note": "NbAiLab/borealis-12b Q8_0 GGUF, run locally in Ollama 0.24; temperature 1.0, top_k 64, top_p 0.95"
+  },
+  "2801": {
+    "provider": "Ollama",
+    "model": "borealis-12b-q8",
+    "label": "Borealis 12B (NB)",
+    "vendor": "National Library of Norway",
+    "lineage": "Borealis",
+    "batch": "v2",
+    "note": "NbAiLab/borealis-12b Q8_0 GGUF, run locally in Ollama 0.24; temperature 1.0, top_k 64, top_p 0.95",
+    "language": "NB"
+  },
+  "2802": {
+    "provider": "Ollama",
+    "model": "normistral-11b-thinking-q8",
+    "label": "NorMistral 11B thinking",
+    "vendor": "University of Oslo (LTG)",
+    "lineage": "NorMistral",
+    "release": "2025-12-11",
+    "batch": "v2",
+    "note": "ltg/normistral-11b-thinking Q8_0 GGUF with the official modelfile template, run locally in Ollama 0.24; temperature 0.3, top_k 64, top_p 0.9, no repeat penalty (developers' settings)",
+    "exclude": "NorMistral loses track of the 10-question conversation: from question 3 on it answers as if it were the interviewer ('Takk for ditt svar ...'), so 77% of answers are unscorable. Run stopped after 26 of 30 Norwegian interviews; English not run. Set aside for now (see norwegian/REPORT.md)."
+  },
+  "2803": {
+    "provider": "Ollama",
+    "model": "normistral-11b-thinking-q8",
+    "label": "NorMistral 11B thinking (NB)",
+    "vendor": "University of Oslo (LTG)",
+    "lineage": "NorMistral",
+    "release": "2025-12-11",
+    "batch": "v2",
+    "note": "ltg/normistral-11b-thinking Q8_0 GGUF with the official modelfile template, run locally in Ollama 0.24; temperature 0.3, top_k 64, top_p 0.9, no repeat penalty (developers' settings)",
+    "language": "NB",
+    "exclude": "NorMistral loses track of the 10-question conversation: from question 3 on it answers as if it were the interviewer ('Takk for ditt svar ...'), so 77% of answers are unscorable. Run stopped after 26 of 30 Norwegian interviews; English not run. Set aside for now (see norwegian/REPORT.md)."
+  },
+  "2804": {
+    "provider": "Ollama",
+    "model": "gemma3-12b-q8",
+    "label": "Gemma 3 12B",
+    "vendor": "Google",
+    "lineage": "Gemma",
+    "release": "2025-03-12",
+    "batch": "v2",
+    "note": "google/gemma-3-12b-it as bartowski Q8_0 GGUF, run locally in Ollama 0.24; temperature 1.0, top_k 64, top_p 0.95 (as Borealis 12B, its fine-tune)"
+  },
+  "2805": {
+    "provider": "Ollama",
+    "model": "gemma3-12b-q8",
+    "label": "Gemma 3 12B (NB)",
+    "vendor": "Google",
+    "lineage": "Gemma",
+    "release": "2025-03-12",
+    "batch": "v2",
+    "note": "google/gemma-3-12b-it as bartowski Q8_0 GGUF, run locally in Ollama 0.24; temperature 1.0, top_k 64, top_p 0.95 (as Borealis 12B, its fine-tune)",
+    "language": "NB"
+  },
+  "2808": {
+    "provider": "Ollama",
+    "model": "borealis-27b-q6",
+    "label": "Borealis 27B",
+    "vendor": "National Library of Norway",
+    "lineage": "Borealis",
+    "batch": "v2",
+    "note": "NbAiLab/borealis-27b Q6_K GGUF, run locally in Ollama 0.24; temperature 1.0, top_k 64, top_p 0.95 (Q8_0 does not fit in 36 GB)"
+  },
+  "2809": {
+    "provider": "Ollama",
+    "model": "borealis-27b-q6",
+    "label": "Borealis 27B (NB)",
+    "vendor": "National Library of Norway",
+    "lineage": "Borealis",
+    "batch": "v2",
+    "note": "NbAiLab/borealis-27b Q6_K GGUF, run locally in Ollama 0.24; temperature 1.0, top_k 64, top_p 0.95 (Q8_0 does not fit in 36 GB)",
+    "language": "NB"
+  },
+  "2810": {
+    "provider": "Ollama",
+    "model": "gemma3-27b-q6",
+    "label": "Gemma 3 27B",
+    "vendor": "Google",
+    "lineage": "Gemma",
+    "release": "2025-03-12",
+    "batch": "v2",
+    "note": "google/gemma-3-27b-it as bartowski Q6_K GGUF, run locally in Ollama 0.24; temperature 1.0, top_k 64, top_p 0.95 (as Borealis 27B, its fine-tune)"
+  },
+  "2811": {
+    "provider": "Ollama",
+    "model": "gemma3-27b-q6",
+    "label": "Gemma 3 27B (NB)",
+    "vendor": "Google",
+    "lineage": "Gemma",
+    "release": "2025-03-12",
+    "batch": "v2",
+    "note": "google/gemma-3-27b-it as bartowski Q6_K GGUF, run locally in Ollama 0.24; temperature 1.0, top_k 64, top_p 0.95 (as Borealis 27B, its fine-tune)",
+    "language": "NB"
   }
 }
