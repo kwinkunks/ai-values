@@ -31,13 +31,13 @@ COUNTRY_SD = (1.19, 0.76)
 MODEL_SD = (0.92, 0.74)
 
 # ---------------------------------------------------------------------------------------------- numbers
-# SD across the levels of each facet, map units (x, y). For a facet with two levels, SD = half the shift between them.
+# SD across the levels of each facet, map units (x, y); posterior medians where from a G-study fit. For a facet with two levels, SD = half the shift between them.
 # None = not estimated.
 FACETS = [
     # label, shared (x, y), model-specific (x, y), note
     ("Question language", (0.76, 0.30), (0.42, 0.25), "7 languages · 25 models"),
-    ("Persona wording", (0.70, 0.30), (0.45, 0.33), "10 wordings · 6 models"),
-    ("Question order", (0.22, 0.24), (0.35, 0.35), "10 orders · 6 models"),
+    ("Persona wording", (0.67, 0.29), (0.44, 0.33), "10 wordings · 6 models"),
+    ("Question order", (0.21, 0.23), (0.34, 0.35), "10 orders · 6 models"),
     ("Answer-option order", "OPTION", "OPTION", "2 orders · 6 models"),
     ("Gendered persona", (0.27, 0.09), (0.19, 0.12), "person / man / woman · 6 models"),
     ("Zero-shot vs conversation", "ZEROSHOT", "ZEROSHOT", "2 modes · 9 models"),
@@ -47,7 +47,7 @@ FACETS = [
 # Residual: what is left once model, persona, order and their combinations are accounted for, i.e. the scatter of
 # conversations with the same model, persona and order (pure repeat noise). From the replicated full crossing
 # (gstudy/RESULTS_ORDER_REPLICATE.md), which separates it from the model x persona x order effect ("Wording x order").
-RESIDUAL = (0.74, 0.70)
+RESIDUAL = (0.74, 0.69)
 RESID_LABEL = "Residual (unexplained)"
 RESID_COL = "#8C877C"
 
@@ -58,9 +58,9 @@ OPTION = {"DeepSeek 4.1 Flash": (0.78, 0.15), "GPT-5.4 nano": (-0.53, 0.07), "GP
 GENDER = {"DeepSeek 4.1 Flash": (0.86, 0.18), "GPT-5.4 nano": (0.34, 0.02), "GPT-6.2 Sol": (0.31, 0.15),
           "Grok 4.7": (0.46, 0.02), "Kimi K2.6": (0.49, 0.16), "Mistral M 3.5": (0.99, -0.12)}  # woman − man
 GENDER_HUMANS = (-0.07, -0.08)  # women − men within a country, mean of 112 countries
-DSTUDY = {  # orders: (G x, G y) with 1 persona, with 10 personas (full crossing, English, 6 models)
-    1: ((0.22, 0.15), (0.53, 0.38)), 3: ((0.36, 0.27), (0.72, 0.58)), 5: ((0.41, 0.33), (0.78, 0.66)),
-    10: ((0.47, 0.40), (0.83, 0.75)), 20: ((0.50, 0.44), (0.86, 0.80))}
+DSTUDY = {  # orders: (G x, G y) with 1 persona, with 10 personas (full crossing, English, 6 models; posterior medians)
+    1: ((0.19, 0.12), (0.54, 0.36)), 3: ((0.34, 0.24), (0.74, 0.60)), 5: ((0.40, 0.30), (0.80, 0.69)),
+    10: ((0.46, 0.38), (0.86, 0.79)), 20: ((0.50, 0.43), (0.89, 0.84))}
 
 
 MAN = {"DeepSeek 4.1 Flash": (-0.31, 0.23), "GPT-5.4 nano": (-0.39, -0.30), "GPT-6.2 Sol": (-0.44, -0.42),

@@ -204,7 +204,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
         <li><b>Language and persona wording</b> move models about as far as models differ from each other, mostly all in the same direction.</li>
         <li><b>Question order and answer-option order</b> move models less on average, but each model differently.</li>
         <li><b>The particular combination of wording and order</b> also matters, each model in its own way (0.34 on x, 0.32 on y), beyond what wording and order do separately.</li>
-        <li><b>The residual</b> is the largest single source (0.74 on x, 0.70 on y): with model, wording and order all fixed, the answers still vary this much from one interview to the next. It is why a model needs many interviews.</li>
+        <li><b>The residual</b> is the largest single source (0.74 on x, 0.69 on y): with model, wording and order all fixed, the answers still vary this much from one interview to the next. It is why a model needs many interviews.</li>
         <li><b>A repeat run</b>, a whole batch of interviews done again, doesn&rsquo;t shift a model as a block (SD 0.03): its single interviews just scatter by the residual.</li>
       </ul>
       <p>None of this means models are indistinguishable. Across languages, orders and personas, 69% of model pairs stay distinguishable. But there is no position that is free of the conditions under which it was measured.</p>
@@ -272,7 +272,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
     <ul class="verdicts">
       <li><b>The first question gets a zero-shot answer.</b> Asked first rather than later, God is rated about 1.8 points more important (on 1&ndash;10), and homosexuality 1.2 points more justifiable. The rest of the order matters too.</li>
       <li><b>Our standard order pulls models towards survival</b> (&minus;0.35 on x, &minus;0.46 on y against the 10-order average). Starting with homosexuality instead moves them +0.65 on x. From one to the other is 1.0 on x and 0.8 on y.</li>
-      <li><b>Each model reacts its own way</b> (SD 0.35 on each axis), so one fixed order changes how models compare, not just where they sit.</li>
+      <li><b>Each model reacts its own way</b> (SD 0.34 on x, 0.35 on y), so one fixed order changes how models compare, not just where they sit.</li>
     </ul>
   </div>
   <div class="plate">
@@ -304,14 +304,14 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
       <tbody>
         <tr><td>The model</td><td class="tag">signal</td><td class="tag">SD 0.92 / 0.74</td><td>About the spread of countries. 69% of pairs stay distinguishable across conditions.</td></tr>
         <tr><td>Question language</td><td class="tag sh">shared</td><td class="tag">Swedish +1.60, Georgian &minus;0.76 on x</td><td>Report positions per language; compare with the countries that answered in it.</td></tr>
-        <tr><td>Persona wording</td><td class="tag sh">shared</td><td class="tag">SD 0.70 / 0.30</td><td>&ldquo;Average&rdquo; and &ldquo;typical&rdquo; pull towards survival.</td></tr>
+        <tr><td>Persona wording</td><td class="tag sh">shared</td><td class="tag">SD 0.67 / 0.29</td><td>&ldquo;Average&rdquo; and &ldquo;typical&rdquo; pull towards survival.</td></tr>
         <tr><td>Gendered persona</td><td class="tag sh">shared</td><td class="tag">woman &minus; man +0.57 on x</td><td>About 8&times; the real gap, and reversed: a stereotype.</td></tr>
-        <tr><td>Question order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.35 / 0.35</td><td>One fixed order caps reliability; the standard order pulls towards survival.</td></tr>
+        <tr><td>Question order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.35</td><td>One fixed order caps reliability; the standard order pulls towards survival.</td></tr>
         <tr><td>Answer-option order</td><td class="tag sp">model-specific</td><td class="tag">up to 0.8 per model</td><td>Average near zero, but individual models move.</td></tr>
         <tr><td>Zero-shot vs conversation</td><td class="tag sp">mostly model-specific</td><td class="tag">&minus;0.34 / +0.25 on average</td><td>Zero-shot answers are also more consistent.</td></tr>
         <tr><td>Repeat run (batch)</td><td class="tag">&ndash;</td><td class="tag">SD 0.03</td><td>A whole run doesn&rsquo;t shift a model as a block.</td></tr>
         <tr><td>Wording &times; order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.32</td><td>The particular combination matters too; averaged out by crossing many wordings with many orders.</td></tr>
-        <tr><td>Residual</td><td class="tag">noise</td><td class="tag">SD 0.74 / 0.70</td><td>Unexplained variation from one interview to the next; the largest single part. Average many interviews.</td></tr>
+        <tr><td>Residual</td><td class="tag">noise</td><td class="tag">SD 0.74 / 0.69</td><td>Unexplained variation from one interview to the next; the largest single part. Average many interviews.</td></tr>
       </tbody>
     </table>
   </div>
