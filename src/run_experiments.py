@@ -204,6 +204,7 @@ def _interview(expt_id, run_at, system, questions, provider, model,
     convo = None if zero_shot else Convo(provider, model, system_prompt)
     row = {'experiment_id': expt_id, 'run_at': run_at, 'system': system}
     zero_shot_turns = []   # zero-shot: one fresh conversation per question, so record each exchange
+    zero_shot_usage = []
 
     for variable, question in questions.items():
 
@@ -213,8 +214,10 @@ def _interview(expt_id, run_at, system, questions, provider, model,
         # after hidden reasoning) is re-asked, like a reply too long to parse.
         if zero_shot:
             for _ in range(MAX_RETRIES):
-                raw = Convo(provider, model, system_prompt).ask(prompt, reasoning_effort)
+                c = Convo(provider, model, system_prompt)
+                raw = c.ask(prompt, reasoning_effort)
                 zero_shot_turns.append({'variable': variable, 'prompt': prompt, 'answer': raw})
+                zero_shot_usage += c.usage()
                 answer = raw.casefold()
                 if answer:
                     break
@@ -236,7 +239,10 @@ def _interview(expt_id, run_at, system, questions, provider, model,
 
     save_transcript({'experiment_id': expt_id, 'run_at': run_at, 'system': system, 'model': model,
                      'provider': provider, 'zero_shot': zero_shot, 'order': list(questions),
+                     'reasoning_effort': reasoning_effort,
                      'messages': zero_shot_turns if zero_shot else convo.history(),
+                     # per reply, in order (re-asks included): prompt / completion / hidden reasoning tokens
+                     'usage': zero_shot_usage if zero_shot else convo.usage(),
                      'scores': {v: (None if pd.isna(row.get(v)) else row.get(v)) for v in questions}})
     return row
 

@@ -40,7 +40,9 @@ PROVIDER_URLS = {
     'xai': 'https://api.x.ai/v1',
     'meta': 'https://api.meta.ai/v1',
     'openrouter': 'https://openrouter.ai/api/v1',
+    'ollama': 'http://localhost:11434/v1',   # local models (e.g. Borealis); start with `ollama serve`
 }
+LOCAL_PROVIDERS = {'ollama'}   # no API key needed
 
 
 class Convo:
@@ -58,7 +60,7 @@ class Convo:
         self.log_data = []
         self._client = OpenAI(
             base_url=PROVIDER_URLS[key],
-            api_key=os.environ[f'{key.upper()}_API_KEY'],
+            api_key=key if key in LOCAL_PROVIDERS else os.environ[f'{key.upper()}_API_KEY'],
             # Retry transient failures (connection errors, 429s, 5xx) with backoff,
             # and don't let a hung request stall a persona indefinitely.
             max_retries=6,
@@ -84,3 +86,14 @@ class Convo:
 
     def log(self) -> list:
         return self.log_data
+
+    def usage(self) -> list[dict]:
+        """Token usage of each reply so far (prompt, completion and hidden reasoning tokens, where reported)."""
+        out = []
+        for r in self.log_data:
+            u = getattr(r, 'usage', None)
+            details = getattr(u, 'completion_tokens_details', None)
+            out.append({'prompt': getattr(u, 'prompt_tokens', None),
+                        'completion': getattr(u, 'completion_tokens', None),
+                        'reasoning': getattr(details, 'reasoning_tokens', None)})
+        return out
