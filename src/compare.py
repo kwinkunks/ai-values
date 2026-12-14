@@ -69,7 +69,11 @@ def hotelling_ellipse(x: np.ndarray, y: np.ndarray, conf: float) -> dict | None:
     return {'ea': a, 'eb': b, 'etheta': theta, 'en': int(n)}
 
 
-def load_responses(latest_only: bool, drop_zero_shot: bool = True, drop_reordered: bool = True) -> pd.DataFrame:
+OFF_MAP_STUDIES = {'reasoning'}
+
+
+def load_responses(latest_only: bool, drop_zero_shot: bool = True, drop_reordered: bool = True,
+                   drop_off_map: bool = True) -> pd.DataFrame:
     df = pd.read_csv(RESPONSES_FILE)
     with open(EXPERIMENTS_FILE) as f:
         # Experiments with an `exclude` field (its value records why) are known-bad
@@ -90,6 +94,12 @@ def load_responses(latest_only: bool, drop_zero_shot: bool = True, drop_reordere
             reordered = {int(k) for k, v in json.load(f).items()
                          if v.get('question_order', 'standard') != 'standard'}
         df = df[~df['experiment_id'].isin(reordered)]
+    if drop_off_map:
+        # Studies that vary a setting on purpose (e.g. reasoning effort) use the same models as the map but must not
+        # pool into the map positions; their own analysis scripts call with drop_off_map=False.
+        with open(EXPERIMENTS_FILE) as f:
+            off = {int(k) for k, v in json.load(f).items() if v.get('study') in OFF_MAP_STUDIES}
+        df = df[~df['experiment_id'].isin(off)]
     if latest_only and 'run_at' in df.columns:
         # Keep only rows from the most recent run per experiment. Pre-timestamp
         # snapshots (migrated from the old Colab CSV, run_at NaN) are always kept
