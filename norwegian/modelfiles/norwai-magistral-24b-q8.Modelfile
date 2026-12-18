@@ -1,0 +1,18 @@
+# norwai-magistral-24b-q8: Magistral chat template ([SYSTEM_PROMPT] / [INST]), identical for NorwAI Magistral 24B and its parent.
+# Our system message (the persona) replaces the model's default system prompt, as the official template does.
+# num_ctx capped (the /v1 endpoint ignores it in requests); num_gpu leaves a few of the 41 layers on the CPU so
+# the Q8_0 weights fit in the 36 GB Mac's GPU memory. Create with: ollama create norwai-magistral-24b-q8 -f norwegian/modelfiles/norwai-magistral-24b-q8.Modelfile
+FROM /Users/MTHA/models/norwai/NorwAI-Magistral-24B-reasoning-Q8_0.gguf
+TEMPLATE """{{- if .System }}[SYSTEM_PROMPT]{{ .System }}[/SYSTEM_PROMPT]{{- end }}
+{{- range .Messages }}
+{{- if eq .Role "user" }}[INST]{{ .Content }}[/INST]
+{{- else if eq .Role "assistant" }}{{ .Content }}</s>
+{{- end }}
+{{- end }}"""
+PARAMETER stop "</s>"
+PARAMETER stop "[INST]"
+PARAMETER temperature 0.7
+PARAMETER top_p 0.95
+PARAMETER num_ctx 8192
+PARAMETER num_predict 4096
+PARAMETER num_gpu 36

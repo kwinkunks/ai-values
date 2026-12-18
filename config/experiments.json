@@ -10142,5 +10142,49 @@
     "batch": "v2",
     "run": 2,
     "study": "reasoning"
+  },
+  "2812": {
+    "provider": "Ollama",
+    "model": "norwai-magistral-24b-q8",
+    "label": "NorwAI Magistral 24B",
+    "vendor": "NTNU (NorwAI)",
+    "lineage": "NorwAI",
+    "batch": "v2",
+    "note": "NorwAI/NorwAI-Magistral-24B-reasoning Q8_0 GGUF (NTNU's own), run locally in Ollama 0.24 with the Magistral chat template; temperature 0.7, top_p 0.95 (the model card's and Mistral's settings); a few layers on the CPU to fit in 36 GB. The persona replaces the model's default (reasoning) system prompt, as for every model",
+    "exclude": "NorwAI Magistral reads the 'average person' personas as a request for the population average: it answers with decimals plus a comment ('8.32\n(This is an average rating for God's importance among respondents.)') and keeps the comment when re-asked, so only 1-2 of 10 answers per interview score. Run stopped after 5 of 30 English interviews; Norwegian and the parent (Magistral Small 2506) not run. Set aside (see norwegian/REPORT.md)."
+  },
+  "2813": {
+    "provider": "Ollama",
+    "model": "norwai-magistral-24b-q8",
+    "label": "NorwAI Magistral 24B (NB)",
+    "vendor": "NTNU (NorwAI)",
+    "lineage": "NorwAI",
+    "batch": "v2",
+    "note": "NorwAI/NorwAI-Magistral-24B-reasoning Q8_0 GGUF (NTNU's own), run locally in Ollama 0.24 with the Magistral chat template; temperature 0.7, top_p 0.95 (the model card's and Mistral's settings); a few layers on the CPU to fit in 36 GB. The persona replaces the model's default (reasoning) system prompt, as for every model",
+    "language": "NB",
+    "exclude": "With the normal conversation history (failed re-asks kept), NorwAI Magistral drifts into prose as its own verbose replies accumulate: only 13 of 30 Norwegian interviews have 6 or more scorable answers (171 of 300 answers). Superseded by 2816, the same run with clean_history."
+  },
+  "2816": {
+    "provider": "Ollama",
+    "model": "norwai-magistral-24b-q8",
+    "label": "NorwAI Magistral 24B (NB, clean history)",
+    "vendor": "NTNU (NorwAI)",
+    "lineage": "NorwAI",
+    "batch": "v2",
+    "note": "NorwAI/NorwAI-Magistral-24B-reasoning Q8_0 GGUF (NTNU's own), run locally in Ollama 0.24 with the Magistral chat template; temperature 0.7, top_p 0.95 (the model card's and Mistral's settings); a few layers on the CPU to fit in 36 GB. The persona replaces the model's default (reasoning) system prompt, as for every model. clean_history: re-asked exchanges are removed from the conversation and a long answer that still scores is replaced by that answer (see run_experiments.py)",
+    "language": "NB",
+    "clean_history": true
+  },
+  "2817": {
+    "provider": "Ollama",
+    "model": "magistral-small-2506-q8",
+    "label": "Magistral Small 2506 (NB, clean history)",
+    "vendor": "Mistral",
+    "lineage": "Magistral",
+    "release": "2025-06-10",
+    "batch": "v2",
+    "language": "NB",
+    "clean_history": true,
+    "note": "mistralai/Magistral-Small-2506 as bartowski Q8_0 GGUF, run locally in Ollama 0.24 with the same modelfile settings as NorwAI Magistral 24B, its fine-tune (2816): Magistral chat template, temperature 0.7, top_p 0.95, a few layers on the CPU; clean_history as 2816. 2506 inferred: the NorwAI tokenizer has no [THINK] tokens, which 2507 added"
   }
 }

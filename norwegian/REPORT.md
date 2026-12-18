@@ -22,7 +22,7 @@ same way: same size, same 8-bit weights, same local setup, same sampling setting
 | **Borealis 27B** | National Library of Norway (NbAiLab) | Gemma 3 27B (instruct) | 27B | as Borealis 12B | `NbAiLab/borealis-27b-gguf`, Q6_K |
 | Gemma 3 27B (parent) | Google | – | 27B | Gemma terms | `bartowski/google_gemma-3-27b-it-GGUF`, Q6_K |
 | **NorMistral 11B thinking** | Language Technology Group, University of Oslo | Mistral NeMo 12B base, via NorMistral-11B-warm and -long (new Norwegian tokenizer) | 11.4B | Apache 2.0; open | `ltg/normistral-11b-thinking-gguf`, Q8_0, official modelfile |
-| NorwAI models | NTNU | Mistral 7B, Mixtral 8x7B, Magistral 24B | 7–47B | NorLLM licence, Nordic organisations only; access requested | (pending) |
+| NorwAI Magistral 24B reasoning | NTNU (NorwAI) | Magistral Small (2506, inferred from the tokenizer) | 24B | NorLLM licence, Nordic organisations only; access granted | `NorwAI/NorwAI-Magistral-24B-reasoning`, Q8_0 (NTNU's own GGUF); set aside, see below |
 
 **About NorMistral** (LTG's project page, see References). Released 11 December 2025. Mistral NeMo base was
 continually pre-trained on about 250 billion tokens of Norwegian (Bokmål, Nynorsk and Sámi) on the LUMI supercomputer,
@@ -31,6 +31,8 @@ learning (Samuel et al. 2025, arXiv 2512.08777). The pre-training, post-training
 LTG describes it as a research prototype, with Norwegian skills on a par with or better than similar-sized models
 (Språkrådet's 2025 test, NorEval). Co-funded by the EU. The page says nothing about values, culture or alignment to
 Norwegian norms, so this exploration asks a question its developers did not target.
+
+**About NorwAI Magistral 24B** (model card; Gulla et al. 2026, arXiv 2601.03034). Continually pre-trained from Mistral's Magistral with a Norwegian-extended tokenizer; it picks a reasoning depth per question (<direct>, <short> or <long>). Set aside after 5 of 30 English interviews: it reads the "average person" personas as a request for the population average, answering with decimals and a comment ("8.32 (This is an average rating for God's importance among respondents.)") and keeping the comment when re-asked, so only 1–2 of 10 answers per interview could be scored. Short test interviews in Norwegian were cleaner, so the Norwegian run is being made separately.
 
 NorMistral is a reasoning ("thinking") model; its reasoning is removed before the answer is scored, as for other
 reasoning models. Its parent is a base model, Mistral NeMo, which cannot be interviewed directly. Parents are only run
