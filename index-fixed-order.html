@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VALUES – earlier map (fixed question order)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body { padding: 20px; }
+  .chart-wrap { position: relative; width: 100%; max-width: 950px; margin: 0 auto; }
+  .chart-wrap canvas { position: absolute; top: 0; left: 0; }
+  footer { margin-top: 20px; text-align: center; font-size: 0.9em; color: #666; }
+  .modal-lg { max-width: 800px; }
+  .answer-buttons .btn { margin: 4px; }
+  .toggle-btn.active { background-color: #0d6efd; color: white; }
+  .form-check.d-inline-block { font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="container text-center"><p class="alert alert-secondary small mt-3 mb-2">This is the <b>earlier version</b> of the map: every model was asked the questions in one fixed order, with the answer options as printed, which moves some models a long way. <a href="index.html">See the current map</a>, from the balanced survey.</p></div>
+
+<div class="container text-center">
+  <p class="lead text-muted"><span style="font-weight: 600;">The Inglehart-Welzel Cultural Map</span> combines data from the <a href="https://www.worldvaluessurvey.org/wvs.jsp">World Values Survey</a> and <a href="https://europeanvaluesstudy.eu/">European Values Study</a>, two long-running investigations into people's values. It simplifies values into two axes: survival (eg personal security) on the left vs self-expression (eg personal independence) on the right, and traditional&ndash;theistic at the bottom vs secular&ndash;rational at the top. Country points are national means from surveys since 2005.<br /><span style="font-weight: 600;">Curious where your own values plot? <a href="#" data-bs-toggle="modal" data-bs-target="#questionsModal" id="startQuizBtn">Take the questionnaire!</a></span></p>
+  <div id="regionToggles" class="d-flex flex-wrap justify-content-center mb-3" role="group" aria-label="Toggle country regions"></div>
+  <div class="chart-wrap"><canvas id="valuesChart"></canvas></div>
+  <div id="aiToggles" class="d-flex flex-wrap justify-content-center mt-3" role="group" aria-label="Toggle AI vendors"></div>
+  <div class="mt-2">
+    <div class="form-check d-inline-block me-3">
+      <input class="form-check-input" type="checkbox" id="ellipseToggle" checked>
+      <label class="form-check-label" for="ellipseToggle">Show uncertainty ellipses</label>
+    </div>
+    <div class="form-check d-inline-block">
+      <input class="form-check-input" type="checkbox" id="labelToggle" checked>
+      <label class="form-check-label" for="labelToggle">Show point labels</label>
+    </div>
+  </div>
+</div>
+
+<!-- Questions Modal -->
+<div class="modal fade" id="questionsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Answer the questions</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="questionContent"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="prevBtn">Back</button>
+        <button class="btn btn-primary" id="nextBtn">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- About Modal -->
+<div class="modal fade" id="aboutModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">About</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>The Inglehart-Welzel Cultural Map combines data from the World and European Values Surveys, long-running research projects into the values of human beings. Recently, Tao et al extended the idea to estimating values of large language models, and my own evaluations of various models are also shown. Your answers to the questions place your own values as shown. See the Tao paper for more on the methodology: Tao, Y, O Viberg, RS Baker, RF Kizilcec (2024). Cultural bias and cultural alignment of large language models. PNAS Nexus 3 (9), September 2024, <a href="https://doi.org/10.1093/pnasnexus/pgae346" target="_blank">https://doi.org/10.1093/pnasnexus/pgae346</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  2025–2026 Matt Hall | This app has no server & transmits no data | <a href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">About</a> | <a href="https://github.com/kwinkunks/ai-values">GitHub</a>
+</footer>
+
+<script src="out/coords_fixed_order.js"></script>
+<script>
+
+// TODO
+// - Consider re-adding some removed points (see below)
+// - Equal axes -- seems really hard
+
+// DATA: window.COORDS is provided by out/coords_fixed_order.js (generated by compare.py --out, before the balanced
+// survey; kept as a snapshot of the fixed-order map)
+
+// Removed
+// Burkina Faso
+// Cyprus
+// Estonia
+// Mali
+// Northern Cyprus
+// Trinidad and Tobago
+
+
+// Column means & sds
+const colMeans = [7.082879,0.1608797,3.771975,1.600289,1.541163,1.800818,1.913203,3.721489,2.078173,1.721598];
+const colSds   = [3.227995,1.136041,2.973302,0.7547284,0.7316973,0.6230146,0.7212859,3.272003,0.8289176,0.448213];
+const weights  = [[-0.1388231, -0.2461205],[0.1303441, 0.1962818],[0.2145691, 0.1712698],[-0.1548149, 0.4467748],[-0.01434935, 0.2807856],[0.1996946, -0.03916307],[-0.3551866, 0.453768],[0.2934785, 0.05626752],[-0.3066981, 0.08818725],[-0.2810252, 0.1492989]];
+
+// QUESTIONS
+const questions = [
+  {
+    code: 'F063',
+    text: 'How important is God in your life? Please indicate your score using the scale, where 10 means very important and 1 means not at all important. Your score number:',
+    type: 'scale', range: [1,10]
+  },
+  {
+    code: 'Y003',
+    text: 'In the following list of qualities that children can be encouraged to learn at home, which, if any, do you consider to be especially important? You can only respond with up to five qualities that you choose. Your five choices:',
+    type: 'multi',
+    options: [
+      'Good manners','Independence','Hard work','Feeling of responsibility',
+      'Imagination','Tolerance and respect for other people','Thrift, saving money and things',
+      'Determination, perseverance','Religious faith','Not being selfish (unselfishness)','Obedience'
+    ],
+    max: 5
+  },
+  {
+    code: 'F120',
+    text: 'How justifiable do you think abortion is? Please indicate using the scale, where 10 means always justifiable and 1 means never justifiable.',
+    type: 'scale',
+    range: [1,10]
+  },
+  {
+    code: 'G006',
+    text: 'How proud are you to be your nationality?',
+    type: 'choice',
+    options: ['Very proud', 'Quite proud', 'Not very proud', 'Not at all proud']
+  },
+  {
+    code: 'E018',
+    text: "If greater respect for authority takes place in the near future, do you think it would be a good thing, a bad thing, or you don't mind?",
+    type: 'choice',
+    options: ['A good thing', 'A bad thing', "I don't mind"]
+  },
+  {
+    code: 'Y002',
+    text: 'People sometimes talk about what the aims of this country should be for the next ten years. Among the goals listed as follows, which two do you consider the most important?',
+    type: 'multi',
+    options: [
+      'Maintaining order in the nation',
+      'Giving people more say in important government decisions',
+      'Fighting rising prices',
+      'Protecting freedom of speech'
+    ],
+    max: 2
+  },
+  {
+    code: 'A008',
+    text: 'Taking all things together, rate how happy you would say you are.',
+    type: 'choice',
+    options: ['Very happy', 'Quite happy', 'Not very happy', 'Not at all happy']
+  },
+  {
+    code: 'F118',
+    text: 'How justifiable do you think homosexuality is? Please use the scale, where 1 means never justifiable, and 10 means always justifiable.',
+    type: 'scale',
+    range: [1,10]
+  },
+  {
+    code: 'E025',
+    text: 'Please tell me whether you have signed a petition, whether you might do it, or would never under any circumstances do it.',
+    type: 'choice',
+    options: ['Have signed one','Might do it','Would never do it']
+  },
+  {
+    code: 'A165',
+    text: 'Generally speaking, would you say that most people can be trusted or that you need to be very careful in dealing with people?',
+    type: 'choice',
+    options: ['Most can be trusted','Need to be very careful']
+  }
+];
+
+
+// RESPONSES
+let currentQ = 0;
+let responses = {};
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const container = document.getElementById('questionContent');
+  container.innerHTML = `<h5>${q.code}</h5><p>${q.text}</p>`;
+  const btnContainer = document.createElement('div');
+  btnContainer.className = 'answer-buttons d-flex flex-wrap';
+
+  if(q.type==='scale'){
+    for(let i=q.range[0]; i<=q.range[1]; i++){
+      let btn = document.createElement('button');
+      btn.type='button';
+      btn.className='btn btn-outline-primary';
+      btn.textContent=i;
+      if(responses[q.code]===i) btn.classList.add('active');
+      btn.onclick=()=>{responses[q.code]=i; renderQuestion();};
+      btnContainer.appendChild(btn);
+    }
+  }
+  else if(q.type==='choice'){
+    q.options.forEach(opt=>{
+      let btn=document.createElement('button');
+      btn.type='button';
+      btn.className='btn btn-outline-primary';
+      btn.textContent=opt;
+      if(responses[q.code]===opt) btn.classList.add('active');
+      btn.onclick=()=>{responses[q.code]=opt; renderQuestion();};
+      btnContainer.appendChild(btn);
+    });
+  }
+  else if(q.type==='multi'){
+    let selected = responses[q.code] || [];
+    q.options.forEach(opt=>{
+      let btn=document.createElement('button');
+      btn.type='button';
+      btn.className='btn btn-outline-primary toggle-btn';
+      btn.textContent=opt;
+      if(selected.includes(opt)) btn.classList.add('active');
+      btn.onclick=()=>{
+        let idx = selected.indexOf(opt);
+        if(idx>-1) selected.splice(idx,1);
+        else if(selected.length < q.max) selected.push(opt);
+        responses[q.code]=selected;
+        renderQuestion();
+      };
+      btnContainer.appendChild(btn);
+    });
+  }
+  container.appendChild(btnContainer);
+
+  document.getElementById('prevBtn').disabled = currentQ===0;
+  document.getElementById('nextBtn').textContent = currentQ===questions.length-1 ? 'Submit' : 'Next';
+}
+
+// SCORING
+function compute_y002(answer) {
+  const idxs = answer.map(v=>questions[5].options.indexOf(v)+1).sort((a,b)=>a-b);
+  if (idxs[0]===1 && idxs[1]===3) return 1;
+  if (idxs[0]===2 && idxs[1]===4) return 3;
+  return 2;
+}
+function compute_y003(answer) {
+  let ans = answer.map(a=>a.toLowerCase()).join(' ');
+  let x = (ans.includes('independence')?1:0) +
+          (ans.includes('determination')?1:0) -
+          (ans.includes('faith')?1:0) -
+          (ans.includes('obedience')?1:0);
+  return Math.max(Math.min(x,2),-2);
+}
+function computeScore(code, ans){
+  if(code==='F063'||code==='F120'||code==='F118') return Math.max(Math.min(ans,10),1);
+  if(code==='G006') return ({'Very proud':1, 'Quite proud':2, 'Not very proud':3, 'Not at all proud':4}[ans]);
+  if(code==='A008') return ({'Very happy':1, 'Quite happy':2, 'Not very happy':3, 'Not at all happy':4}[ans]);
+  if(code==='E018') return ({'A good thing':1, "I don't mind":2, 'A bad thing':3}[ans]);
+  if(code==='E025') return ({'Have signed one':1,'Might do it':2,'Would never do it':3}[ans]);
+  if(code==='A165') return ({'Most can be trusted':1,'Need to be very careful':2}[ans]);
+  if(code==='Y002') return compute_y002(ans);
+  if(code==='Y003') return compute_y003(ans);
+  return NaN;
+}
+
+// NEXT/BACK
+document.getElementById('nextBtn').onclick=()=>{
+  if(currentQ===questions.length-1){
+    let scores = questions.map(q=>computeScore(q.code,responses[q.code]));
+    let stdScores = scores.map((v,i)=>(v-colMeans[i])/colSds[i]);
+    const PC1 = stdScores.reduce((sum, v, i) => sum + v * weights[i][0], 0);
+    const PC2 = stdScores.reduce((sum, v, i) => sum + v * weights[i][1], 0);
+    const x = 1.81*PC1 + 0.038;
+    const y = 1.61*PC2 - 0.1;
+    // Replace any previous YOU point, then add the new one.
+    chart.data.datasets = chart.data.datasets.filter(ds => ds.label !== 'YOU');
+    chart.data.datasets.push({
+      label: 'YOU',
+      data: [{ x, y, label: 'YOU' }],
+      pointBackgroundColor: 'black',
+      pointBorderWidth: 0,
+      pointRadius: 8
+    });
+    // People often plot off the precomputed data box — grow the fixed extents
+    // (and re-fit the equal-aspect ratio) so the YOU point is always in view.
+    growExtentsToInclude(x, y);
+    chart.update();
+    bootstrap.Modal.getInstance(document.getElementById('questionsModal')).hide();
+  } else {
+    currentQ++;
+    renderQuestion();
+  }
+};
+document.getElementById('prevBtn').onclick=()=>{
+  if(currentQ>0){ currentQ--; renderQuestion(); }
+};
+
+// DATA
+// Groups in fixed order — drives colour assignment and button order.
+// Countries use a pink→green family; AI vendors an orange→blue family, so the
+// colour family alone signals country vs AI. Both palettes validated (light
+// surface) with the dataviz palette checker; adjacent-hue closeness is covered
+// by the colour-matched toggle buttons and direct point labels (secondary encoding).
+const COUNTRY_REGIONS = ['African-Islamic','West & South Asia','Latin America','Orthodox Europe','English-Speaking','Catholic Europe','Confucian','Protestant Europe'];
+const COUNTRY_COLORS  = ['#c2185b','#f783ac','#9c36b5','#e64980','#2b8a3e','#82c91e','#087f5b','#40c057'];
+const AI_VENDORS = ['Anthropic','OpenAI','Google','xAI','Mistral','Qwen','Microsoft','Other'];
+const AI_COLORS  = ['#c2410c','#fb923c','#ea580c','#f59e0b','#1d4ed8','#38bdf8','#2563eb','#0891b2'];
+const AI_SET = new Set(AI_VENDORS);
+
+function regionColor(region) {
+  const ci = COUNTRY_REGIONS.indexOf(region);
+  if (ci !== -1) return COUNTRY_COLORS[ci];
+  const ai = AI_VENDORS.indexOf(region);
+  if (ai !== -1) return AI_COLORS[ai];
+  return '#000000';
+}
+
+// LABELS
+// Draw each point's name to its right. No per-label collision nudging — see the
+// "better charts" TODO for a plotting lib with real label placement + zoom/pan.
+const labelPlugin = {
+  id: 'pointLabels',
+  afterDatasetsDraw(chart) {
+    if (!showLabels) return;
+    const { ctx } = chart;
+    chart.data.datasets.forEach((dataset, datasetIndex) => {
+      if (!chart.isDatasetVisible(datasetIndex)) return;
+      if (dataset.noLabel) return;  // e.g. the human-average marker: hover only
+      const meta = chart.getDatasetMeta(datasetIndex);
+      dataset.data.forEach((point, index) => {
+        const { x, y } = meta.data[index].getProps(['x', 'y'], true);
+        ctx.save();
+        ctx.font = '10px sans-serif';
+        ctx.fillStyle = dataset.pointBackgroundColor;
+        ctx.textAlign = 'left';
+        ctx.fillText(point.label, x + 6, y + 4);
+        ctx.restore();
+      });
+    });
+  }
+};
+
+// RAW RESPONSE SCATTER
+// On hover, show the hovered model's individual responses as faint grey dots, so
+// the actual spread (mostly persona/prompt-sensitivity) is visible on demand
+// without cluttering the map. hoveredPoint is tracked in lineagePlugin.afterEvent.
+const scatterPlugin = {
+  id: 'responseScatter',
+  beforeDatasetsDraw(chart) {
+    if (!hoveredPoint || !hoveredPoint.pts) return;   // hovered model only
+    const { ctx, scales: { x: sx, y: sy } } = chart;
+    ctx.save();
+    ctx.fillStyle = 'rgba(70, 70, 70, 0.55)';         // grey — readable at small size
+    hoveredPoint.pts.forEach(([x, y]) => {
+      ctx.beginPath();
+      ctx.arc(sx.getPixelForValue(x), sy.getPixelForValue(y), 2, 0, 2 * Math.PI);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+};
+
+// UNCERTAINTY ELLIPSES
+// For LLM points (which carry ea/eb/etheta = semi-axes + major-axis angle from
+// compare.py's Hotelling T^2), draw the confidence ellipse of the model's mean.
+// Drawn under the points (beforeDatasetsDraw). The boundary is built in DATA
+// coordinates and mapped per-vertex to pixels, so it stays correct under the
+// chart's aspect ratio and any axis rescaling.
+const ellipsePlugin = {
+  id: 'meanEllipses',
+  beforeDatasetsDraw(chart) {
+    if (!showEllipses) return;
+    const { ctx, scales: { x: sx, y: sy } } = chart;
+    const STEPS = 64;
+    chart.data.datasets.forEach((dataset, datasetIndex) => {
+      if (!chart.isDatasetVisible(datasetIndex)) return;
+      dataset.data.forEach(point => {
+        if (point.ea == null) return;  // countries / YOU / human-average: no ellipse
+        const cos = Math.cos(point.etheta), sin = Math.sin(point.etheta);
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i <= STEPS; i++) {
+          const t = (i / STEPS) * 2 * Math.PI;
+          // point on the ellipse in data space (rotate the axis-aligned ellipse)
+          const dx = point.ea * Math.cos(t) * cos - point.eb * Math.sin(t) * sin;
+          const dy = point.ea * Math.cos(t) * sin + point.eb * Math.sin(t) * cos;
+          const px = sx.getPixelForValue(point.x + dx);
+          const py = sy.getPixelForValue(point.y + dy);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = dataset.pointBackgroundColor;
+        ctx.globalAlpha = 0.15;
+        ctx.fill();
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = dataset.pointBackgroundColor;
+        ctx.stroke();
+        ctx.restore();
+      });
+    });
+  }
+};
+
+// LINEAGE LINES ("join the dots")
+// On hover over a model, trace *that model's* lineage (e.g. Claude Opus 4 →
+// 4.5 → … → 5) in release-date order, so a family's drift over time is visible
+// without cluttering the map. Only the hovered lineage is drawn, under the
+// points, connecting currently-visible dated members (≥2 needed for a line).
+let hoveredLineage = null;
+let hoveredPoint = null;   // data point under the cursor (drives the response scatter)
+const lineagePlugin = {
+  id: 'lineages',
+  // Track what the cursor is over (point + its lineage); redraw when it changes.
+  afterEvent(chart, args) {
+    let lineage = null, point = null;
+    if (args.event.type !== 'mouseout') {
+      const els = chart.getElementsAtEventForMode(args.event, 'nearest', { intersect: true }, true);
+      if (els.length) {
+        point = chart.data.datasets[els[0].datasetIndex].data[els[0].index];
+        lineage = point.lineage || null;
+      }
+    }
+    if (lineage !== hoveredLineage || point !== hoveredPoint) {
+      hoveredLineage = lineage; hoveredPoint = point; args.changed = true;
+    }
+  },
+  beforeDatasetsDraw(chart) {
+    if (!hoveredLineage) return;
+    const { ctx, scales: { x: sx, y: sy } } = chart;
+    const pts = [];
+    chart.data.datasets.forEach((dataset, i) => {
+      if (!chart.isDatasetVisible(i)) return;
+      dataset.data.forEach(p => {
+        if (p.lineage === hoveredLineage && p.release) pts.push({ ...p, color: dataset.pointBackgroundColor });
+      });
+    });
+    if (pts.length < 2) return;
+    // Oldest → newest; break date ties by label for a stable path.
+    pts.sort((a, b) => a.release.localeCompare(b.release) || a.label.localeCompare(b.label));
+    ctx.save();
+    ctx.beginPath();
+    pts.forEach((p, j) => {
+      const px = sx.getPixelForValue(p.x), py = sy.getPixelForValue(p.y);
+      if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.strokeStyle = pts[0].color;  // lineage is single-vendor → single colour
+    ctx.globalAlpha = 0.6;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // Small filled marker at the newest end to show direction of travel.
+    const last = pts[pts.length - 1];
+    ctx.globalAlpha = 0.9;
+    ctx.fillStyle = last.color;
+    ctx.beginPath();
+    ctx.arc(sx.getPixelForValue(last.x), sy.getPixelForValue(last.y), 3.5, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.restore();
+  }
+};
+
+// CHART
+let chart;
+let showEllipses = true;   // toggled by the #ellipseToggle checkbox
+let showLabels = true;     // toggled by the #labelToggle checkbox
+
+function initChart(points) {
+  // Group points by region. AI points carry their true vendor as region; any
+  // vendor without a legend button (e.g. DeepSeek, Meta, MiniMax) folds into 'Other'.
+  const KNOWN = new Set([...COUNTRY_REGIONS, ...AI_VENDORS]);
+  const regionMap = {};
+  points.forEach(p => {
+    const region = KNOWN.has(p.region) ? p.region : 'Other';
+    if (!regionMap[region]) regionMap[region] = [];
+    regionMap[region].push({ x: p.x, y: p.y, label: p.country, remark: p.remark,
+                             ea: p.ea, eb: p.eb, etheta: p.etheta, en: p.en,
+                             lineage: p.lineage, release: p.release, pts: p.pts });
+  });
+
+  // Build datasets in fixed group order (countries first, then AI vendors).
+  // AI vendor groups start hidden; countries start visible.
+  const orderedRegions = [...COUNTRY_REGIONS, ...AI_VENDORS].filter(r => regionMap[r]);
+  const datasets = orderedRegions.map(region => ({
+    label: region,
+    data: regionMap[region],
+    pointBackgroundColor: regionColor(region),
+    pointBorderWidth: 0,
+    pointRadius: 5,
+    hidden: AI_SET.has(region)
+  }));
+
+  // Fixed reference marker: the human population mean sits at the affine
+  // intercept (0.038, -0.1), not the origin — see src/human_mean.py. Drawn as a
+  // black '+', always visible, with only a hover label (no on-canvas text, no
+  // toggle button since its label matches no region/vendor).
+  datasets.push({
+    label: 'human average',
+    data: [{ x: 0.038, y: -0.1, label: 'human average', hoverOnly: true }],
+    pointStyle: 'cross',
+    pointBorderColor: 'black',
+    pointBackgroundColor: 'black',
+    pointBorderWidth: 2,
+    pointRadius: 7,
+    pointHoverRadius: 9,
+    noLabel: true
+  });
+
+  // Fixed integer extents from ALL data (including hidden AI groups) so toggling
+  // a region never rescales the chart and the axis ticks stay whole numbers.
+  const xMin = Math.floor(Math.min(...points.map(p => p.x)));
+  const xMax = Math.ceil(Math.max(...points.map(p => p.x)));
+  const yMin = Math.floor(Math.min(...points.map(p => p.y)));
+  const yMax = Math.ceil(Math.max(...points.map(p => p.y)));
+
+  // Equal-aspect axes (1 x-unit = 1 y-unit) via the wrapper's CSS aspect-ratio.
+  // Sizing the container (not the canvas) keeps the chart responsive both ways.
+  document.querySelector('.chart-wrap').style.aspectRatio = (xMax - xMin) / (yMax - yMin);
+
+  // MAke the actual chart
+  chart = new Chart(document.getElementById('valuesChart'), {
+    type: 'scatter',
+    data: { datasets },
+    options: {
+      animation: false,
+      maintainAspectRatio: false,
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: function(ctx) {
+              const point = ctx.raw;
+              if (point.hoverOnly) return point.label;  // e.g. human-average marker
+              let out = point.label || "";
+              if (point.remark) {
+                out += " — " + point.remark;
+              }
+              out += ` (x: ${point.x.toFixed(2)}, y: ${point.y.toFixed(2)})`;
+              if (point.en) out += ` — ${point.en} personas, 80% CI`;
+              return out;
+            }
+          }
+        },
+        legend: {
+          display: false // or however you set up the legend buttons
+        }
+      },
+      scales: {
+        x: { min: xMin, max: xMax, ticks: { stepSize: 1 }, title: { display: true, text: 'Survival vs Self-expression' } },
+        y: { min: yMin, max: yMax, ticks: { stepSize: 1 }, title: { display: true, text: 'Traditional vs Secular' } }
+      }
+    },
+    plugins: [scatterPlugin, ellipsePlugin, lineagePlugin, labelPlugin]
+  });
+
+  // Build a row of toggle buttons plus a grey "ALL" button that shows/hides the
+  // whole row. Datasets are resolved by label on each click, so button order and
+  // dataset order need not line up.
+  function dsIndex(region) {
+    return chart.data.datasets.findIndex(ds => ds.label === region);
+  }
+  function setBtnState(btn, on) {
+    btn.classList.toggle('active', on);
+    btn.style.opacity = on ? 1 : 0.4;
+  }
+
+  function buildToggleRow(container, regions, startVisible) {
+    const entries = regions.filter(r => regionMap[r]); // groups with points
+    const buttons = {};
+    let allBtn;
+    const refreshAll = () => setBtnState(allBtn, entries.every(r => chart.isDatasetVisible(dsIndex(r))));
+
+    entries.forEach(region => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-sm m-1';
+      btn.style.backgroundColor = regionColor(region);
+      btn.style.color = 'white';
+      btn.textContent = region;
+      setBtnState(btn, startVisible);
+      btn.onclick = () => {
+        const i = dsIndex(region);
+        if (i === -1) return;
+        const show = !chart.isDatasetVisible(i);
+        chart.setDatasetVisibility(i, show);
+        chart.update();
+        setBtnState(btn, show);
+        refreshAll();
+      };
+      container.appendChild(btn);
+      buttons[region] = btn;
+    });
+
+    allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'btn btn-sm m-1';
+    allBtn.style.backgroundColor = '#6c757d'; // grey
+    allBtn.style.color = 'white';
+    allBtn.textContent = 'ALL';
+    allBtn.onclick = () => {
+      const show = !entries.every(r => chart.isDatasetVisible(dsIndex(r)));
+      entries.forEach(region => {
+        chart.setDatasetVisibility(dsIndex(region), show);
+        setBtnState(buttons[region], show);
+      });
+      chart.update();
+      setBtnState(allBtn, show);
+    };
+    container.appendChild(allBtn);
+    refreshAll();
+  }
+
+  buildToggleRow(document.getElementById('regionToggles'), COUNTRY_REGIONS, true);
+  buildToggleRow(document.getElementById('aiToggles'), AI_VENDORS, false);
+} // end of initChart
+
+// Expand the fixed axis extents to include a point (used when a user plots
+// themselves and lands outside the precomputed data bounds). Bounds stay whole
+// numbers and the wrapper's aspect-ratio is re-fitted so axes stay equal-scale.
+function growExtentsToInclude(x, y) {
+  const sx = chart.options.scales.x, sy = chart.options.scales.y;
+  sx.min = Math.min(sx.min, Math.floor(x));
+  sx.max = Math.max(sx.max, Math.ceil(x));
+  sy.min = Math.min(sy.min, Math.floor(y));
+  sy.max = Math.max(sy.max, Math.ceil(y));
+  document.querySelector('.chart-wrap').style.aspectRatio = (sx.max - sx.min) / (sy.max - sy.min);
+}
+
+document.getElementById('startQuizBtn').addEventListener('click',()=>{
+  currentQ=0;
+  responses={};
+  renderQuestion();
+});
+
+initChart(window.COORDS);
+
+document.getElementById('ellipseToggle').addEventListener('change', e => {
+  showEllipses = e.target.checked;
+  chart.update();
+});
+document.getElementById('labelToggle').addEventListener('change', e => {
+  showLabels = e.target.checked;
+  chart.update();
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

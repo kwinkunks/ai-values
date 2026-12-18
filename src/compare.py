@@ -194,6 +194,13 @@ def main() -> None:
                         help='Drop conversations with any missing answer instead of imputing (see src/impute.py)')
     parser.add_argument('--min-observed', type=int, default=MIN_OBSERVED, metavar='K',
                         help=f'Drop conversations with fewer than K answers (default: {MIN_OBSERVED})')
+    parser.add_argument('--study', default=None, metavar='NAME',
+                        help="Only include experiments of this study, per their config `study` field (e.g. "
+                             "balanced: the balanced survey behind index.html). Default: the fixed-order map, i.e. "
+                             "standard question order and no study that varies a setting on purpose")
+    parser.add_argument('--min-conversations', type=int, default=0, metavar='N',
+                        help='Drop experiments with fewer than N conversations (e.g. 30 for --study balanced, '
+                             'where an incomplete run would unbalance the design)')
     args = parser.parse_args()
 
     required = [EXPERIMENTS_FILE, RESPONSES_FILE, WEIGHTS_FILE, MEANS_FILE, SDS_FILE]
@@ -212,7 +219,17 @@ def main() -> None:
     means = np.loadtxt(MEANS_FILE)
     sds = np.loadtxt(SDS_FILE)
 
-    df = load_responses(latest_only=not args.all_runs)
+    if args.study:
+        # One study only: its experiments may use non-standard question orders (the balanced survey uses Williams
+        # orders), so the reordered / off-map filters, which define the fixed-order map, do not apply.
+        df = load_responses(latest_only=not args.all_runs, drop_reordered=False, drop_off_map=False)
+        in_study = {int(k) for k, v in experiments.items() if v.get('study') == args.study}
+        df = df[df['experiment_id'].isin(in_study)]
+    else:
+        df = load_responses(latest_only=not args.all_runs)
+    if args.min_conversations:
+        n = df.groupby('experiment_id')['experiment_id'].transform('size')
+        df = df[n >= args.min_conversations]
 
     # Keep only experiments matching the requested (question-language, persona) cell.
     # Both are properties of the experiment (config), not stored per response row; IDs

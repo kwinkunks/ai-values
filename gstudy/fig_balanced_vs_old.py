@@ -1,4 +1,4 @@
-"""Old map vs balanced survey: each model's position on the main map (out/coords.js: one fixed question order, answer
+"""Old map vs balanced survey: each model's position on the main map (out/coords_fixed_order.js: one fixed question order, answer
 options as printed) and its universe score from the balanced survey (gstudy/balanced.py).
 
     uv run --group gstudy python gstudy/fig_balanced_vs_old.py   -> gstudy/figures/fig_balanced_vs_old.png
@@ -21,7 +21,7 @@ from fig_balanced_map import universe_scores, colour, POS, VENDOR_COLORS, OTHER 
 
 
 def old_positions():
-    s = (ROOT / "out/coords.js").read_text()
+    s = (ROOT / "out/coords_fixed_order.js").read_text()
     return {d["country"]: (d["x"], d["y"]) for d in json.loads(s[s.index("["):s.rindex("]") + 1]) if "ea" in d}
 
 
