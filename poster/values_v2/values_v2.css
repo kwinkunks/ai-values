@@ -35,7 +35,7 @@ li { margin: 0 0 2.5mm; }
 figure { margin: 1mm 0 0; }
 figure img { width: 100%; display: block; }
 figcaption { font-size: 13pt; line-height: 1.3; color: var(--ink2); margin-top: 1.5mm; }
-.footer { margin-top: auto; }
+.footer { margin-top: auto; margin-bottom: 8mm; }   /* lifted by one footer line (17pt x 1.33) */
 .footer p { margin-bottom: 2mm; }
 .note { font-size: 11.5pt; line-height: 1.35; color: var(--ink2); }
 div.note p { margin: 0 0 1mm; }

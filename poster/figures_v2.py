@@ -77,9 +77,9 @@ def fig_map():
     for name, dx, dy, ha in labelled:
         r = cc[cc.country == name].iloc[0]
         ax.text(r.x + dx, r.y + dy, name, fontsize=12, color=INK2, ha=ha, va="center", style="italic", zorder=6)
-    ger = cc[cc.country == "Germany"].iloc[0]   # inside the model cluster: label it below, with a leader
-    ax.annotate("Germany", (ger.x, ger.y), xytext=(2.9, -1.4), fontsize=12, color=INK2, style="italic",
-                ha="center", va="center", zorder=6, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.7, shrinkB=4))
+    # ger = cc[cc.country == "Germany"].iloc[0]   # inside the model cluster: label it below, with a leader
+    # ax.annotate("Germany", (ger.x, ger.y), xytext=(2.9, -1.4), fontsize=12, color=INK2, style="italic",
+    #             ha="center", va="center", zorder=6, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.7, shrinkB=4))
     pos = {}
     for m, g in df.groupby("model"):
         col = vcolor(g.vendor.iloc[0])

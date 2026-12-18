@@ -64,7 +64,7 @@ Asked to answer a survey as an average person, models **cluster near Europe**. A
 
 - We see measurable and consistent differences between LLMs.
 - With one fixed question order, a model's place on the map is barely more signal than noise.
-- Language moves models, but only sometimes toward the country.
+- Language moves models, often unpredictably.
 - More personas would sharpen positions most.
 
 ::: {.refs}
@@ -72,7 +72,7 @@ Asked to answer a survey as an average person, models **cluster near Europe**. A
 
 Brennan RL (2001) *Generalizability Theory*. Springer
 
-Inglehart R, Welzel C (2005) *Modernization, Cultural Change, and Democracy*. Cambridge University Press
+Inglehart R, Welzel C (2005) *Modernization, Cultural Change, and Democracy*. CUP
 
 Kabir M et al. (2025) Break the checkbox: challenging closed-style evaluations of cultural alignment in LLMs. *EMNLP 2025*
 
@@ -89,10 +89,11 @@ Williams EJ (1949) Experimental designs balanced for the estimation of residual 
 
 ---
 
-**kwinkunks.github.io/ai-values**: explore the map and take the questionnaire.
+**kwinkunks.github.io/ai-values**
 
 ::: {.note}
-Analysis with Claude Opus 5.5; reviewed and approved by the author. © 2026 Matt Hall / Equinor, CC BY.
+Analysis with Claude Opus 5.5; reviewed and approved by the author.\
+ © 2026 Matt Hall / Equinor, CC BY.
 :::
 :::
 
