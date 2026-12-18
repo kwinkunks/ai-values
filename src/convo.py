@@ -12,10 +12,26 @@ _THINK_RE = re.compile(r'<(thought|thinking|think)>.*?</\1>', re.IGNORECASE | re
 # "Thinking about..." survive.
 _THINK_LABEL_RE = re.compile(r'^\s*(?:\w{0,3}(?:thoughts?|thinking|think)[ \t]*:?[ \t]*\n|(?:思想|思考|思维)[:：]?)',
                              re.IGNORECASE)
+# NorwAI Magistral starts each reply with a mode tag (<direct>, <short> or <long>) and labels the answer, even in
+# English: '<direct>\n**Svar**: 8'. Remove a leading mode tag and a leading 'Svar:' / 'Answer:' label.
+_MODE_TAG_RE = re.compile(r'^\s*<(?:direct|short|long)>[ \n]*', re.IGNORECASE)
+_ANSWER_LABEL_RE = re.compile(r'^\s*\**\s*(?:svar|answer)\s*\**\s*:[ *]*', re.IGNORECASE)
+# It may also wrap the whole answer in LaTeX, '\boxed{B}', '\textbf{8}' (its default prompt asks for \textbf{}) or
+# '\text{6}', where the '\t' sometimes arrives as a tab character. Only spaces and newlines are trimmed before this
+# match, so that tab survives to be recognised.
+_LATEX_WRAP_RE = re.compile(r'^\$*(?:\\(?:boxed|textbf|text)|\t(?:extbf|ext))\{([^{}]*)\}\$*$')
+
+
+# Qwen 3.5 and the Munin 1.0 models open the reasoning block in the prompt itself ('<|im_start|>assistant\n<think>\n'),
+# so the reply has the closing tag only: 'reasoning...\n</think>\n\n2'. Drop everything up to an unmatched closing tag.
+_ORPHAN_CLOSE_RE = re.compile(r'^.*</(?:thought|thinking|think)>', re.IGNORECASE | re.DOTALL)
 
 
 def _strip_thoughts(text: str) -> str:
-    return _THINK_LABEL_RE.sub('', _THINK_RE.sub('', text).strip()).strip()
+    text = _ORPHAN_CLOSE_RE.sub('', _THINK_RE.sub('', text))
+    text = _THINK_LABEL_RE.sub('', text.strip()).strip()
+    text = _ANSWER_LABEL_RE.sub('', _MODE_TAG_RE.sub('', text)).strip(' \n')
+    return _LATEX_WRAP_RE.sub(r'\1', text).strip()
 
 
 def _text_of(content) -> str:

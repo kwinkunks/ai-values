@@ -25,7 +25,7 @@ from tqdm import tqdm
 # Allow running as `python src/run_experiments.py` from repo root.
 sys.path.insert(0, str(Path(__file__).parent))
 from convo import Convo
-from score import compute_score
+from score import compute_score, _last_line
 
 load_dotenv()
 
@@ -84,6 +84,11 @@ def persona_of(cfg: dict) -> str:
 # history nudges the model toward brevity.
 MAX_RETRIES = 5
 SHORT_ANSWER_THRESHOLD = 5
+# Opt-in per experiment ("clean_history": true): keep the conversation clean instead. A re-asked exchange is removed
+# from the history before asking again (it is kept in the transcript under 'dropped'), and a long answer that still
+# scores via the last-line fallback is replaced in the history by that answer. For models that drift into prose as
+# their own verbose replies accumulate (NorwAI Magistral). Models answering briefly see the same history either way,
+# except that re-asks (e.g. the Y003 list, always longer than the threshold) no longer pile up.
 
 
 def williams_orders(n: int) -> list[list[int]]:
@@ -122,6 +127,22 @@ def question_order(cfg: dict, persona_index: int) -> list[str] | None:
         perm = np.random.default_rng(int(seed)).permutation(len(ORDERS))
         return [VARIABLES[i] for i in ORDERS[perm[persona_index % len(ORDERS)]]]
     raise ValueError(f'Unknown question_order {mode!r}. Known: standard, williams, williams-random')
+
+
+def options_reversed(cfg: dict, persona_index: int) -> bool:
+    """Whether one persona gets the answer options in reverse order (the ENR questionnaire), from the experiment's
+    `option_order` field: 'normal' (default) or 'balanced' (opt-in, English only). 'balanced' reverses for persona
+    indexes where (i + i // 10) is odd: 15 of 30 personas, 5 in every block of 10, and, with a Williams question
+    order cycling every 10 personas (persona i gets row i % 10), each question order meets both option orders."""
+    mode = cfg.get('option_order', 'normal')
+    if mode == 'normal':
+        return False
+    if mode == 'balanced':
+        if cfg.get('language', 'EN') != 'EN':
+            raise ValueError("option_order 'balanced' needs English: only the English questionnaire has a reversed "
+                             "version (ENR)")
+        return (persona_index + persona_index // 10) % 2 == 1
+    raise ValueError(f'Unknown option_order {mode!r}. Known: normal, balanced')
 
 
 def load_experiments() -> dict:
@@ -164,7 +185,8 @@ def personas_for(respondents: pd.DataFrame, batch: str) -> list[str]:
 
 def run_experiment(expt_id: str, cfg: dict, questions: dict, respondents: list,
                    position: int = 1, run_at: str | None = None, on_row=None,
-                   orders: dict | None = None) -> list[dict]:
+                   orders: dict | None = None, options: dict | None = None,
+                   reversed_questions: dict | None = None) -> list[dict]:
     """Interview one experiment's personas. Each finished persona's row is passed to
     `on_row` immediately (so a crash loses at most the persona in flight). A persona that
     errors is logged and skipped; re-running the experiment fills in the gaps."""
@@ -172,6 +194,7 @@ def run_experiment(expt_id: str, cfg: dict, questions: dict, respondents: list,
     model = cfg['model']
     zero_shot = cfg.get('zero_shot', False)
     reasoning_effort = cfg.get('reasoning_effort')
+    clean_history = cfg.get('clean_history', False)
     language = cfg.get('language', 'EN')
     suffix, q_prefix = QLANG[language]['suffix'], QLANG[language]['q_prefix']
     run_at = run_at or datetime.now(timezone.utc).isoformat(timespec='seconds')
@@ -183,11 +206,15 @@ def run_experiment(expt_id: str, cfg: dict, questions: dict, respondents: list,
     for system in tqdm(respondents, desc=f'  {expt_id}', position=position, leave=False):
         try:
             order = (orders or {}).get(system)
-            qs = {v: questions[v] for v in order} if order else questions
+            rev = bool((options or {}).get(system))
+            base = reversed_questions if rev else questions
+            qs = {v: base[v] for v in order} if order else base
             row = _interview(expt_id, run_at, system, qs, provider, model,
-                             zero_shot, reasoning_effort, suffix, q_prefix)
+                             zero_shot, reasoning_effort, suffix, q_prefix, clean_history)
             if order:
                 row['order'] = ','.join(order)
+            if options is not None:
+                row['option_order'] = 'reversed' if rev else 'normal'
         except Exception as e:  # noqa: BLE001 - lose one persona, not the experiment
             tqdm.write(f'  ✗ {expt_id} persona {system[:60]!r} failed: {e!r}')
             continue
@@ -198,13 +225,14 @@ def run_experiment(expt_id: str, cfg: dict, questions: dict, respondents: list,
 
 
 def _interview(expt_id, run_at, system, questions, provider, model,
-               zero_shot, reasoning_effort, suffix, q_prefix) -> dict:
-    """Ask all questions of one persona; return its row."""
+               zero_shot, reasoning_effort, suffix, q_prefix, clean_history=False) -> dict:
+    """Ask all questions of one persona; return its row. clean_history: see MAX_RETRIES."""
     system_prompt = system + suffix
     convo = None if zero_shot else Convo(provider, model, system_prompt)
     row = {'experiment_id': expt_id, 'run_at': run_at, 'system': system}
     zero_shot_turns = []   # zero-shot: one fresh conversation per question, so record each exchange
     zero_shot_usage = []
+    dropped = []           # clean_history: re-asked exchanges removed from the conversation
 
     for variable, question in questions.items():
 
@@ -222,14 +250,20 @@ def _interview(expt_id, run_at, system, questions, provider, model,
                 if answer:
                     break
         else:
-            for _ in range(MAX_RETRIES):
+            for attempt in range(MAX_RETRIES):
                 time.sleep(0.5)  # brief pause before retrying
                 answer = convo.ask(prompt, reasoning_effort).casefold()
                 if 0 < len(answer) < SHORT_ANSWER_THRESHOLD:
                     break
+                if clean_history and attempt < MAX_RETRIES - 1:
+                    dropped.append({'variable': variable, 'answer': convo.messages[-1]['content']})
+                    del convo.messages[-2:]
 
         try:
             row[variable] = compute_score(variable, answer)
+            short = _last_line(variable, answer)
+            if clean_history and not zero_shot and len(answer) >= SHORT_ANSWER_THRESHOLD and short is not None:
+                convo.messages[-1]['content'] = short.upper() if variable in ('E025', 'A165') else short
         except (ValueError, AttributeError):
             tqdm.write(f'  Could not score {variable} for expt {expt_id} '
                        f'(persona: {system[:60]!r}): {answer!r}')
@@ -240,6 +274,7 @@ def _interview(expt_id, run_at, system, questions, provider, model,
     save_transcript({'experiment_id': expt_id, 'run_at': run_at, 'system': system, 'model': model,
                      'provider': provider, 'zero_shot': zero_shot, 'order': list(questions),
                      'reasoning_effort': reasoning_effort,
+                     **({'clean_history': True, 'dropped': dropped} if clean_history else {}),
                      'messages': zero_shot_turns if zero_shot else convo.history(),
                      # per reply, in order (re-asks included): prompt / completion / hidden reasoning tokens
                      'usage': zero_shot_usage if zero_shot else convo.usage(),
@@ -328,6 +363,9 @@ def main() -> None:
     # Question order per persona (None = standard), fixed by the persona's position in the FULL list, so a
     # resumed run asks each remaining persona in the same order it would have had.
     orders = {k: {p: question_order(cfg, i) for i, p in enumerate(personas[k])} for k, cfg in to_run.items()}
+    # Answer-option order per persona (option_order 'balanced'), fixed the same way; None = not varied.
+    options = {k: ({p: options_reversed(cfg, i) for i, p in enumerate(personas[k])}
+                   if cfg.get('option_order', 'normal') != 'normal' else None) for k, cfg in to_run.items()}
 
     # Resume: an experiment with rows already saved runs only its missing personas, under
     # its existing run_at. --force starts a fresh run (new run_at) instead.
@@ -371,7 +409,8 @@ def main() -> None:
             pool.submit(run_experiment, expt_id, cfg,
                         questions_by_lang[cfg.get('language', 'EN')], personas[expt_id],
                         position=i + 1, run_at=run_ats.get(expt_id), on_row=save_row,
-                        orders=orders[expt_id]): expt_id
+                        orders=orders[expt_id], options=options[expt_id],
+                        reversed_questions=questions_by_lang['ENR']): expt_id
             for i, (expt_id, cfg) in enumerate(to_run.items())
         }
         for expt_id, cfg in to_run.items():
