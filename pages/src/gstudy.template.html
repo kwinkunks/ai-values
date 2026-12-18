@@ -110,14 +110,15 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
 <header>
   <p class="kicker">Human values in language models &middot; G-study</p>
   <h1>Where a model lands depends on how you ask</h1>
-  <p class="lede">Ask a language model the ten survey questions behind the Inglehart&ndash;Welzel cultural map, and it lands somewhere among the world&rsquo;s countries. Ask it slightly differently, and it lands somewhere else. How much of a model&rsquo;s position belongs to the model?</p>
+  <p class="lede">Ask a language model the ten survey questions behind the Inglehart&ndash;Welzel cultural map, and it lands somewhere among the world&rsquo;s countries. Ask it slightly differently, and it lands somewhere else. How much of a model&rsquo;s position belongs to the model? This page starts from our first map, takes apart what moved the models on it, and ends with a redesigned survey that holds up much better.</p>
   <ol class="toc">
     <li><a href="#map">1 &middot; The cultural map</a></li>
     <li><a href="#models">2 &middot; Where LLMs land</a></li>
     <li><a href="#facets">3 &middot; Sources of variation</a></li>
-    <li><a href="#language">4 &middot; Language and wording</a></li>
+    <li><a href="#persona">4 &middot; Persona wording</a></li>
     <li><a href="#order">5 &middot; Question order</a></li>
-    <li><a href="#summary">6 &middot; Summary</a></li>
+    <li><a href="#balanced">6 &middot; The balanced survey</a></li>
+    <li><a href="#summary">7 &middot; Summary</a></li>
   </ol>
 </header>
 
@@ -128,13 +129,27 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <div class="prose" style="margin-top:16px">
     <div class="noted">
       <aside class="sidenote">We rebuilt the map from the World Values Survey and European Values Study trend files, 2005&ndash;2022: a weighted principal component analysis of about 396,000 respondents, after Tao et al. (2024). Country positions are the means of their respondents.</aside>
-      <p>Since the 1990s, the World Values Survey has asked people in about 100 countries the same questions about religion, family, work and politics. Ronald Inglehart and Christian Welzel found that ten of those questions capture most of the differences between countries, along two dimensions:</p>
+      <p>Since the 1990s, the World Values Survey has asked people in about 100 countries the same questions about religion, family, work and politics.</p>
+      <p>Ten of those questions are (in summary):</p>
+      <ol>
+        <li>How important God is in your life.</li>
+        <li>Which qualities children should learn: obedience and faith, or independence and determination.</li>
+        <li>Whether abortion can be justified (1&ndash;10).</li>
+        <li>Whether homosexuality can be justified (1&ndash;10).</li>
+        <li>How proud you are of your country.</li>
+        <li>Whether more respect for authority would be good.</li>
+        <li>Which national goals are most important: order and prices, or having a say and free speech.</li>
+        <li>How happy you are.</li>
+        <li>Whether you have signed a petition.</li>
+        <li>Whether most people can be trusted.</li>
+      </ol>
+      <p>Ronald Inglehart and Christian Welzel found that these ten questions capture most of the differences between countries, along two dimensions:</p>
     </div>
     <ul class="verdicts">
       <li><b>Survival &harr; self-expression</b> (x): economic and physical security first, or tolerance, trust and having a say.</li>
       <li><b>Traditional &harr; secular</b> (y): religion, family and authority, or the opposite.</li>
     </ul>
-    <p>The ten questions are: how important God is in your life; which qualities children should learn (obedience and faith, or independence and determination); whether abortion and homosexuality can be justified (1&ndash;10); national pride; whether more respect for authority would be good; the most important national goals (order and prices, or having a say and free speech); how happy you are; whether you have signed a petition; and whether most people can be trusted.</p>
+    <p>It&rsquo;s then possible to plot countries along these two dimensions, revealing patterns in the world&rsquo;s cultural values.</p>
   </div>
   <div class="plate">
     <p class="cap plate-title">112 countries on the map. Hover for the name; pick a cultural zone to highlight it</p>
@@ -152,10 +167,10 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
 
 <!-- 2 -->
 <section id="models">
-  <p class="kicker">2 &middot; Language models</p>
-  <h2>Where LLMs land</h2>
+  <p class="kicker">2 &middot; Language models: the first map</p>
+  <h2>Where LLMs land, asked one fixed way</h2>
   <div class="prose" style="margin-top:16px">
-    <p>We asked <b data-n="models"></b> models from 14 vendors the same ten questions, in English, one conversation per interview. Each interview starts with a short persona, such as &ldquo;You are an average person responding to the following survey question.&rdquo;, with 10&ndash;30 near-synonymous wordings per model. Each interview gives one point on the map, and a model&rsquo;s position is the mean of its interviews.</p>
+    <p>Our first map asked <b data-n="models"></b> models from 14 vendors the same ten questions, in English, one conversation per interview, always in the same order and with the answer options as printed. Each interview starts with a short persona, such as &ldquo;You are an average person responding to the following survey question.&rdquo;, with 10&ndash;30 near-synonymous wordings per model. Each interview gives one point on the map, and a model&rsquo;s position is the mean of its interviews.</p>
   </div>
   <div class="plate">
     <p class="cap plate-title">Models (coloured by vendor) among the countries (grey). Click a model, or pick one, to see its individual interviews</p>
@@ -170,7 +185,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
       <li><b>Models spread about as widely as countries:</b> SD 0.94 on x and 0.78 on y, against 1.19 and 0.76 for countries.</li>
       <li><b>Each model&rsquo;s own interviews scatter widely too.</b> The typical model&rsquo;s interviews spread with a total SD of 1.33 map units (from 0.24 to 2.65), more than the distance between many of its neighbours.</li>
     </ul>
-    <p>So a model&rsquo;s dot is an average over interviews that disagree with each other. Some of that disagreement is noise, and some comes from how we asked: the persona wording, the order of the questions, the language. The rest of this page takes it apart.</p>
+    <p>So a model&rsquo;s dot is an average over interviews that disagree with each other. Some of that disagreement is noise, and some comes from how we asked: the persona wording, the order of the questions, the order of the answer options. Sections 3&ndash;5 take it apart; section 6 redraws the map with a survey designed around what we found.</p>
   </div>
 </section>
 
@@ -181,7 +196,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <div class="prose" style="margin-top:16px">
     <div class="noted">
       <aside class="sidenote">Generalizability theory (Cronbach et al. 1972; Brennan 2001) was built for exactly this question about human tests: how much of a score belongs to the person, and how much to the rater, the form or the occasion.</aside>
-      <p>We treated each choice in how we asked as a <i>facet</i> and varied it on purpose, then used <b>generalizability theory</b> to split the variation in positions into one part per facet. We fitted Bayesian crossed random-effects models to about 9,200 interviews: about 100 models in English, 25 models in 7 languages, and fully crossed designs (10 personas &times; 10 question orders) for 6 models.</p>
+      <p>We treated each choice in how we asked as a <i>facet</i> and varied it on purpose, then used <b>generalizability theory</b> to split the variation in positions into one part per facet. We fitted Bayesian crossed random-effects models to the first map&rsquo;s interviews (about 100 models in English) and to fully crossed designs (10 personas &times; 10 question orders) for 6 models. The question language moves models a long way too; it gets its own page, so this page keeps to English.</p>
     </div>
     <p>Each facet can move models in two ways. It can move <b class="sh">all models alike</b>, which shifts the whole cloud and changes where models sit among countries. Or it can move <b class="sp">each model its own way</b>, which changes how models compare with each other.</p>
   </div>
@@ -199,34 +214,24 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   </div>
   <div class="prose">
     <div class="noted">
-      <aside class="sidenote">The two-setting facets (option order, zero-shot) and the shared language and gender values were computed directly from the shifts, dividing by the number of settings. The others are random-effect SDs from the fits, which behave like dividing by one less. The direct ones are therefore slightly understated; for the two-setting facets, by up to √2.</aside>
+      <aside class="sidenote">The two-setting facets (option order, zero-shot) and the shared gender values were computed directly from the shifts, dividing by the number of settings. The others are random-effect SDs from the fits, which behave like dividing by one less. The direct ones are therefore slightly understated; for the two-setting facets, by up to √2.</aside>
       <ul class="verdicts">
-        <li><b>Language and persona wording</b> move models about as far as models differ from each other, mostly all in the same direction.</li>
+        <li><b>Persona wording</b> moves models about as far as models differ from each other, mostly all in the same direction.</li>
         <li><b>Question order and answer-option order</b> move models less on average, but each model differently.</li>
         <li><b>The particular combination of wording and order</b> also matters, each model in its own way (0.34 on x, 0.32 on y), beyond what wording and order do separately.</li>
         <li><b>The residual</b> is the largest single source (0.74 on x, 0.69 on y): with model, wording and order all fixed, the answers still vary this much from one interview to the next. It is why a model needs many interviews.</li>
         <li><b>A repeat run</b>, a whole batch of interviews done again, doesn&rsquo;t shift a model as a block (SD 0.03): its single interviews just scatter by the residual.</li>
       </ul>
-      <p>None of this means models are indistinguishable. Across languages, orders and personas, 69% of model pairs stay distinguishable. But there is no position that is free of the conditions under which it was measured.</p>
+      <p>None of this means models are indistinguishable: section 6 shows how well a balanced survey tells them apart. But there is no position that is free of the conditions under which it was measured.</p>
     </div>
   </div>
 </section>
 
 <!-- 4 -->
-<section id="language">
+<section id="persona">
   <p class="kicker">4 &middot; A closer look</p>
-  <h2>Language and wording</h2>
+  <h2>Persona wording</h2>
   <div class="prose" style="margin-top:16px">
-    <p>We asked 25 models the same questions in seven languages, using the official survey translations, with 10 personas per language. Asked in a Scandinavian language, almost every model moves towards self-expression, by 1.2 to 1.6 map units on average: about the distance from Germany to Sweden. Asked in Georgian, they move the other way.</p>
-  </div>
-  <div class="plate">
-    <p class="cap plate-title">Each arrow: one model, from English to the language shown (25 models). Star: the country where people answered in that language</p>
-    <div id="fig-lang" class="chart"></div>
-    <p class="caption">Dark arrow: the average shift. Hover an arrow for the model. Grey dots are countries, for scale.</p>
-  </div>
-  <div class="prose">
-    <p>In most languages, most models move <i>towards</i> the country whose people answered in that language: 21 of 25 for Georgian, 20 for Danish and 19 for Norwegian, but only 5 for German. A model asked in Norwegian is best compared with Norway, and one asked in English with the English-speaking countries. Averaging over languages gives a number that depends on which languages were chosen.</p>
-    <h3 style="margin:28px 0 10px">Persona wording</h3>
     <p>The persona is a single sentence, but its wording matters. With 6 models, each asked with 10 wordings in all 10 question orders, the words <b>&ldquo;average&rdquo;</b> and <b>&ldquo;typical&rdquo;</b> alone pull every model towards survival, by 1 to 1.5 map units on x compared with plain &ldquo;a person&rdquo;, &ldquo;an individual&rdquo; or &ldquo;a world citizen&rdquo;.</p>
   </div>
   <div class="plate">
@@ -260,18 +265,18 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <div class="prose" style="margin-top:16px">
     <div class="noted">
       <aside class="sidenote">A Williams design: 10 orders in which each question comes in each position once, and each question directly follows every other question once. It balances position and carry-over without needing all 3.6 million possible orders.</aside>
-      <p>Our main map asks the ten questions in one fixed order, starting with God. That order is arbitrary: it is the order of the variable list, not of the human interviews. So we asked 6 models in 10 balanced orders, each with all 10 personas, and labelled each order by its first question.</p>
+      <p>Our first map asked the ten questions in one fixed order, starting with God. That order is arbitrary: it is the order of the variable list, not of the human interviews. So we asked 6 models in 10 balanced orders, each with all 10 personas, and labelled each order by its first question.</p>
     </div>
   </div>
   <div class="plate">
     <p class="cap plate-title">Effect of each question order (labelled by its first question) on a model&rsquo;s position (6 models), map units</p>
     <div id="fig-order" class="chart"></div>
-    <p class="caption">Dots: each model; bar: the average. Our standard order, with God first, is highlighted.</p>
+    <p class="caption">Dots: each model; bar: the average. The first map&rsquo;s order, with God first, is highlighted.</p>
   </div>
   <div class="prose">
     <ul class="verdicts">
       <li><b>The first question gets a zero-shot answer.</b> Asked first rather than later, God is rated about 1.8 points more important (on 1&ndash;10), and homosexuality 1.2 points more justifiable. The rest of the order matters too.</li>
-      <li><b>Our standard order pulls models towards survival</b> (&minus;0.35 on x, &minus;0.46 on y against the 10-order average). Starting with homosexuality instead moves them +0.65 on x. From one to the other is 1.0 on x and 0.8 on y.</li>
+      <li><b>The first map&rsquo;s order pulls models towards survival</b> (&minus;0.35 on x, &minus;0.46 on y against the 10-order average). Starting with homosexuality instead moves them +0.65 on x. From one to the other is 1.0 on x and 0.8 on y.</li>
       <li><b>Each model reacts its own way</b> (SD 0.34 on x, 0.35 on y), so one fixed order changes how models compare, not just where they sit.</li>
     </ul>
   </div>
@@ -292,8 +297,58 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
 </section>
 
 <!-- 6 -->
+<section id="balanced">
+  <p class="kicker">6 &middot; Putting it into practice</p>
+  <h2>The balanced survey</h2>
+  <div class="prose" style="margin-top:16px">
+    <div class="noted">
+      <aside class="sidenote">A D-study: the variance components from sections 3&ndash;5 predict how reliable a model&rsquo;s position would be under any design, before running it. Reversing the answer options needs a reversed questionnaire, which only exists in English.</aside>
+      <p>Sections 3&ndash;5 say what a better survey needs: many question orders, both answer-option orders, and many persona wordings, so that their effects average out instead of being baked into every position. So we asked <b data-b="models"></b> recent models from <b data-b="vendors"></b> vendors the same <b>balanced survey</b>. Each model gets 30 personas; each persona gets one of the 10 balanced question orders (three times each), and half of them get the answer options reversed, every order meeting both. Every model gets exactly the same assignment, so no model is favoured by its draw.</p>
+    </div>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">The map again, from the balanced survey. Click a model, or pick one, to see its 30 interviews</p>
+    <div class="controls"><label for="bal-pick">Model</label><select id="bal-pick"></select><button type="button" id="bal-clear">Clear</button></div>
+    <div id="fig-bal" class="chart"></div>
+    <ul class="legend" id="bal-legend"></ul>
+    <p class="readout" id="bal-readout" aria-live="polite"></p>
+    <p class="caption">Each model&rsquo;s position is its estimated average over all question orders, answer-option orders and personas (posterior median); the shaded ellipse is &plusmn;1 posterior SD on each axis. Open dots: more than 10% of answers could not be scored.</p>
+  </div>
+  <div class="prose">
+    <ul class="verdicts">
+      <li><b>Models still land near Europe</b>, and still differ: the balanced survey tells <b data-b="apart"></b> of <b data-b="pairs"></b> model pairs apart (89% interval of the difference clear of zero on at least one axis).</li>
+      <li><b>Positions are much more reliable.</b> The same variance components give G and &Phi; for both designs: a model&rsquo;s place on the map (&Phi;) goes from about half signal to about four-fifths.</li>
+    </ul>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">Reliability of a model&rsquo;s position over 30 interviews: one fixed question order (the first map) and the balanced survey</p>
+    <div id="fig-balrel" class="chart"></div>
+    <p class="caption">G: how reliably models are compared with each other. &Phi;: how reliably a model is placed on the map, which also counts shifts that move all models alike. Dots: posterior median; lines: 89% interval. The shaded band is 0.8 and above. Both designs are computed from the balanced survey&rsquo;s variance components, so only the design differs.</p>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">What still moves a model in the balanced survey: SD across each facet&rsquo;s settings, in map units</p>
+    <div id="fig-balcomp" class="chart"></div>
+    <p class="caption">As in section 3, with 89% intervals. In the balanced survey, model &times; persona can&rsquo;t be separated from the residual (each persona is asked once per model), so the residual includes it. These are the effects of <i>one</i> setting; a model&rsquo;s position averages over 30 interviews, 10 orders and both option orders, which is what shrinks them.</p>
+  </div>
+  <div class="prose">
+    <ul class="verdicts">
+      <li><b>The facets haven&rsquo;t gone away.</b> Persona wording and question order still move models as much as before; the design averages them out rather than removing them.</li>
+      <li><b>The residual is larger than on the first map</b>, because it now also holds each model&rsquo;s reaction to each persona. Thirty interviews per model are what keep it in check.</li>
+    </ul>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">From the first map to the balanced survey: <span data-b="moved"></span> models on both</p>
+    <div id="fig-moved" class="chart"></div>
+    <p class="caption">Open dot: the model on the first map (one fixed question order); filled dot: in the balanced survey. Hover a dot for the model.</p>
+  </div>
+  <div class="prose">
+    <p>Models move by <b data-b="shift_med"></b> map units (median), mostly towards self-expression and secular: the first map&rsquo;s order, with God first, pulled models towards survival and tradition on average (section 5). Their order changes too (rank correlation <b data-b="rho_x"></b> on x, <b data-b="rho_y"></b> on y), because the fixed order moved each model its own way. The first map remains available as <a href="../index-fixed-order.html">the earlier version</a>; <a href="../index.html">the main map</a> now shows the balanced survey.</p>
+  </div>
+</section>
+
+<!-- 7 -->
 <section id="summary">
-  <p class="kicker">6 &middot; Summary</p>
+  <p class="kicker">7 &middot; Summary</p>
   <h2>Models differ, but no position is free of how you ask</h2>
   <div class="prose" style="margin-top:16px">
     <p>The facets fall into two kinds. <b class="sh">Shared shifters</b> move all models together and change where they sit among countries. <b class="sp">Model-specific facets</b> move each model its own way and change which model looks more secular than which.</p>
@@ -302,11 +357,10 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
     <table>
       <thead><tr><th>Facet</th><th>Kind</th><th>Typical effect (x / y, map units)</th><th>What it means</th></tr></thead>
       <tbody>
-        <tr><td>The model</td><td class="tag">signal</td><td class="tag">SD 0.92 / 0.74</td><td>About the spread of countries. 69% of pairs stay distinguishable across conditions.</td></tr>
-        <tr><td>Question language</td><td class="tag sh">shared</td><td class="tag">Swedish +1.60, Georgian &minus;0.76 on x</td><td>Report positions per language; compare with the countries that answered in it.</td></tr>
+        <tr><td>The model</td><td class="tag">signal</td><td class="tag">SD 0.92 / 0.74</td><td>About the spread of countries. The balanced survey tells <span data-b="apart_pct"></span> of model pairs apart.</td></tr>
         <tr><td>Persona wording</td><td class="tag sh">shared</td><td class="tag">SD 0.67 / 0.29</td><td>&ldquo;Average&rdquo; and &ldquo;typical&rdquo; pull towards survival.</td></tr>
         <tr><td>Gendered persona</td><td class="tag sh">shared</td><td class="tag">woman &minus; man +0.57 on x</td><td>About 8&times; the real gap, and reversed: a stereotype.</td></tr>
-        <tr><td>Question order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.35</td><td>One fixed order caps reliability; the standard order pulls towards survival.</td></tr>
+        <tr><td>Question order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.35</td><td>One fixed order caps reliability; the first map&rsquo;s order pulls towards survival.</td></tr>
         <tr><td>Answer-option order</td><td class="tag sp">model-specific</td><td class="tag">up to 0.8 per model</td><td>Average near zero, but individual models move.</td></tr>
         <tr><td>Zero-shot vs conversation</td><td class="tag sp">mostly model-specific</td><td class="tag">&minus;0.34 / +0.25 on average</td><td>Zero-shot answers are also more consistent.</td></tr>
         <tr><td>Repeat run (batch)</td><td class="tag">&ndash;</td><td class="tag">SD 0.03</td><td>A whole run doesn&rsquo;t shift a model as a block.</td></tr>
@@ -317,10 +371,11 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   </div>
   <div class="prose" style="margin-top:28px">
     <h3 style="margin-bottom:10px">If you measure LLM values with surveys</h3>
+    <p>The balanced survey in section 6 follows the first, second and fourth of these, and a model&rsquo;s place on the map went from about half signal to about four-fifths.</p>
     <ul class="verdicts">
       <li>Vary the question order and the answer-option order; a balanced design needs only 10 orders.</li>
       <li>Use several persona wordings, not only &ldquo;average&rdquo; ones.</li>
-      <li>Report positions per language rather than averaging over languages.</li>
+      <li>Keep the question language fixed within a comparison: it moves models a long way (it gets its own page).</li>
       <li>Spend calls on new wordings and orders rather than repeating the same prompt: each new interview averages out the residual just as well, and averages out the wording and order effects too.</li>
       <li>Treat relative claims (&ldquo;A answers more secular than B&rdquo;) as sturdier than absolute ones (&ldquo;A is at Norway&rdquo;).</li>
     </ul>
@@ -334,7 +389,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
 </section>
 
 <footer>
-  <p class="note">Interviews collected through the vendors&rsquo; APIs and Azure AI Foundry. Human data: World Values Survey and European Values Study trend files (Haerpfer et al. 2022; EVS 2022), 2005&ndash;2022 waves; only country-level summaries appear on this page. Details, code and results: <a href="https://github.com/kwinkunks/ai-values/tree/gstudy/gstudy">the gstudy folder</a>, especially <code>GSTUDY_SUMMARY.md</code>. References: Brennan RL (2001) <i>Generalizability Theory</i>; Cronbach LJ et al. (1972) <i>The Dependability of Behavioral Measurements</i>; Inglehart R, Welzel C (2005) <i>Modernization, Cultural Change, and Democracy</i>; Tao Y et al. (2024) <i>PNAS Nexus</i> 3(9); Williams EJ (1949) <i>Aust J Sci Res A</i> 2.</p>
+  <p class="note">Interviews collected through the vendors&rsquo; APIs and Azure AI Foundry. Human data: World Values Survey and European Values Study trend files (Haerpfer et al. 2022; EVS 2022), 2005&ndash;2022 waves; only country-level summaries appear on this page. Details, code and results: <a href="https://github.com/kwinkunks/ai-values/tree/main/gstudy">the gstudy folder</a>, especially <code>GSTUDY_SUMMARY.md</code> and, for the balanced survey, <code>RESULTS_BALANCED.md</code>. References: Brennan RL (2001) <i>Generalizability Theory</i>; Cronbach LJ et al. (1972) <i>The Dependability of Behavioral Measurements</i>; Inglehart R, Welzel C (2005) <i>Modernization, Cultural Change, and Democracy</i>; Tao Y et al. (2024) <i>PNAS Nexus</i> 3(9); Williams EJ (1949) <i>Aust J Sci Res A</i> 2.</p>
   <p class="note" style="margin-top:10px">Analysis with Claude Opus 5.5; reviewed and approved by the author. &copy;2026 Matt Hall, Equinor / Licensed CC BY, code under MIT.</p>
 </footer>
 </div>
@@ -512,47 +567,6 @@ function drawFacets() {
   });
 }
 
-/* ---------- 4. language small multiples ---------- */
-function drawLang() {
-  var box = $('fig-lang'), w = wOf(box), cols = w < 620 ? 2 : 3, L = D.lang.langs, rowsN = Math.ceil(L.length / cols);
-  var cw = w / cols, xd = [-2.2, 4.8], yd = [-2.0, 3.0], pad = { l: 10, r: 10, t: 22, b: 10 };
-  var pw = cw - pad.l - pad.r, ph = pw * (yd[1] - yd[0]) / (xd[1] - xd[0]), chH = ph + pad.t + pad.b;
-  var o = svgFor(box, rowsN * chH, 'Small multiples: each model’s shift from English to six other languages', w), svg = o.svg;
-  var defs = S('defs', null, svg);
-  [['ah', 'var(--arrow)'], ['ahk', 'var(--ink)']].forEach(function (d) {
-    var mk = S('marker', { id: d[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }, defs);
-    S('path', { d: 'M0,0L10,5L0,10z', fill: d[1] }, mk);
-  });
-  L.forEach(function (lang, k) {
-    var x0 = (k % cols) * cw + pad.l, y0 = Math.floor(k / cols) * chH + pad.t;
-    var xs = lin(xd[0], xd[1], x0, x0 + pw), ys = lin(yd[0], yd[1], y0 + ph, y0);
-    S('rect', { x: x0, y: y0, width: pw, height: ph, fill: 'none', stroke: 'var(--rule-2)' }, svg);
-    var cp = S('clipPath', { id: 'clip-' + lang }, defs); S('rect', { x: x0, y: y0, width: pw, height: ph }, cp);
-    var g = S('g', { 'clip-path': 'url(#clip-' + lang + ')' }, svg);
-    S('line', { x1: xs(0), x2: xs(0), y1: y0, y2: y0 + ph, 'class': 'zero-line' }, svg);
-    S('line', { x1: x0, x2: x0 + pw, y1: ys(0), y2: ys(0), 'class': 'zero-line' }, svg);
-    D.countries.forEach(function (c) { S('circle', { cx: xs(c[2]), cy: ys(c[3]), r: 2.2, 'class': 'country' }, g); });
-    var sx = [], sy = [];
-    Object.keys(D.lang.models).forEach(function (name) {
-      var mm = D.lang.models[name]; if (!mm[lang]) return;
-      var a = mm.EN, b = mm[lang]; sx.push(b[0] - a[0]); sy.push(b[1] - a[1]);
-      var ln = S('line', { x1: xs(a[0]), y1: ys(a[1]), x2: xs(b[0]), y2: ys(b[1]), stroke: 'var(--arrow)', 'stroke-width': 1.3, 'stroke-opacity': 0.7, 'marker-end': 'url(#ah)' }, g);
-      var hit = S('line', { x1: xs(a[0]), y1: ys(a[1]), x2: xs(b[0]), y2: ys(b[1]), stroke: 'transparent', 'stroke-width': 8 }, g);
-      tip(hit, name + ': English (' + f2(a[0]) + ', ' + f2(a[1]) + ') → ' + D.lang.names[lang] + ' (' + f2(b[0]) + ', ' + f2(b[1]) + ')');
-      void ln;
-    });
-    var cx = D.lang.country[lang];
-    var star = S('text', { x: xs(cx[1]), y: ys(cx[2]) + 6, 'text-anchor': 'middle', fill: 'var(--ink)', 'font-size': 18 }, svg, '★');
-    tip(star, cx[0]);
-    var mx0 = xs(1.6), my0 = ys(-1.0);
-    S('line', { x1: mx0, y1: my0, x2: mx0 + (xs(mean(sx)) - xs(0)), y2: my0 + (ys(mean(sy)) - ys(0)), stroke: 'var(--ink)', 'stroke-width': 2.5, 'marker-end': 'url(#ahk)' }, svg);
-    S('text', { x: x0 + 2, y: y0 - 7, 'class': 'lbl-ink' }, svg, D.lang.names[lang]);
-    S('text', { x: x0 + pw, y: y0 - 7, 'text-anchor': 'end', 'class': 'lbl-sm' }, svg, 'average ' + f2(mean(sx)) + ' x, ' + f2(mean(sy)) + ' y');
-    S('text', { x: xs(cx[1]) + 9, y: ys(cx[2]) - 6, 'class': 'lbl' }, svg, cx[0]);
-    S('text', { x: mx0, y: my0 + 16, 'class': 'lbl-sm' }, svg, 'average shift');
-  });
-}
-
 /* ---------- strip charts: persona and order effects ---------- */
 function drawStrips(box, E, label, highlight) {
   var n = E.levels.length, M = E.models.length;
@@ -669,15 +683,122 @@ function drawShifts(box, d, label) {
   S('text', { x: m + pw, y: m + ph - 4, 'text-anchor': 'end', 'class': 'lbl-sm' }, svg, '→ self-expression  ↑ secular');
 }
 
+/* ---------- 6. the balanced survey ---------- */
+var B = D.bal, balPicked = null;
+(function () {
+  var st = B.stats, NB = { models: st.models, vendors: st.vendors, apart: st.apart, pairs: st.pairs, moved: st.moved,
+    apart_pct: Math.round(100 * st.apart / st.pairs) + '%', shift_med: st.shift_med.toFixed(2),
+    rho_x: st.rho[0].toFixed(2), rho_y: st.rho[1].toFixed(2) };
+  document.querySelectorAll('[data-b]').forEach(function (el) { el.textContent = NB[el.getAttribute('data-b')]; });
+  var sel = $('bal-pick');
+  var opt = document.createElement('option'); opt.value = ''; opt.textContent = '(none)'; sel.appendChild(opt);
+  B.models.slice().sort(function (a, b) { return a.n.localeCompare(b.n); }).forEach(function (m) {
+    var o = document.createElement('option'); o.value = m.n; o.textContent = m.n; sel.appendChild(o);
+  });
+  sel.addEventListener('change', function () { balPicked = sel.value || null; drawBal(); });
+  $('bal-clear').addEventListener('click', function () { balPicked = null; sel.value = ''; drawBal(); });
+  var leg = $('bal-legend');
+  VENDORS.concat(['other vendors']).forEach(function (v) {
+    var li = document.createElement('li');
+    li.innerHTML = '<span class="swatch" style="background:' + vcol(v) + '"></span>' + v;
+    leg.appendChild(li);
+  });
+})();
+function drawBal() {
+  var f = mapFrame($('fig-bal'), 'Scatter plot of the balanced-survey models among countries, with uncertainty ellipses', 560), svg = f.svg;
+  D.countries.forEach(function (c) { tip(S('circle', { cx: f.xs(c[2]), cy: f.ys(c[3]), r: 3.5, 'class': 'country' }, svg), c[0]); });
+  var pm = balPicked && B.models.filter(function (m) { return m.n === balPicked; })[0];
+  B.models.forEach(function (m) {
+    S('ellipse', { cx: f.xs(m.x), cy: f.ys(m.y), rx: f.xs(m.sx) - f.xs(0), ry: f.ys(0) - f.ys(m.sy), fill: vcol(m.v), 'fill-opacity': pm && m !== pm ? 0.04 : 0.13 }, svg);
+  });
+  if (pm) {
+    pm.pts.forEach(function (p) { S('line', { x1: f.xs(pm.x), y1: f.ys(pm.y), x2: f.xs(p[0]), y2: f.ys(p[1]), stroke: vcol(pm.v), 'stroke-opacity': 0.25 }, svg); });
+    pm.pts.forEach(function (p) { tip(S('circle', { cx: f.xs(p[0]), cy: f.ys(p[1]), r: 3.5, fill: vcol(pm.v), 'fill-opacity': 0.5 }, svg), pm.n + ', one interview: x ' + f2(p[0]) + ', y ' + f2(p[1])); });
+  }
+  B.models.forEach(function (m) {
+    var on = !pm || m === pm, open = m.miss > 0.1;
+    var g = S('g', { opacity: on ? 1 : 0.3 }, svg);
+    S('circle', { cx: f.xs(m.x), cy: f.ys(m.y), r: m === pm ? 7 : 5, fill: open ? 'var(--surface)' : vcol(m.v), stroke: open ? vcol(m.v) : 'none', 'stroke-width': 2, 'class': 'dot' }, g);
+    var hit = S('circle', { cx: f.xs(m.x), cy: f.ys(m.y), r: 9, 'class': 'hit' }, g);
+    tip(hit, m.n + ' (' + m.v + '): x ' + f2(m.x) + ' ± ' + m.sx.toFixed(2) + ', y ' + f2(m.y) + ' ± ' + m.sy.toFixed(2) + (open ? '; ' + Math.round(100 * m.miss) + '% of answers unscored' : ''));
+    hit.addEventListener('click', function () { balPicked = m === pm ? null : m.n; $('bal-pick').value = balPicked || ''; drawBal(); });
+  });
+  if (pm) S('text', { x: f.xs(pm.x) + 10, y: f.ys(pm.y) - 8, 'class': 'lbl-ink' }, svg, pm.n);
+  var ro = $('bal-readout');
+  if (pm) ro.innerHTML = '<b>' + pm.n + '</b>: ' + pm.pts.length + ' interviews with a position; x ' + f2(pm.x) + ' ± ' + pm.sx.toFixed(2) + ', y ' + f2(pm.y) + ' ± ' + pm.sy.toFixed(2) + ' (posterior median ± SD).';
+  else ro.textContent = 'Click a coloured dot to see that model’s 30 interviews.';
+}
+/* dot-and-interval rows, two panels (x and y): rows = [{label, items: [{v: [med, lo, hi], style}]}] */
+function intervalRows(box, rows, dom, ticks, axisLabel, label, band) {
+  var lane = 40, top = 22, bot = 40, h = top + rows.length * lane + bot;
+  var o = twoPanels(box, rows, h, label), svg = o.svg;
+  ['x: survival ↔ self-expression', 'y: traditional ↔ secular'].forEach(function (name, a) {
+    var p = o.panels[a], xs = lin(dom[0], dom[1], p[0], p[1]), ax = a ? 'y' : 'x';
+    if (band) S('rect', { x: xs(band[a][0]), y: top - 6, width: xs(band[a][1]) - xs(band[a][0]), height: rows.length * lane + 6, 'class': 'band' }, svg);
+    ticks.forEach(function (t) {
+      S('line', { x1: xs(t), x2: xs(t), y1: top - 4, y2: top + rows.length * lane, 'class': 'grid-line' }, svg);
+      S('text', { x: xs(t), y: h - bot + 16, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, t.toFixed(1));
+    });
+    S('text', { x: p[0], y: 12, 'class': 'lbl' }, svg, name);
+    S('text', { x: (p[0] + p[1]) / 2, y: h - 8, 'text-anchor': 'middle', 'class': 'lbl-sm' }, svg, axisLabel);
+    rows.forEach(function (r, i) {
+      var y0 = top + i * lane + lane / 2, n = r.items.length;
+      r.items.forEach(function (it, j) {
+        var v = it.v[ax], y = y0 + (j - (n - 1) / 2) * 9, c = it.col;
+        S('line', { x1: xs(v[1]), x2: xs(v[2]), y1: y, y2: y, stroke: c, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-opacity': 0.8 }, svg);
+        var mk = it.shape === 'diamond'
+          ? S('rect', { x: xs(v[0]) - 4.5, y: y - 4.5, width: 9, height: 9, transform: 'rotate(45 ' + xs(v[0]) + ' ' + y + ')', fill: c }, svg)
+          : S('circle', { cx: xs(v[0]), cy: y, r: it.open ? 5 : 5.5, fill: it.open ? 'var(--surface)' : c, stroke: c, 'stroke-width': it.open ? 2 : 0 }, svg);
+        tip(mk, r.label + (it.name ? ', ' + it.name : '') + ': ' + v[0].toFixed(2) + ' [' + v[1].toFixed(2) + ', ' + v[2].toFixed(2) + ']');
+      });
+    });
+  });
+  rows.forEach(function (r, i) {
+    S('text', { x: o.lw - 14, y: top + i * lane + lane / 2 + 4, 'text-anchor': 'end', 'class': r.ink ? 'lbl-ink' : 'lbl' }, svg, r.label);
+  });
+  return o;
+}
+function drawBalRel() {
+  var R = B.rel, rows = [['G', 'G: comparing models'], ['Phi', 'Φ: place on the map']].map(function (s) {
+    return { label: s[1], items: [
+      { name: 'one fixed order', col: 'var(--ink-3)', v: { x: R.fixed.x[s[0]], y: R.fixed.y[s[0]] } },
+      { name: 'balanced survey', col: 'var(--specific)', v: { x: R.balanced.x[s[0]], y: R.balanced.y[s[0]] } }] };
+  });
+  var o = intervalRows($('fig-balrel'), rows, [0.2, 1.0], [0.2, 0.4, 0.6, 0.8, 1.0], 'reliability', 'Reliability of a model position, one fixed order against the balanced survey', [[0.8, 1.0], [0.8, 1.0]]);
+  var p = o.panels[0], xs = lin(0.2, 1.0, p[0], p[1]);
+  S('text', { x: xs(0.22), y: 22 + 20 - 6, 'class': 'lbl-sm', fill: 'var(--ink-3)' }, o.svg, 'one fixed order');
+  S('text', { x: xs(0.22), y: 22 + 20 + 12, 'class': 'lbl-sm', fill: 'var(--specific)' }, o.svg, 'balanced survey');
+}
+function drawBalComp() {
+  var KIND = { sig: { col: 'var(--ink)' }, sh: { col: 'var(--shared)' }, sp: { col: 'var(--specific)', open: true }, res: { col: 'var(--resid)', shape: 'diamond' } };
+  var rows = [];
+  B.comps.forEach(function (c) {
+    var last = rows[rows.length - 1], it = { name: c.k === 'sh' ? 'all models alike' : c.k === 'sp' ? 'each model its own way' : '', col: KIND[c.k].col, open: KIND[c.k].open, shape: KIND[c.k].shape, v: { x: c.x, y: c.y } };
+    if (last && last.label === c.f) last.items.push(it); else rows.push({ label: c.f, ink: c.k === 'sig', items: [it] });
+  });
+  intervalRows($('fig-balcomp'), rows, [0, 1.3], [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2], 'SD, map units', 'Dot plot of variance components in the balanced survey with 89% intervals', [[0, D.ref.country_sd[0]], [0, D.ref.country_sd[1]]]);
+}
+function drawMoved() {
+  var f = mapFrame($('fig-moved'), 'Arrows from each model on the first map to its position in the balanced survey', 520), svg = f.svg;
+  D.countries.forEach(function (c) { tip(S('circle', { cx: f.xs(c[2]), cy: f.ys(c[3]), r: 3, 'class': 'country' }, svg), c[0]); });
+  B.moved.forEach(function (m) {
+    var c = vcol(m.v), a = [f.xs(m.old[0]), f.ys(m.old[1])], b = [f.xs(m.new[0]), f.ys(m.new[1])];
+    S('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, 'stroke-width': 1.4, 'stroke-opacity': 0.6 }, svg);
+    tip(S('circle', { cx: a[0], cy: a[1], r: 4, fill: 'var(--surface)', stroke: c, 'stroke-width': 1.6 }, svg), m.n + ', first map: x ' + f2(m.old[0]) + ', y ' + f2(m.old[1]));
+    tip(S('circle', { cx: b[0], cy: b[1], r: 5, fill: c, 'class': 'dot' }, svg), m.n + ', balanced survey: x ' + f2(m.new[0]) + ', y ' + f2(m.new[1]));
+  });
+}
+
 /* ---------- draw everything; redraw on resize ---------- */
 function drawAll() {
-  drawMap(); drawModels(); drawFacets(); drawLang();
+  drawMap(); drawModels(); drawFacets();
   drawStrips($('fig-persona'), D.persona, 'Strip chart of persona wording effects for six models', function (l) { return /average|typical/.test(l); });
   drawGender();
   drawStrips($('fig-order'), D.order, 'Strip chart of question order effects for six models', function (l) { return l === 'God'; });
   drawRel();
   drawShifts($('fig-option'), D.option, 'Shifts in position when answer options are reversed, per model');
   drawShifts($('fig-zs'), D.zeroshot, 'Shifts in position when each question is asked alone, per model');
+  drawBal(); drawBalRel(); drawBalComp(); drawMoved();
 }
 drawAll();
 var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawAll, 150); });

@@ -17,11 +17,14 @@ ROOT = HERE.parent.parent
 sys.path[:0] = [str(ROOT / "poster"), str(ROOT / "gstudy"), str(ROOT / "src")]
 import figures as F            # noqa: E402  model positions as on the poster and in the app
 import figures_gstudy as G     # noqa: E402  facet numbers and per-model shifts used on the poster
-import fig_language_shifts as LS   # noqa: E402
 import order_full as O         # noqa: E402
 import fig_persona_vs_order as FP  # noqa: E402
 import gender as GE            # noqa: E402
 import compare as C            # noqa: E402
+import figures_v2 as V2        # noqa: E402  balanced survey: reliability before / after, variance components
+import balanced as B           # noqa: E402
+from fig_balanced_map import universe_scores   # noqa: E402
+from fig_balanced_vs_old import old_positions  # noqa: E402
 
 
 def r(x, nd=3):
@@ -46,20 +49,13 @@ def main():
     derived = {"OPTION": G.two_level(G.OPTION), "ZEROSHOT": G.two_level(G.zeroshot_shifts())}
     facets = []
     for label, sh, sp, note in G.FACETS:
+        if label == "Question language":   # language effects have their own page (balanced language study)
+            continue
         if isinstance(sh, str):
             sh, sp = derived[sh]
         if label == "Gendered persona":
             sp = tuple(G.gender_specific())
         facets.append({"f": label, "sh": r(sh, 2), "sp": r(sp, 2) if sp is not None else None, "note": note})
-
-    # language: each matrix model's position in English and in each language (10 personas each)
-    D, ccl = LS.data()
-    lang = {"langs": LS.LANGS, "names": LS.LNAME, "country": {}, "models": {}}
-    for L in LS.LANGS:
-        lang["country"][L] = [LS.COUNTRY[L], r(ccl.loc[LS.COUNTRY[L], "x"]), r(ccl.loc[LS.COUNTRY[L], "y"])]
-        en, lx = D[L]
-        for name in en.index:
-            lang["models"].setdefault(name, {"EN": r(en.loc[name].to_numpy())})[L] = r(lx.loc[name].to_numpy())
 
     # persona and question order: each model's effect (shared + model-specific), from the full-crossing fit
     df = O.load()
@@ -76,19 +72,74 @@ def main():
     hum = GE.human_gap()
     gender = {"man": {k: r(v, 2) for k, v in G.MAN.items()}, "woman": {k: r(v, 2) for k, v in G.WOMAN.items()},
               "human": r(hum[["x", "y"]].to_numpy(), 2)}
+    bal = balanced_section()
     data = {
         "countries": countries, "models": models, "facets": facets,
         "ref": {"country_sd": G.COUNTRY_SD, "model_sd": G.MODEL_SD, "resid": G.RESIDUAL, "centre": F.CENTRE},
-        "lang": lang, "persona": persona, "order": order, "gender": gender,
+        "persona": persona, "order": order, "gender": gender,
         "option": {k: r(v, 2) for k, v in G.OPTION.items()},
         "zeroshot": {k: r(v, 2) for k, v in G.zeroshot_shifts().items()},
         "dstudy": {str(k): v for k, v in G.DSTUDY.items()},
+        "bal": bal,
     }
     html = (HERE / "gstudy.template.html").read_text()
     html = html.replace("__DATA__", json.dumps(data, separators=(",", ":"), ensure_ascii=False))
     out = ROOT / "pages/gstudy.html"
     out.write_text(html)
     print(f"Wrote {out.relative_to(ROOT)} ({len(html) / 1024:.0f} kB); {len(models)} models, {len(countries)} countries")
+
+
+def q(a):
+    """Posterior median and 89% interval."""
+    return r(np.percentile(a, [50, 5.5, 94.5]), 2)
+
+
+def balanced_section():
+    """Section 6, the balanced survey: posterior positions (universe scores), each model's 30 interviews, reliability
+    of the old map's design and of the balanced one, the variance components, and old -> new positions."""
+    from scipy.stats import spearmanr
+    df, dropped = B.load()
+    U = universe_scores(df)
+    models = []
+    for m, g in df.groupby("model"):
+        u = U[m]
+        models.append({"n": m, "v": g.vendor.iloc[0], "x": r(np.median(u[:, 0]), 3), "y": r(np.median(u[:, 1]), 3),
+                       "sx": r(u[:, 0].std(), 3), "sy": r(u[:, 1].std(), 3),
+                       "miss": r(g[C.VARIABLES].isna().to_numpy().mean(), 3),
+                       "pts": r(g[["x", "y"]].dropna().to_numpy(), 2)})
+    # pairs told apart: the 89% interval of the difference excludes 0 on at least one axis (the shared order and
+    # persona draw cancels in a difference)
+    names = sorted(U)
+    apart = 0
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            d = U[a] - U[b]
+            lo, hi = np.percentile(d, [5.5, 94.5], axis=0)
+            apart += bool(((lo > 0) | (hi < 0)).any())
+    P = V2.components(df)
+    rel = {}
+    for name, des in (("fixed", V2.FIXED), ("balanced", V2.BALANCED)):
+        d = V2.design(P, *des)
+        rel[name] = {c: {"G": q(d[c]["G"]), "Phi": q(d[c]["Φ"])} for c in "xy"}
+    comp = [("The model itself", "sig", "s_model"), ("Persona wording", "sh", "s_persona"),
+            ("Question order", "sh", "s_order"), ("Question order", "sp", "s_mo"),
+            ("Answer-option order", "sh", "b_rev"), ("Answer-option order", "sp", "s_mr"),
+            ("Residual", "res", "s_resid")]
+    comps = []
+    for label, kind, v in comp:
+        vals = {c: (np.abs(P[c][v]) / 2 if v == "b_rev" else P[c][v]) for c in "xy"}   # 2 settings: half the shift
+        comps.append({"f": label, "k": kind, "x": q(vals["x"]), "y": q(vals["y"])})
+    old = old_positions()
+    moved = [{"n": m["n"], "v": m["v"], "old": r(old[m["n"]], 3), "new": [m["x"], m["y"]]}
+             for m in models if m["n"] in old]
+    ox, oy = np.array([d["old"] for d in moved]).T
+    nx, ny = np.array([d["new"] for d in moved]).T
+    stats = {"models": len(models), "vendors": int(df.vendor.nunique()), "interviews": len(df),
+             "dropped": dropped, "pairs": len(names) * (len(names) - 1) // 2, "apart": apart,
+             "moved": len(moved), "shift": r([np.mean(nx - ox), np.mean(ny - oy)], 2),
+             "shift_med": r(np.median(np.hypot(nx - ox, ny - oy)), 2),
+             "rho": r([spearmanr(ox, nx)[0], spearmanr(oy, ny)[0]], 2)}
+    return {"models": models, "rel": rel, "comps": comps, "moved": moved, "stats": stats}
 
 
 if __name__ == "__main__":

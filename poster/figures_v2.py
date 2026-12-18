@@ -91,8 +91,8 @@ def fig_map():
                    lw=1.4 if open_ else 0.8, zorder=4)
     # label position in data coordinates, with a leader line, clear of the cluster
     names = {"Claude Fable 5.2": (0.25, 0.42, "right"), "MiniMax M3": (0.25, 0.85, "right"),
-             "Claude Opus 5.5": (0.95, -0.85, "right"), "Claude Haiku 5.5": (1.5, -0.85, "left"),
-             "DeepSeek 4 Flash 2": (2.1, -0.5, "left"), "Grok 4.7": (1.4, 2.05, "center"),
+             "Claude Opus 5.5": (0.95, -0.85, "right"), "Claude Haiku 5.5": (1.6, -0.75, "left"),
+             "DeepSeek 4 Flash 2": (1.0, -1.1, "left"), "Grok 4.7": (1.4, 2.05, "center"),
              "Gemma 4": (3.45, 1.75, "left"), "GPT-6.3 Astra": (3.6, 1.0, "left")}
     for m, (tx, ty, ha) in names.items():
         (x, y), col = pos[m]
@@ -188,11 +188,11 @@ def fig_language():
     return stats
 
 
-def fig_reliability():
-    """G and Phi for a model's mean over 30 personas: one fixed question order with the options as printed (the old
-    map) vs the balanced design, both from the balanced survey's variance components (gstudy/balanced.py)."""
+def components(df=None):
+    """Posterior draws of the balanced survey's variance components, per axis (gstudy/fits/balanced_{k}m_*.nc)."""
     import arviz as az
-    df, _ = balanced()
+    if df is None:
+        df, _ = balanced()
     k = df.model.nunique()
     P = {}
     for col in "xy":
@@ -200,17 +200,30 @@ def fig_reliability():
         f = lambda v: tr[v].stack(s=("chain", "draw")).values
         P[col] = {v: f(v) for v in ("s_model", "s_order", "s_persona", "s_mo", "s_mr", "b_rev")}
         P[col]["s_resid"] = np.sqrt((f("sigma_resid") ** 2).mean(0))
+    return P
 
-    def design(n_o, n_r, n_p, single_opt):
-        out = {}
-        for col in "xy":
-            s = P[col]; m2 = s["s_model"] ** 2
-            rel = s["s_mo"] ** 2 / n_o + s["s_mr"] ** 2 / n_r + s["s_resid"] ** 2 / n_p
-            ab = rel + s["s_order"] ** 2 / n_o + s["s_persona"] ** 2 / n_p + ((s["b_rev"] / 2) ** 2 if single_opt else 0)
-            out[col] = {"G": m2 / (m2 + rel), "Φ": m2 / (m2 + ab)}
-        return out
-    designs = [("one fixed order", design(1, 1, 30, True), RULE, INK2),
-               ("balanced design", design(10, 2, 30, False), F.VENDOR_COLORS["Anthropic"], None)]
+
+def design(P, n_o, n_r, n_p, single_opt):
+    """Posterior draws of G and Phi for a model's mean over n_o orders, n_r option orders and n_p personas.
+    single_opt: one option order for every model (as printed), so its shared shift counts as absolute error."""
+    out = {}
+    for col in "xy":
+        s = P[col]; m2 = s["s_model"] ** 2
+        rel = s["s_mo"] ** 2 / n_o + s["s_mr"] ** 2 / n_r + s["s_resid"] ** 2 / n_p
+        ab = rel + s["s_order"] ** 2 / n_o + s["s_persona"] ** 2 / n_p + ((s["b_rev"] / 2) ** 2 if single_opt else 0)
+        out[col] = {"G": m2 / (m2 + rel), "Φ": m2 / (m2 + ab)}
+    return out
+
+
+FIXED, BALANCED = (1, 1, 30, True), (10, 2, 30, False)   # the old map's design, and the balanced survey's
+
+
+def fig_reliability():
+    """G and Phi for a model's mean over 30 personas: one fixed question order with the options as printed (the old
+    map) vs the balanced design, both from the balanced survey's variance components (gstudy/balanced.py)."""
+    P = components()
+    designs = [("one fixed order", design(P, *FIXED), RULE, INK2),
+               ("balanced design", design(P, *BALANCED), F.VENDOR_COLORS["Anthropic"], None)]
     fig, ax = plt.subplots(figsize=(7.2, 2.3))
     rows = [("G", "x"), ("G", "y"), ("Φ", "x"), ("Φ", "y")]
     axis = {"x": "survival ↔ self-expression", "y": "traditional ↔ secular"}
