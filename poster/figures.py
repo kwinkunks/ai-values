@@ -22,9 +22,10 @@ import matplotlib.pyplot as plt
 
 HERE = Path(__file__).parent / "figures"
 ROOT = Path(__file__).parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "gstudy"))
 import compare as C   # noqa: E402
 from impute import map_coords   # noqa: E402
+from cone import cone   # noqa: E402
 
 CREAM, INK, INK2, RULE, PALE = "#FFFDF5", "#2B2A27", "#6B675E", "#D9D4C7", "#C9C4B6"
 CENTRE = (0.038, -0.1)   # the affine intercept: where the average respondent lands; the '+' on the maps
@@ -206,6 +207,8 @@ def fig_language():
         ax.text(c.x + 0.15, c.y + 0.16, country, fontsize=13, style="italic", color=INK)
         for r in both.itertuples():
             col = vcolor(r.region_en)
+            # 89% region of the shift; unpaired, since each language has its own (native-language) personas
+            cone(ax, (r.x_en, r.y_en), a=r.pts_en, b=r.pts_l, color=col, alpha=0.07, edge=False, zorder=2)
             ax.annotate("", xy=(r.x_l, r.y_l), xytext=(r.x_en, r.y_en), zorder=4,
                         arrowprops=dict(arrowstyle="-|>", color=col, lw=1.5, alpha=0.85, mutation_scale=13,
                                         shrinkA=4, shrinkB=1))

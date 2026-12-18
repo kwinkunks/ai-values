@@ -16,9 +16,11 @@ import matplotlib.pyplot as plt
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
-sys.path[:0] = [str(ROOT / "src"), str(ROOT / "poster")]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "poster"), str(ROOT / "gstudy")]
 import compare as C   # noqa: E402
 import figures as F   # noqa: E402  (model positions as on the map)
+from cone import cone   # noqa: E402
+from impute import map_coords   # noqa: E402
 
 PAIRS = [("Borealis 12B", "Gemma 3 12B"), ("Borealis 27B", "Gemma 3 27B")]
 EXPTS = {("Borealis 12B", "EN"): 2800, ("Borealis 12B", "NB"): 2801,
@@ -32,6 +34,23 @@ ITEMS = {"F063": "God important (1–10)", "Y003": "child qualities (−2 obedie
          "E025": "petition (1 have signed .. 3 would never)", "A165": "trust (1 most people .. 2 careful)"}
 COL = {"Borealis 12B": "#B5654A", "Gemma 3 12B": "#284F8C", "Borealis 27B": "#B5654A", "Gemma 3 27B": "#284F8C"}
 INK, INK2, RULE, PALE = "#2B2A27", "#6B675E", "#D9D4C7", "#C9C4B6"
+
+
+def persona_xy(expt_id):
+    """Per-persona (x, y) of one experiment, computed as on the map (latest run, imputed, MIN_OBSERVED), indexed by
+    persona, for pairing two experiments that share their personas."""
+    d = C.load_responses(latest_only=True)
+    d = d[d.experiment_id == expt_id]
+    xy = map_coords(d[C.VARIABLES].values.astype(float), F.MEANS, F.SDS, F.W,
+                    R=np.loadtxt(ROOT / "out/item_correlations.txt"))
+    out = pd.DataFrame(xy, columns=["x", "y"], index=d.system.map(C._persona).values).dropna()
+    return out[~out.index.duplicated(keep="last")]
+
+
+def paired_diffs(ft_id, parent_id):
+    """Fine-tune minus parent, persona by persona (both asked the same personas in the same language)."""
+    a, b = persona_xy(ft_id), persona_xy(parent_id)
+    return (a - b.reindex(a.index)).dropna()
 
 
 def positions():
@@ -89,10 +108,13 @@ def main():
         ax.plot(*nor, "*", ms=14, color=INK, zorder=2)
         for lang in ("EN", "NB"):
             a, b = P[(parent, lang)], P[(ft, lang)]
+            cone(ax, (a["x"], a["y"]), diffs=paired_diffs(EXPTS[(ft, lang)], EXPTS[(parent, lang)]), color=INK,
+                 alpha=0.10)
             ax.annotate("", xy=(b["x"], b["y"]), xytext=(a["x"], a["y"]),
                         arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.6, mutation_scale=14))
         for model in (ft, parent):
             a, b = P[(model, "EN")], P[(model, "NB")]
+            cone(ax, (a["x"], a["y"]), a=a["pts"], b=b["pts"], color=COL[model], alpha=0.10)
             ax.annotate("", xy=(b["x"], b["y"]), xytext=(a["x"], a["y"]),
                         arrowprops=dict(arrowstyle="-|>", color=COL[model], lw=1.2, ls=":", mutation_scale=12))
             for lang, mk in (("EN", "o"), ("NB", "s")):
@@ -109,7 +131,9 @@ def main():
     axes[0][0].set_ylabel("traditional  ←→  secular")
     fig.suptitle("Norwegian fine-tunes (rust) and their Gemma 3 parents (blue), asked in English (circles) and Norwegian "
                  "(squares).\nBlack arrows: the effect of the Norwegian fine-tuning. Dotted: the effect of asking in "
-                 "Norwegian.", x=0.01, ha="left", fontsize=11, color=INK)
+                 "Norwegian. Shaded cones: 89% confidence region of each shift (fine-tuning: paired by persona;\n"
+                 "language: unpaired, as English and Norwegian use different personas); the cone's opening is the "
+                 "uncertainty in direction.", x=0.01, ha="left", fontsize=11, color=INK)
     fig.tight_layout(); fig.savefig(HERE / "fig_borealis_gemma.png", dpi=170); plt.close(fig)
     print("\n".join(L))
 

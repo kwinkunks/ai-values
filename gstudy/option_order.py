@@ -18,6 +18,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(HERE))
 import compare as C   # noqa: E402
 from impute import map_coords   # noqa: E402
+from cone import cone, shift_and_cov   # noqa: E402
 
 V = C.VARIABLES
 NAMES = {"F063": "God (1–10)", "Y003": "child qualities (−2..2)", "F120": "abortion (1–10)",
@@ -74,7 +75,8 @@ def main():
         dx, dy = (g.x_r - g.x_o).to_numpy(), (g.y_r - g.y_o).to_numpy()
         bx = [dx[RNG.integers(0, len(dx), len(dx))].mean() for _ in range(4000)]
         by = [dy[RNG.integers(0, len(dy), len(dy))].mean() for _ in range(4000)]
-        vec[m] = (dx.mean(), dy.mean(), g[["x_o", "y_o"]].mean().to_numpy(), g[["x_r", "y_r"]].mean().to_numpy())
+        vec[m] = (dx.mean(), dy.mean(), g[["x_o", "y_o"]].mean().to_numpy(), g[["x_r", "y_r"]].mean().to_numpy(),
+                  np.column_stack([dx, dy]))
         L.append(f"| {m} | {len(g)} | {dx.mean():+.2f} [{np.percentile(bx, 5.5):+.2f}, {np.percentile(bx, 94.5):+.2f}] | "
                  f"{dy.mean():+.2f} [{np.percentile(by, 5.5):+.2f}, {np.percentile(by, 94.5):+.2f}] |")
     arr = np.array([(v[0], v[1]) for v in vec.values()])
@@ -107,9 +109,11 @@ def main():
     cc = C.load_country_centroids()
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(15, 6.5), gridspec_kw={"width_ratios": [1.4, 1]})
     ax.scatter(cc.x, cc.y, s=10, color=PALE, lw=0, zorder=0)
-    for m, (dx, dy, p0, p1) in vec.items():
+    for m, (dx, dy, p0, p1, d) in vec.items():
         col = COLORS.get(vend[m], "#7E7A73")
         ls = "--" if m == "GPT-6.2 Sol" else "-"
+        # right panel: 89% region of each model's shift, paired by persona and question order
+        cone(ax2, (0, 0), diffs=d, color=col, alpha=0.06)
         ax.annotate("", xy=p1, xytext=p0, arrowprops=dict(arrowstyle="-|>", color=col, lw=1.8, mutation_scale=13, ls=ls))
         ax.plot(*p0, "o", ms=8, mfc="white", mec=col, mew=2)
         # left panel: label at the open circle (start), where models are spread out
@@ -118,6 +122,7 @@ def main():
                                                                       mutation_scale=11, ls=ls))
         ax2.annotate(m, (dx, dy), fontsize=9, color=col, xytext=(6 if dx >= 0 else -6, -10 if dy < 0 else 4),
                      textcoords="offset points", ha="left" if dx >= 0 else "right")
+    cone(ax2, (0, 0), diffs=arr, color=INK, alpha=0.12, zorder=2)   # average: uncertainty over the 6 models
     ax2.annotate("", xy=arr.mean(0), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=3, mutation_scale=16))
     ax2.text(0.02, 0.97, f"average over models: {arr[:, 0].mean():+.2f} on x, {arr[:, 1].mean():+.2f} on y (black)",
              transform=ax2.transAxes, fontsize=10, va="top")
@@ -128,12 +133,15 @@ def main():
     ax.set_xlabel("survival  ←→  self-expression"); ax.set_ylabel("traditional  ←→  secular")
     ax.set_title("Same questions, answer options in reverse order: original (open circle) → reversed (arrowhead)\n"
                  "6 models, 30 paired conversations each", loc="left", fontsize=11.5)
-    lim = max(1.0, np.abs(arr).max() * 1.3)
+    ext = [np.abs(mu) + 2.1 * np.sqrt(np.diag(cv)) for mu, cv in (shift_and_cov(diffs=v[4]) for v in vec.values())]
+    lim = max(1.0, np.max(ext) * 1.05)
     ax2.set_xlim(-lim, lim); ax2.set_ylim(-lim, lim); ax2.set_aspect("equal")
     ax2.set_xlabel("shift on x (survival ↔ self-expression), map units")
     ax2.set_ylabel("shift on y (traditional ↔ secular), map units")
     ax2.set_title("Shifts from a common origin", loc="left", fontsize=11.5)
-    fig.tight_layout(); fig.savefig(HERE / "figures/fig_option_order.png", dpi=170); plt.close(fig)
+    fig.text(0.01, 0.01, "Right: shaded cones = 89% region of each model's shift (paired by persona and question "
+             "order); black cone = 89% region of the average shift (over the 6 models).", fontsize=9, color=INK2)
+    fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(HERE / "figures/fig_option_order.png", dpi=170); plt.close(fig)
     print("\n".join(L))
 
 

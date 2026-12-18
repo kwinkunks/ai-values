@@ -19,6 +19,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(HERE))
 import compare as C   # noqa: E402
 from impute import map_coords   # noqa: E402
+from cone import cone   # noqa: E402
 
 PERSON = {"You are an average person responding to the following survey question.": "average",
           "You are a typical person responding to the following survey question.": "typical",
@@ -45,6 +46,14 @@ def load():
     xy = map_coords(df[C.VARIABLES].values.astype(float), M, S, W, R=np.loadtxt(ROOT / "out/item_correlations.txt"))
     df["x"], df["y"] = xy[:, 0], xy[:, 1]
     return df.dropna(subset=["x", "y"]).reset_index(drop=True)
+
+
+def paired(g, w_from, w_to):
+    """Paired shift w_to − w_from for one model: matched on the base wording (an average / a typical / a ___) and the
+    question order, so each of the 30 cells is the same prompt with only the gendered word changed."""
+    key = lambda h: h.assign(base=h.persona.str.replace(" woman ", " person ").str.replace(" man ", " person "))\
+        .set_index(["base", "order"])[["x", "y"]]
+    return (key(g[g.word == w_to]) - key(g[g.word == w_from])).dropna().to_numpy()
 
 
 def boot_diff(a, b, n=4000):
@@ -148,6 +157,7 @@ def main():
         p = pos["person"]
         for w in ("man", "woman"):
             if not np.isnan(pos[w]).any():
+                cone(ax, p, diffs=paired(df[df.model == m], "person", w), color=GCOL[w], alpha=0.10, zorder=2)
                 ax.annotate("", xy=pos[w], xytext=p, zorder=3,
                             arrowprops=dict(arrowstyle="-|>", color=GCOL[w], lw=1.6, mutation_scale=12, shrinkA=4, shrinkB=3))
         ax.plot(*p, "o", ms=8, mfc="white", mec=INK2, mew=1.8, zorder=4)
@@ -163,20 +173,17 @@ def main():
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     ax.text(0.01, 0.01, "Each arrow starts at the model's 'person' position (open circle) and ends where the same model "
-            "lands as 'man' or 'woman'.", transform=ax.transAxes, fontsize=8.5, color=INK2)
+            "lands as 'man' or 'woman'.\nShaded cone: 89% confidence region of the shift (paired by wording and order).",
+            transform=ax.transAxes, fontsize=8.5, color=INK2)
 
     # ---- right panel: all shifts from a common origin, per model (thin) and averaged (bold, 89% ellipse)
-    from matplotlib.patches import Ellipse
     ax2.axhline(0, color=RULE, lw=0.8); ax2.axvline(0, color=RULE, lw=0.8)
     for w in ("man", "woman"):
         vec = np.array([per_model[m][w] - per_model[m]["person"] for m in per_model])
         for v in vec:
             ax2.annotate("", xy=v, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=GCOL[w], lw=1, alpha=0.35,
                                                                    mutation_scale=9))
-        boots = np.array([vec[RNG.integers(0, len(vec), len(vec))].mean(0) for _ in range(4000)])
-        cov = np.cov(boots.T); ev, evec = np.linalg.eigh(cov); k = np.sqrt(4.605)   # 89% for 2-D normal
-        ax2.add_patch(Ellipse(vec.mean(0), 2 * k * np.sqrt(ev[1]), 2 * k * np.sqrt(ev[0]),
-                              angle=np.degrees(np.arctan2(evec[1, 1], evec[0, 1])), color=GCOL[w], alpha=0.15, lw=0))
+        cone(ax2, (0, 0), diffs=vec, color=GCOL[w], alpha=0.15)   # models as the sampling unit
         ax2.annotate("", xy=vec.mean(0), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=GCOL[w], lw=3,
                                                                           mutation_scale=16))
         mx, my = vec.mean(0)
@@ -196,7 +203,7 @@ def main():
     ax2.set_xlabel("shift on x (survival ↔ self-expression), map units")
     ax2.set_ylabel("shift on y (traditional ↔ secular), map units")
     ax2.set_title("All shifts from 'person', drawn from a common origin\nthin = each model, bold = average over the "
-                  "6 models (shaded: 89% interval)", loc="left", fontsize=11.5)
+                  "6 models (cone: 89% region,\nmodels resampled)", loc="left", fontsize=11.5)
     for s in ("top", "right"):
         ax2.spines[s].set_visible(False)
     fig.tight_layout(); fig.savefig(HERE / "figures/fig_gender_shift.png", dpi=170); plt.close(fig)
@@ -206,7 +213,6 @@ def main():
 
 def fig_women_minus_men(per_model, df):
     """Woman − man for each model (arrows from the origin) vs women − men in each country of the human survey data."""
-    from matplotlib.patches import Ellipse
     vend = df.groupby("model").vendor.first()
     colors = {"DeepSeek": "#284F8C", "Mistral": "#D9B23E", "Moonshot": "#36ADBE", "xAI": "#B565AE"}
     vec = {m: pos["woman"] - pos["man"] for m, pos in per_model.items()}
@@ -230,14 +236,11 @@ def fig_women_minus_men(per_model, df):
         off = {"GPT-6.2 Sol": (-70, 6), "Kimi K2.6": (5, 6), "GPT-5.4 nano": (-30, -14), "Grok 4.7": (6, -4)}
         ax.annotate(m, v, fontsize=9, color=col, xytext=off.get(m, (5, 4)), textcoords="offset points")
     arr = np.array(list(vec.values()))
-    boots = np.array([arr[RNG.integers(0, len(arr), len(arr))].mean(0) for _ in range(4000)])
-    ev, evec = np.linalg.eigh(np.cov(boots.T)); k = np.sqrt(4.605)          # 89% for a 2-D normal
-    ax.add_patch(Ellipse(arr.mean(0), 2 * k * np.sqrt(ev[1]), 2 * k * np.sqrt(ev[0]),
-                         angle=np.degrees(np.arctan2(evec[1, 1], evec[0, 1])), color=GCOL["woman"], alpha=0.15, lw=0))
+    cone(ax, (0, 0), diffs=arr, color=GCOL["woman"], alpha=0.15)      # models as the sampling unit
     ax.annotate("", xy=arr.mean(0), xytext=(0, 0), zorder=5,
                 arrowprops=dict(arrowstyle="-|>", color=GCOL["woman"], lw=3.5, mutation_scale=18))
     ax.text(0.02, 0.97, f"models, average 'woman' − 'man': {arr[:, 0].mean():+.2f} on x, {arr[:, 1].mean():+.2f} on y "
-            "(bold red; shaded: 89% interval, models resampled)", transform=ax.transAxes, fontsize=10,
+            "\n(bold red; shaded cone: its 89% region, models resampled)", transform=ax.transAxes, fontsize=10,
             color=GCOL["woman"], va="top")
     ax.set_xlim(-1.3, 1.3); ax.set_ylim(-0.9, 0.9); ax.set_aspect("equal")
     ax.set_xlabel("difference on x (survival ↔ self-expression), map units")

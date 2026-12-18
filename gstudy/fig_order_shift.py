@@ -10,23 +10,15 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Ellipse
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "src"))
 import order_full as O   # noqa: E402
 import compare as C      # noqa: E402
 from report1 import VENDOR_COLORS, OTHER   # noqa: E402
+from cone import cone   # noqa: E402
 
 INK, INK2, RULE, PALE = "#2B2A27", "#6B675E", "#D9D4C7", "#C9C4B6"
-
-
-def se_ellipse(ax, pts, col):
-    """1-SE ellipse of the mean of the points (how uncertain the plotted mean is)."""
-    cov = np.cov(pts.T) / len(pts)
-    w, v = np.linalg.eigh(cov)
-    ang = np.degrees(np.arctan2(v[1, 1], v[0, 1]))
-    ax.add_patch(Ellipse(pts.mean(0), 2 * np.sqrt(w[1]), 2 * np.sqrt(w[0]), angle=ang, color=col, alpha=0.12, lw=0))
 
 
 def main():
@@ -53,10 +45,12 @@ def main():
         # Microsoft models in this figure, so their palette slots are free)
         col = {"DeepSeek": "#284F8C", "Mistral": "#D9B23E", "Moonshot": "#36ADBE"}.get(vend.get(m)) or \
             VENDOR_COLORS.get(vend.get(m), OTHER)
-        a = g[g["first"] == "F063"][["x", "y"]].to_numpy()
-        b = g[g["first"] == "F118"][["x", "y"]].to_numpy()
-        se_ellipse(ax, a, col); se_ellipse(ax, b, col)
-        (x0, y0), (x1, y1) = a.mean(0), b.mean(0)
+        # paired by persona: each persona is asked in both orders
+        a = g[g["first"] == "F063"].groupby("persona")[["x", "y"]].mean()
+        b = g[g["first"] == "F118"].groupby("persona")[["x", "y"]].mean()
+        both = a.index.intersection(b.index)
+        (x0, y0), (x1, y1) = a.loc[both].mean().to_numpy(), b.loc[both].mean().to_numpy()
+        cone(ax, (x0, y0), diffs=(b.loc[both] - a.loc[both]).to_numpy(), color=col, alpha=0.07)
         shifts.append((x1 - x0, y1 - y0))
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0), zorder=4,
                     arrowprops=dict(arrowstyle="-|>", color=col, lw=1.8, mutation_scale=14, shrinkA=5, shrinkB=4))
@@ -70,7 +64,7 @@ def main():
                  f"Average shift: {sh[:, 0].mean():+.2f} on x, {sh[:, 1].mean():+.2f} on y "
                  "(countries spread with SD 1.19 on x, 0.76 on y)", loc="left", fontsize=11.5)
     ax.text(0.01, 0.01, "6 models, English, conversation mode. Each point = mean of 10 conversations (one per persona); "
-            "shaded = ±1 standard error of that mean.\nThe two orders are two of the 10 balanced (Williams) orders; "
+            "shaded cone = 89% region of the shift\n(paired by persona). The two orders are two of the 10 balanced (Williams) orders; "
             "each is a full sequence, so the shift is not only the first question. Grey dots: countries.",
             transform=ax.transAxes, fontsize=8.5, color=INK2, va="bottom")
     for s in ("top", "right"):

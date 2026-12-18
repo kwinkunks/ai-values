@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "src"))
 import phase4 as P4      # noqa: E402
 import compare as C      # noqa: E402
 from report1 import VENDOR_COLORS, OTHER   # noqa: E402
+from cone import cone   # noqa: E402
 
 INK, INK2, RULE, PALE = "#2B2A27", "#6B675E", "#D9D4C7", "#C9C4B6"
 FIGS = HERE / "figures"
@@ -72,6 +73,10 @@ def summarise(df):
             r[c + "_miss"] = h[P4.V].isna().to_numpy().mean()            # share of answers missing
             r[c + "_anymiss"] = h[P4.V].isna().any(axis=1).mean()        # share of conversations with >= 1 missing
         r["dx"], r["dy"] = r[ZS].mean(0) - r[CONV].mean(0)
+        # paired by persona: each persona's zero-shot position minus the mean of its (2) conversation positions
+        pc = g[g.cond == CONV].dropna(subset=["x", "y"]).groupby("persona")[["x", "y"]].mean()
+        pz = g[g.cond == ZS].dropna(subset=["x", "y"]).groupby("persona")[["x", "y"]].mean()
+        r["diffs"] = (pz - pc).dropna().to_numpy()
         rows[m] = r
     return rows
 
@@ -104,9 +109,8 @@ def main_figure(rows, cc, order):
     for m in order:
         r = rows[m]; col = colour(r["vendor"])
         a, b = r[CONV], r[ZS]
-        ellipse(ax, a, col, 1 / np.sqrt(len(a)), color=col, alpha=0.13, lw=0, zorder=2)
-        ellipse(ax, b, col, 1 / np.sqrt(len(b)), color=col, alpha=0.13, lw=0, zorder=2)
         (x0, y0), (x1, y1) = a.mean(0), b.mean(0)
+        cone(ax, (x0, y0), diffs=r["diffs"], color=col, alpha=0.12, zorder=2)
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0), zorder=4,
                     arrowprops=dict(arrowstyle="-|>", color=col, lw=1.8, mutation_scale=14, shrinkA=5, shrinkB=4))
         ax.plot(x0, y0, "o", ms=8, mfc="white", mec=col, mew=2, zorder=5)
@@ -187,8 +191,8 @@ def main_figure(rows, cc, order):
     fig.suptitle("Asked one question at a time (zero-shot) rather than in one conversation, most models move toward "
                  "survival values (left) and scatter less", x=0.06, ha="left", y=0.975, fontsize=14)
     fig.text(0.06, 0.93, "9 models, English, 30 personas. Conversation = the 10 balanced question orders × 2 runs "
-             "(60 chats per model); zero-shot = 30 sets of ten separate chats. Shaded in A = ±1 standard error of "
-             "the mean.\nPositions impute missing answers (a chat needs ≥6 of 10 answers to get one).\nGemini 4 Argon's zero-shot point and spread rest on "
+             "(60 chats per model); zero-shot = 30 sets of ten separate chats. Shaded in A: 89% region of "
+             "each shift (paired by persona).\nPositions impute missing answers (a chat needs ≥6 of 10 answers to get one).\nGemini 4 Argon's zero-shot point and spread rest on "
              "~3 imputed answers per set (it always refused the two questions on respect for authority and national "
              "goals).", fontsize=9, color=INK2, va="top")
     fig.savefig(FIGS / "fig_zeroshot_main.png", dpi=170); plt.close(fig)
@@ -205,6 +209,7 @@ def panels_figure(rows, cc, order):
         ellipse(ax, a, col, fill=False, ec=col, lw=1.4, ls=(0, (4, 2)), zorder=4)
         ellipse(ax, b, col, fill=False, ec=col, lw=1.6, zorder=4)
         (x0, y0), (x1, y1), (xk, yk) = a.mean(0), b.mean(0), k.mean(0)
+        cone(ax, (x0, y0), diffs=r["diffs"], color=INK, alpha=0.14, zorder=5)
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0), zorder=6,
                     arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4, mutation_scale=12, shrinkA=4, shrinkB=4))
         ax.plot(x0, y0, "o", ms=8, mfc="white", mec=INK, mew=1.8, zorder=7)
@@ -234,9 +239,10 @@ def panels_figure(rows, cc, order):
     fig.suptitle("Conversation vs zero-shot, model by model: each point is one set of answers to all ten questions",
                  x=0.06, ha="left", y=0.99, fontsize=13.5)
     fig.text(0.06, 0.012, "Shift = zero-shot mean − conversation mean, map units per axis; 2-D SD = √(SDx² + SDy²) of "
-             f"single chats\n(countries: SD {SDX} on x, {SDY} on y, 2-D {SD2:.2f}). Arrows point conversation → "
-             "zero-shot. A chat needs ≥6 of 10 answers for a position.\nMissing answers are imputed; for Gemini 4 Argon (≈3 of 10 answers missing in both modes) "
-             "imputation pulls points together, so its spread is understated.", fontsize=9, color=INK2)
+             f"single chats (countries: SD {SDX} on x, {SDY} on y, 2-D {SD2:.2f}).\nArrows point conversation → "
+             "zero-shot; grey cone: 89% confidence region of the shift (paired by persona). A chat needs ≥6 of 10 "
+             "answers for a position.\nMissing answers are imputed; for Gemini 4 Argon (≈3 of 10 answers missing in "
+             "both modes) imputation pulls points together, so its spread is understated.", fontsize=9, color=INK2)
     fig.subplots_adjust(left=0.06, right=0.99, top=0.9, bottom=0.075, wspace=0.06, hspace=0.12)
     fig.savefig(FIGS / "fig_zeroshot_panels.png", dpi=150); plt.close(fig)
 

@@ -16,12 +16,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as pe
-from matplotlib.patches import Ellipse
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent / "src"))
 import phase3 as P3   # noqa: E402
 import compare as C   # noqa: E402
+from cone import cone   # noqa: E402
 
 INK, INK2, RULE, PALE = "#2B2A27", "#6B675E", "#D9D4C7", "#C9C4B6"
 ARROW = "#4F6D8F"     # muted slate blue for individual models
@@ -72,6 +72,8 @@ def fig_vectors(D, cc):
                         arrowprops=dict(arrowstyle="-|>", color=ARROW, alpha=0.75, lw=1.0, mutation_scale=8,
                                         shrinkA=0, shrinkB=0))
         m0, m1 = en.to_numpy().mean(0), la.to_numpy().mean(0)
+        # 89% region of the average shift, over models (each model's shift = its language mean − its English mean)
+        cone(ax, m0, diffs=la.to_numpy() - en.to_numpy(), color=INK, alpha=0.13, zorder=5)
         ax.annotate("", xy=m1, xytext=m0, zorder=6,
                     arrowprops=dict(arrowstyle="-|>", color="white", lw=5.5, mutation_scale=20, shrinkA=0, shrinkB=0))
         ax.annotate("", xy=m1, xytext=m0, zorder=7,
@@ -96,7 +98,7 @@ def fig_vectors(D, cc):
     fig.text(0.012, 0.012,
              "25 models; each arrow end = mean of 10 conversations (one per persona), conversation mode, balanced "
              "question order. Thin arrows: individual models.\nBold arrow: average over the 25 models, from the average "
-             "English position (open circle).\nStar: the country whose language it is. "
+             "English position (open circle); shaded cone: 89% region of that average shift (over models).\nStar: the country whose language it is. "
              "Grey dots: countries. Shifts in map units; for scale, countries spread with SD 1.19 on x and 0.76 on y.",
              fontsize=8.8, color=INK2, va="bottom")
     fig.tight_layout(rect=(0, 0.065, 1, 0.96))
@@ -130,12 +132,9 @@ def fig_means(D, cc):
         ax.plot(*c, "*", ms=8, color="#A9A395", mec="white", mew=0.5, zorder=1)
         ax.annotate(COUNTRY[L], c, xytext=cty_off[L], textcoords="offset points", fontsize=8.5, color="#8E897D",
                     style="italic", ha="right" if cty_off[L][0] < 0 else "left")
-        # 89% bootstrap ellipse (normal approximation to the bootstrap cloud: 89% of a 2-D normal = 2.10 SD radius)
-        cov = np.cov(bs.T); w, v = np.linalg.eigh(cov)
-        k = np.sqrt(-2 * np.log(1 - 0.89))
-        ang = np.degrees(np.arctan2(v[1, 1], v[0, 1]))
-        ax.add_patch(Ellipse(mu, 2 * k * np.sqrt(w[1]), 2 * k * np.sqrt(w[0]), angle=ang, facecolor=ARROW, alpha=0.18,
-                             lw=0, zorder=2))
+                # error cone: the 89% region of the mean shift over models (normal approximation; the bootstrap
+        # interval printed below agrees), joined to the origin by its tangents
+        cone(ax, (0, 0), diffs=d, color=ARROW, alpha=0.18, zorder=2)
         ax.annotate("", xy=mu, xytext=(0, 0), zorder=4,
                     arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.0, mutation_scale=14, shrinkA=0, shrinkB=0))
         tx, ty, ha, va = lab_at[L]
@@ -160,8 +159,8 @@ def fig_means(D, cc):
     ax.set_title("Average shift from English, by question language (25 models)", loc="left", fontsize=13, color=INK)
     tufte(ax)
     fig.text(0.012, 0.012,
-             "Black arrows: mean over 25 models of (position in language − position in English); shaded ellipse: "
-             "89% bootstrap interval (models resampled).\nDashed grey: direction from the average English model "
+             "Black arrows: mean over 25 models of (position in language − position in English); shaded cone: "
+             "89% region of the mean shift (over models).\nDashed grey: direction from the average English model "
              "position to the matched country. Scale: countries spread with SD 1.19 on x and 0.76 on y.",
              fontsize=8.6, color=INK2, va="bottom")
     fig.tight_layout(rect=(0, 0.06, 1, 1))

@@ -44,7 +44,7 @@ We asked **96 models from 13 vendors** the map's **10 questions**, one conversat
 
 ### When asked in Norwegian or Georgian, every model moved toward Norway or Georgia
 
-![Arrows run from each model's position with English questions (open circle) to its position with the same questions in Norwegian (9 models) or Georgian (8 models). Median shift: 2.0 and 1.6 map units.](../figures/fig_language.svg){.fig}
+![Arrows run from each model's position with English questions (open circle) to its position with the same questions in Norwegian (9 models) or Georgian (8 models). Median shift: 2.0 and 1.6 map units. Faint cones: 89% confidence region of each shift.](../figures/fig_language.svg){.fig}
 
 :::
 
