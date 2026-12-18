@@ -70,8 +70,8 @@ def fig_map():
                 ("Nigeria", -0.1, -0.1, "right"), ("Pakistan", -0.1, 0.12, "right"),
                 ("Brazil", 0.0, -0.17, "center")]
     lab = cc["country"].isin([n for n, *_ in labelled] + ["Germany"])
-    fig, ax = plt.subplots(figsize=(10, 4.8))
-    map_axes(ax)
+    fig, ax = plt.subplots(figsize=(10, 5.4))
+    map_axes(ax, xlim=(-2.3, 4.3), ylim=(-2.2, 2.8))   # countries and models stop below 2; keep the aspect near 1
     ax.scatter(cc.x[~lab], cc.y[~lab], s=34, color=PALE, lw=0, zorder=1)
     ax.scatter(cc.x[lab], cc.y[lab], s=40, facecolor=CREAM, edgecolor=INK, lw=1.2, zorder=5)
     for name, dx, dy, ha in labelled:
@@ -98,16 +98,16 @@ def fig_map():
         (x, y), col = pos[m]
         ax.annotate(m, (x, y), xytext=(tx, ty), fontsize=12, color=col, ha=ha, va="center", zorder=6,
                     arrowprops=dict(arrowstyle="-", color=col, lw=0.7, alpha=0.7, shrinkA=2, shrinkB=4))
-    ky, step = 4.0, 0.28
+    ky, step, cols = 2.65, 0.27, (-2.15, -1.2, -0.25)   # key: three columns of four, top left
     keys = [(v, dict(s=50, color=vcolor(v), edgecolor=CREAM, lw=0.8)) for v in F.VENDOR_COLORS if v != "Microsoft"]
     keys += [("Microsoft", dict(s=50, color=vcolor("Microsoft"), edgecolor=CREAM, lw=0.8)),
              ("other", dict(s=50, color=vcolor("other"), edgecolor=CREAM, lw=0.8)),
              (f">{UNSCORED:.0%} unscored", dict(s=50, facecolor=CREAM, edgecolor=INK2, lw=1.4)),
              ("country", dict(s=34, color=PALE, lw=0))]
     for i, (k, kw) in enumerate(keys):
-        y = ky - step * i
-        ax.scatter(-2.4, y, **kw)
-        ax.text(-2.25, y, k, va="center", fontsize=12, color=INK2)
+        x, y = cols[i // 4], ky - step * (i % 4)
+        ax.scatter(x, y, **kw)
+        ax.text(x + 0.13, y, k, va="center", fontsize=12, color=INK2)
     fig.subplots_adjust(left=0.07, right=0.99, top=0.99, bottom=0.12)
     fig.savefig(HERE / "v2_map.svg"); plt.close(fig)
 
