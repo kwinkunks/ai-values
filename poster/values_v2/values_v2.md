@@ -36,13 +36,13 @@ We asked **28 recent models from 13 vendors** the map's **10 questions**, one co
 
 ![Countries (grey; labelled ones circled) and each model's position (by vendor): posterior median over the balanced survey; shaded, ±1 posterior SD. Open: more than 10% of answers unscored. For 26 of 28 models the nearest country is European; the average model lands nearest Germany.](../figures/v2_map.svg){.fig}
 
-### Models answer differently every time; 6 of 28 vary more than Norwegians do
+### Models answer differently every time; 6 of 28 vary more than Norwegians
 
 ![Every Norwegian respondent, and every conversation with GPT-6.3 Astra, a model with typical spread (open circles: means).](../figures/v2_spread.svg){.fig}
 
-### Asked in another language, models move, but not always toward that country
+### Asked in another language, models move — but not always toward that country
 
-![Arrows run from each model's position with English questions (open circle) to its position with the same questions in another language, with native-language personas; star: that country. 8–9 models per language, coloured as on the map. Faint cones: 89% region of each shift.](../figures/v2_language.svg){.fig}
+![Arrows run from each model's position with English questions (open circle) to its position with the same questions in another language, with native-language personas; star: that country. 9 models per language, coloured as on the map. Faint cones: 89% region of each shift.](../figures/v2_language.svg){.fig}
 
 :::
 
