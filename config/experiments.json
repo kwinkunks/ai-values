@@ -11454,7 +11454,8 @@
     "order_seed": 20261217,
     "option_order": "normal",
     "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). AI Sweden's Llama-3-8B (Llama 3 8B continued on Nordic text) + instruct tuning; comparison: 2837.",
-    "issues": "Weak instruction following: answers like 'En' for a letter option, or a number with a comment ('3 (skalräkning)', '2 - ganska stolt'), many unscorable (59/140 answers at 14 interviews)."
+    "issues": "Weak instruction following: answers like 'En' for a letter option, or a number with a comment ('3 (skalräkning)', '2 - ganska stolt'), many unscorable (59/140 answers at 14 interviews).",
+    "exclude": "With the normal conversation history (failed re-asks kept), AI Sweden Llama 3 8B derails into rambling and stories as its own replies accumulate: 101 of 300 answers unscored. Superseded by 2838, the same run with clean_history (2% unscored)."
   },
   "2837": {
     "provider": "Ollama",
@@ -11469,7 +11470,8 @@
     "question_order": "williams-random",
     "order_seed": 20261217,
     "option_order": "normal",
-    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Meta's Llama 3 8B Instruct; comparison for 2836."
+    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Meta's Llama 3 8B Instruct; comparison for 2836.",
+    "exclude": "Superseded by 2839, the same run with clean_history, so that the Swedish pair is compared under one protocol."
   },
   "2838": {
     "provider": "Ollama",
