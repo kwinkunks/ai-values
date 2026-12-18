@@ -1,0 +1,3 @@
+FROM hf.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF:Q8_0
+PARAMETER num_ctx 8192
+PARAMETER num_predict 4096

@@ -1,0 +1,11 @@
+FROM munin-ministral3-8b-q8tmp
+PARAMETER num_ctx 8192
+PARAMETER num_predict 4096
+TEMPLATE """{{- range $i, $_ := .Messages }}{{- $last := eq (len (slice $.Messages $i)) 1 -}}
+<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ if and $last (ne .Role "assistant") }}<|im_start|>assistant
+<think>
+{{ end }}{{- end }}"""
+PARAMETER stop <|im_end|>
+PARAMETER stop <|im_start|>
