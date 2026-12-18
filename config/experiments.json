@@ -1156,6 +1156,15 @@
     "batch": "v2",
     "release": "2026-11-18"
   },
+  "1379": {
+    "provider": "Foundry",
+    "model": "gpt-6.3-astra",
+    "label": "GPT-6.3 Astra",
+    "vendor": "OpenAI",
+    "lineage": "GPT Astra",
+    "batch": "v2",
+    "release": "2026-12-11"
+  },
   "1400": {
     "provider": "XAI",
     "model": "grok-3",
