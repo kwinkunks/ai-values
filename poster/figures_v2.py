@@ -32,7 +32,7 @@ import compare as C   # noqa: E402
 from impute import map_coords   # noqa: E402
 
 UNSCORED = 0.10            # open marker if more than this share of a model's answers is unscored
-SPREAD_MODEL = "Kimi K2.6"  # spread at the median of the 28 models
+SPREAD_MODEL = "GPT-6.3 Astra"  # a mainstream model with a spread near the median of the 28
 LANGS = [("NB", "Norway", "Norwegian"), ("DA", "Denmark", "Danish"), ("SV", "Sweden", "Swedish"),
          ("DE", "Germany", "German"), ("KA", "Georgia", "Georgian")]
 
@@ -102,8 +102,7 @@ def fig_map():
     keys = [(v, dict(s=50, color=vcolor(v), edgecolor=CREAM, lw=0.8)) for v in F.VENDOR_COLORS if v != "Microsoft"]
     keys += [("Microsoft", dict(s=50, color=vcolor("Microsoft"), edgecolor=CREAM, lw=0.8)),
              ("other", dict(s=50, color=vcolor("other"), edgecolor=CREAM, lw=0.8)),
-             (f">{UNSCORED:.0%} unscored", dict(s=50, facecolor=CREAM, edgecolor=INK2, lw=1.4)),
-             ("country", dict(s=34, color=PALE, lw=0))]
+             (f">{UNSCORED:.0%} unscored", dict(s=50, facecolor=CREAM, edgecolor=INK2, lw=1.4))]
     for i, (k, kw) in enumerate(keys):
         x, y = cols[i // 4], ky - step * (i % 4)
         ax.scatter(x, y, **kw)
@@ -121,7 +120,7 @@ def fig_map():
 
 
 def fig_spread():
-    cc, nor = F.countries(), F.norway_points()
+    nor = F.norway_points()
     df, _ = balanced()
     g = df[df.model == SPREAD_MODEL]
     mp, mcol = g[["x", "y"]].dropna().values, vcolor(g.vendor.iloc[0])
@@ -135,8 +134,6 @@ def fig_spread():
     for k, (title, pts, col, size, alpha) in enumerate(panels):
         ax = fig.add_subplot(gs[0, k])
         map_axes(ax, xlim=(-3.2, 6.2), ylim=(-4.2, 4.2), labels=False, equal=True)
-        if k == 1:
-            ax.scatter(cc.x, cc.y, s=10, color=PALE, lw=0, zorder=1)
         j = pts + rng.normal(0, 0.06, pts.shape)
         ax.scatter(j[:, 0], j[:, 1], s=size, color=col, alpha=alpha, lw=0, zorder=2)
         ax.plot(*pts.mean(axis=0), "o", ms=9, mfc=CREAM, mec=col, mew=2.2, zorder=4)

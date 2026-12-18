@@ -38,7 +38,7 @@ We asked **28 recent models from 13 vendors** the map's **10 questions**, one co
 
 ### Models answer differently every time; 6 of 28 vary more than Norwegians do
 
-![Every Norwegian respondent, and every conversation with Kimi K2.6, a typical model (open circles: means).](../figures/v2_spread.svg){.fig}
+![Every Norwegian respondent, and every conversation with GPT-6.3 Astra, a model with typical spread (open circles: means).](../figures/v2_spread.svg){.fig}
 
 ### Asked in another language, models move, but not always toward that country
 
