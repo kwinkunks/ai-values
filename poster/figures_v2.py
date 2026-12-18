@@ -156,7 +156,7 @@ def fig_language():
     fig, axs = plt.subplots(1, len(LANGS), figsize=(10, 2.9), sharey=True)
     stats = {}
     for ax, (lang, country, name) in zip(axs, LANGS):
-        map_axes(ax, xlim=(-1.6, 4.0), ylim=(-1.6, 2.6), labels=False)
+        map_axes(ax, xlim=(-1.6, 4.8), ylim=(-1.6, 2.6), labels=False)
         ax.plot(*F.CENTRE, marker="+", ms=8, mew=1.2, color=INK, zorder=5)
         ax.scatter(cc.x, cc.y, s=8, color=PALE, lw=0, zorder=1)
         c = cc[cc.country == country].iloc[0]
@@ -171,7 +171,7 @@ def fig_language():
             t, h = a.mean(axis=0), b.mean(axis=0)
             # 89% region of the shift; unpaired, since each language has its own (native-language) personas
             cone(ax, t, a=a, b=b, color=col, alpha=0.07, edge=False, zorder=2)
-            ax.annotate("", xy=h, xytext=t, zorder=4,
+            ax.annotate("", xy=h, xytext=t, zorder=4, annotation_clip=False,
                         arrowprops=dict(arrowstyle="-|>", color=col, lw=1.3, alpha=0.85, mutation_scale=10,
                                         shrinkA=3, shrinkB=1))
             ax.plot(*t, "o", ms=4.5, mfc=CREAM, mec=col, mew=1.3, zorder=5)
