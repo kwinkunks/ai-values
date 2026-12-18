@@ -69,7 +69,7 @@ def fig_map():
                 ("United States", -0.1, -0.05, "right"), ("Georgia", -0.1, 0.0, "right"),
                 ("Nigeria", -0.1, -0.1, "right"), ("Pakistan", -0.1, 0.12, "right"),
                 ("Brazil", 0.0, -0.17, "center")]
-    lab = cc["country"].isin([n for n, *_ in labelled] + ["Germany"])
+    lab = cc["country"].isin([n for n, *_ in labelled])
     fig, ax = plt.subplots(figsize=(10, 5.4))
     map_axes(ax, xlim=(-2.3, 4.3), ylim=(-2.2, 2.8))   # countries and models stop below 2; keep the aspect near 1
     ax.scatter(cc.x[~lab], cc.y[~lab], s=34, color=PALE, lw=0, zorder=1)
@@ -91,7 +91,7 @@ def fig_map():
                    lw=1.4 if open_ else 0.8, zorder=4)
     # label position in data coordinates, with a leader line, clear of the cluster
     names = {"Claude Fable 5.2": (0.25, 0.42, "right"), "MiniMax M3": (0.25, 0.85, "right"),
-             "Claude Opus 5.5": (0.95, -0.85, "right"), "Claude Haiku 5.5": (2.1, -0.85, "left"),
+             "Claude Opus 5.5": (0.95, -0.85, "right"), "Claude Haiku 5.5": (1.5, -0.85, "left"),
              "DeepSeek 4 Flash 2": (2.1, -0.5, "left"), "Grok 4.7": (1.4, 2.05, "center"),
              "Gemma 4": (3.45, 1.75, "left"), "GPT-6.3 Astra": (3.6, 1.0, "left")}
     for m, (tx, ty, ha) in names.items():
