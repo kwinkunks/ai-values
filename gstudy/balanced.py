@@ -55,6 +55,28 @@ def load(min_personas=30):
     return df.reset_index(drop=True), dropped
 
 
+def load_language(min_personas=30):
+    """The balanced language study, one row per interview, columns base (model), lang, vendor, x, y: the
+    language-study models in English (from the balanced survey, half of it with the options reversed) and in each
+    language of study 'balanced-lang' (native-language personas, options as printed). Same shape as phase3.load()."""
+    exp = json.loads((ROOT / "config/experiments.json").read_text())
+    ids = {int(k): v for k, v in exp.items() if v.get("study") == "balanced-lang"}
+    W, M, S = (np.loadtxt(ROOT / "out" / f) for f in ("weights.txt", "column_means.txt", "column_sds.txt"))
+    df = pd.read_csv(ROOT / "out/responses.csv", low_memory=False)
+    df = df[df.experiment_id.isin(ids)].copy()
+    n = df.groupby("experiment_id").size()
+    df = df[df.experiment_id.isin(n[n >= min_personas].index)]
+    xy = map_coords(df[C.VARIABLES].values.astype(float), M, S, W, R=np.loadtxt(ROOT / "out/item_correlations.txt"))
+    df["x"], df["y"] = xy[:, 0], xy[:, 1]
+    df["base"] = df.experiment_id.map(lambda k: ids[k]["label"].rsplit(" (", 1)[0])
+    df["lang"] = df.experiment_id.map(lambda k: ids[k]["language"])
+    df["vendor"] = df.experiment_id.map(lambda k: ids[k]["vendor"])
+    en, _ = load(min_personas)
+    en = en[en.model.isin(set(df.base))].assign(base=lambda d: d.model, lang="EN")
+    cols = ["base", "lang", "vendor", "x", "y"]
+    return pd.concat([en[cols], df[cols]], ignore_index=True)
+
+
 def fit(df, col, seed=1, draws=2000, tune=1500):
     import pymc as pm, pytensor.tensor as pt, nutpie
     d = df.dropna(subset=[col])

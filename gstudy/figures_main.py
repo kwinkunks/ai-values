@@ -3,6 +3,8 @@ standard-order runs.
 
     uv run --group gstudy python gstudy/figures_main.py
         -> gstudy/figures/fig_language_panels.png   same models, different language, vs the people who answered in it
+                                                    (balanced language study: 9 models x 5 languages + English, 30
+                                                    interviews each; with --phase3, the Phase 3 matrix, to *_phase3.png)
            gstudy/figures/fig_rank_stability.png    do models keep their places across conditions?
            gstudy/figures/fig_consistency_lean.png  how noisy vs how atypical each model is
 
@@ -84,11 +86,13 @@ def density(ax, pts, color="#B9B2A3"):
     ax.contourf(gx, gy, z, levels=levels, colors=[color + "55", color + "AA"], zorder=1)
 
 
-def fig_language_panels(df, mean, resp, cc):
+def fig_language_panels(df, mean, resp, cc, langs=LANGS, note=None, suffix=""):
     models = sorted(df.base.unique())
     vend = df.groupby("base").vendor.first()
     fig, axs = plt.subplots(2, 4, figsize=(16, 8.4), sharex=True, sharey=True)
-    for ax, lg in zip(axs.flat, LANGS):
+    for ax in axs.flat[len(langs) + 1:]:
+        ax.axis("off")
+    for ax, lg in zip(axs.flat, langs):
         ax.scatter(cc.x, cc.y, s=6, color=PALE, lw=0, zorder=0)
         density(ax, resp[resp.lang == lg][["x", "y"]].to_numpy())
         for name in POP[lg]:
@@ -109,24 +113,27 @@ def fig_language_panels(df, mean, resp, cc):
                 fontsize=8.5, color=INK2, va="bottom")
         ax.set_xlim(-3, 5.5); ax.set_ylim(-3.2, 3.6)
         tufte(ax)
-    key = axs.flat[-1]
+    key = axs.flat[len(langs)]
     key.axis("off")
     present = [v for v in VENDOR_COLORS if v in set(vend.values)] + ["other"]
     for i, v in enumerate(present):
         key.plot(0.05, 0.92 - 0.09 * i, "o", ms=7, color=VENDOR_COLORS.get(v, OTHER), transform=key.transAxes)
         key.text(0.12, 0.92 - 0.09 * i, v, va="center", transform=key.transAxes, fontsize=11)
-    key.text(0.05, 0.02, "Dots: each model's mean position when asked\nin that language (25 models; balanced question\n"
+    key.text(0.05, 0.02, note or ("Dots: each model's mean position when asked\nin that language (25 models; balanced question\n"
              "order; 10 personas). Thin lines run from the\nmodel's English position. Stars: country\naverages "
-             "(the five English-speaking\ncountries overlap).", transform=key.transAxes, fontsize=9.5, color=INK2,
+             "(the five English-speaking\ncountries overlap)."), transform=key.transAxes, fontsize=9.5, color=INK2,
              va="bottom")
-    for ax in axs[1]:
+    for ax in axs[1][:len(langs) - 4]:
         ax.set_xlabel("survival ↔ self-expression")
+    for ax in axs[0][max(0, len(langs) - 4):]:   # nothing drawn below: the x axis goes on this panel
+        ax.set_xlabel("survival ↔ self-expression")
+        ax.xaxis.set_tick_params(labelbottom=True)
     for ax in axs[:, 0]:
         ax.set_ylabel("traditional ↔ secular")
     fig.suptitle("Same models, different languages: where models land, against the people who answered in that "
                  "language", x=0.01, ha="left", fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.96))
-    fig.savefig(FIGS / "fig_language_panels.png", dpi=170); plt.close(fig)
+    fig.savefig(FIGS / f"fig_language_panels{suffix}.png", dpi=170); plt.close(fig)
 
 
 def fig_rank_stability(df, mean):
@@ -218,7 +225,17 @@ def main():
     resp = respondents()
     cc = C.load_country_centroids().set_index("country")
     df, mean = matrix_means()
-    fig_language_panels(df, mean, resp, cc)
+    if "--phase3" in sys.argv:
+        fig_language_panels(df, mean, resp, cc, suffix="_phase3")
+    else:
+        import balanced as B
+        bl = B.load_language()
+        fig_language_panels(bl, bl.groupby(["base", "lang"])[["x", "y"]].mean(), resp, cc,
+                            langs=["EN", "NB", "DA", "SV", "DE", "KA"],
+                            note="Dots: each model's mean position when asked\nin that language (9 models; 30 interviews"
+                                 "\neach: 30 personas, 10 question orders x 3;\nEnglish from the balanced survey). Thin "
+                                 "lines\nrun from the model's English position.\nStars: country averages (the "
+                                 "English-\nspeaking countries overlap).")
     rk = fig_rank_stability(df, mean)
     for col, (ranks, rc) in rk.items():
         print(col, "neighbour rank correlations:", [round(r, 2) for r in rc])
