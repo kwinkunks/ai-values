@@ -6,19 +6,19 @@
 
 | Source | x | y |
 |---|---|---|
-| model | 0.53 [0.29, 1.02] | 0.28 [0.08, 0.66] |
-| question order (all models alike) | 0.19 [0.05, 0.36] | 0.22 [0.10, 0.41] |
-| persona (all models alike) | 0.65 [0.44, 1.04] | 0.34 [0.20, 0.57] |
-| persona × order | 0.09 [0.01, 0.17] | 0.05 [0.00, 0.12] |
-| model × order | 0.35 [0.28, 0.44] | 0.35 [0.28, 0.43] |
-| model × persona | 0.46 [0.38, 0.57] | 0.39 [0.31, 0.49] |
-| model × persona × order | 0.34 [0.29, 0.40] | 0.32 [0.28, 0.36] |
-| replicate batch (per model) | 0.05 [0.01, 0.15] | 0.06 [0.01, 0.18] |
-| pure repeat (typical model) | 0.74 [0.70, 0.77] | 0.69 [0.66, 0.73] |
-| (three-way + pure repeat combined: the old residual) | 0.81 [0.78, 0.85] | 0.76 [0.73, 0.80] |
+| model | 0.53 [0.29, 1.02] | 0.24 [0.06, 0.57] |
+| question order (all models alike) | 0.17 [0.04, 0.34] | 0.23 [0.11, 0.41] |
+| persona (all models alike) | 0.64 [0.42, 1.01] | 0.34 [0.21, 0.57] |
+| persona × order | 0.10 [0.02, 0.17] | 0.05 [0.01, 0.11] |
+| model × order | 0.35 [0.28, 0.43] | 0.32 [0.26, 0.41] |
+| model × persona | 0.46 [0.38, 0.56] | 0.36 [0.29, 0.46] |
+| model × persona × order | 0.34 [0.28, 0.39] | 0.30 [0.26, 0.35] |
+| replicate batch (per model) | 0.05 [0.01, 0.13] | 0.07 [0.01, 0.19] |
+| pure repeat (typical model) | 0.73 [0.70, 0.77] | 0.67 [0.64, 0.71] |
+| (three-way + pure repeat combined: the old residual) | 0.81 [0.78, 0.84] | 0.74 [0.71, 0.77] |
 
-x: share of the old residual variance that is the three-way effect: 0.18 [0.13, 0.23]; P(three-way > pure repeat) = 0.00.
-y: share of the old residual variance that is the three-way effect: 0.17 [0.13, 0.22]; P(three-way > pure repeat) = 0.00.
+x: share of the old residual variance that is the three-way effect: 0.17 [0.12, 0.23]; P(three-way > pure repeat) = 0.00.
+y: share of the old residual variance that is the three-way effect: 0.17 [0.13, 0.21]; P(three-way > pure repeat) = 0.00.
 
 ## Pure repeat noise per model, directly
 
@@ -26,25 +26,25 @@ For each model × persona × order cell asked twice: the difference between the 
 
 | Model | cells | direct repeat SD (x, y) | this fit: pure repeat (x, y) | order_full residual (x, y) |
 |---|---|---|---|---|
-| DeepSeek 4.1 Flash | 100 | (0.98, 0.91) | (1.07, 1.03) | (1.12, 1.10) |
-| GPT-5.4 nano | 100 | (0.77, 0.67) | (0.69, 0.62) | (0.74, 0.65) |
-| GPT-6.2 Sol | 100 | (0.41, 0.55) | (0.40, 0.55) | (0.52, 0.60) |
-| Grok 4.7 | 98 | (0.93, 0.84) | (0.88, 0.85) | (0.84, 0.90) |
-| Kimi K2.6 | 100 | (0.69, 0.60) | (0.69, 0.57) | (0.73, 0.62) |
-| Mistral M 3.5 | 100 | (0.40, 0.25) | (0.46, 0.26) | (0.70, 0.43) |
+| DeepSeek 4.1 Flash | 100 | (0.97, 0.88) | (1.05, 1.00) | (1.10, 1.06) |
+| GPT-5.4 nano | 100 | (0.77, 0.66) | (0.69, 0.61) | (0.73, 0.65) |
+| GPT-6.2 Sol | 100 | (0.42, 0.54) | (0.41, 0.55) | (0.52, 0.60) |
+| Grok 4.7 | 98 | (0.92, 0.82) | (0.88, 0.82) | (0.85, 0.85) |
+| Kimi K2.6 | 100 | (0.69, 0.57) | (0.69, 0.55) | (0.75, 0.60) |
+| Mistral M 3.5 | 100 | (0.40, 0.25) | (0.46, 0.25) | (0.70, 0.42) |
 
-Batch shift (replicate − original, mean over cells), per model: DeepSeek 4.1 Flash (-0.01, +0.08); GPT-5.4 nano (-0.07, -0.02); GPT-6.2 Sol (+0.14, +0.11); Grok 4.7 (-0.19, -0.34); Kimi K2.6 (-0.00, +0.10); Mistral M 3.5 (-0.00, +0.02).
+Batch shift (replicate − original, mean over cells), per model: DeepSeek 4.1 Flash (-0.02, +0.09); GPT-5.4 nano (-0.06, -0.03); GPT-6.2 Sol (+0.13, +0.12); Grok 4.7 (-0.17, -0.33); Kimi K2.6 (-0.01, +0.11); Mistral M 3.5 (-0.00, +0.02).
 
 ## D-study: comparing models (relative G)
 
-Error = model × order / n_o + model × persona / n_p + (three-way + pure repeat / n_r) / (n_o n_p).
+Error = model × order / n_o + model × persona / n_p + three-way / (n_o n_p) + replicate batch / n_r + pure repeat / (n_o n_p n_r). Repeats are separate batches: a batch's shift is shared by all of a model's interviews in it, so it averages over batches only, not over orders or personas.
 
 | Orders | personas | repeats | x: G | y: G | conversations per model |
 |---|---|---|---|---|---|
-| 1 | 10 | 1 | 0.57 [0.27, 0.84] | 0.28 [0.03, 0.70] | 10 |
-| 1 | 10 | 3 | 0.62 [0.31, 0.86] | 0.32 [0.03, 0.74] | 30 |
-| 10 | 1 | 1 | 0.49 [0.21, 0.79] | 0.26 [0.02, 0.66] | 10 |
-| 10 | 1 | 3 | 0.53 [0.24, 0.81] | 0.29 [0.03, 0.70] | 30 |
-| 10 | 3 | 1 | 0.73 [0.43, 0.91] | 0.48 [0.06, 0.84] | 30 |
-| 10 | 10 | 1 | 0.88 [0.66, 0.96] | 0.70 [0.14, 0.93] | 100 |
-| 10 | 10 | 2 | 0.88 [0.68, 0.97] | 0.71 [0.15, 0.94] | 200 |
+| 1 | 10 | 1 | 0.57 [0.28, 0.84] | 0.23 [0.01, 0.64] | 10 |
+| 1 | 10 | 3 | 0.62 [0.32, 0.86] | 0.28 [0.02, 0.69] | 30 |
+| 10 | 1 | 1 | 0.49 [0.22, 0.78] | 0.21 [0.01, 0.62] | 10 |
+| 10 | 1 | 3 | 0.52 [0.24, 0.81] | 0.25 [0.02, 0.67] | 30 |
+| 10 | 3 | 1 | 0.72 [0.42, 0.91] | 0.40 [0.03, 0.81] | 30 |
+| 10 | 10 | 1 | 0.86 [0.64, 0.96] | 0.60 [0.06, 0.90] | 100 |
+| 10 | 10 | 2 | 0.88 [0.67, 0.96] | 0.64 [0.07, 0.92] | 200 |

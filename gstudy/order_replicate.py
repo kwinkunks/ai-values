@@ -147,16 +147,21 @@ def main():
 
     # ---- D-study with the three-way effect separated
     L += ["", "## D-study: comparing models (relative G)", "",
-          "Error = model × order / n_o + model × persona / n_p + (three-way + pure repeat / n_r) / (n_o n_p).", "",
+          "Error = model × order / n_o + model × persona / n_p + three-way / (n_o n_p) + replicate batch / n_r "
+          "+ pure repeat / (n_o n_p n_r). Repeats are separate batches: a batch's shift is shared by all of a model's "
+          "interviews in it, so it averages over batches only, not over orders or personas.", "",
           "| Orders | personas | repeats | x: G | y: G | conversations per model |", "|---|---|---|---|---|---|"]
     for n_o, n_p, n_r in ((1, 10, 1), (1, 10, 3), (10, 1, 1), (10, 1, 3), (10, 3, 1), (10, 10, 1), (10, 10, 2)):
         row = [str(n_o), str(n_p), str(n_r)]
         for col in ("x", "y"):
             s = P[col]
-            rel = (s["s_mo"] ** 2 / n_o + s["s_mp"] ** 2 / n_p
-                   + (s["s_mpo"] ** 2 + s["s_resid"] ** 2 / n_r) / (n_o * n_p))
+            rel = (s["s_mo"] ** 2 / n_o + s["s_mp"] ** 2 / n_p + s["s_mpo"] ** 2 / (n_o * n_p)
+                   + s["s_mr"] ** 2 / n_r + s["s_resid"] ** 2 / (n_o * n_p * n_r))
             row.append(ci(s["s_model"] ** 2 / (s["s_model"] ** 2 + rel)))
         L.append("| " + " | ".join(row) + f" | {n_o * n_p * n_r} |")
+    L += ["", "Designs with one batch per model (`order_full.py`, the balanced survey) can't separate the batch shift "
+          "from the model, so it is counted as model variance there. At the batch SDs above, that overstates the "
+          "balanced survey's G by about 0.003 on x and 0.02 on y."]
     (HERE / "RESULTS_ORDER_REPLICATE.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
