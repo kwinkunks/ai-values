@@ -135,9 +135,12 @@ def main():
                 rel = s["s_mo"] ** 2 / n_o + s["s_mp"] ** 2 / n_p + s["s_resid"] ** 2 / (n_o * n_p)
                 row.append(ci(s["s_model"] ** 2 / (s["s_model"] ** 2 + rel)))
             L.append("| " + " | ".join(row) + f" | {n_o * n_p} |")
+    row = ["1", "∞†"] + [ci(P[c]["s_model"] ** 2 / (P[c]["s_model"] ** 2 + P[c]["s_mo"] ** 2)) for c in ("x", "y")]
+    L.append("| " + " | ".join(row) + " | ∞ |")
     L.append("\n\\* Extrapolation: the study observed 10 orders; 20 assumes further orders vary like those ten.")
-    L.append("\nWith one fixed order (any order, including the standard one), the model × order effect of that order "
-             "never averages out: G is the 1-order row, however many personas are used.")
+    L.append("\n† Limit for one order as personas grow without bound: model / (model + model × order).")
+    L.append("\nWith one fixed order (any order, including the standard one), more personas help but cannot remove "
+             "the model × order effect of that order: G stays below the † row however many personas are used.")
 
     # ---- where does the standard order fall among the 10 balanced orders, per model?
     import phase1 as P1

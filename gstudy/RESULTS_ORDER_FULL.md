@@ -34,10 +34,13 @@ Relative G for comparing models (English), 1 run.
 | 10 | 10 | 0.86 [0.66, 0.96] | 0.76 [0.36, 0.94] | 100 |
 | 20* | 1 | 0.51 [0.24, 0.80] | 0.40 [0.10, 0.76] | 20 |
 | 20* | 10 | 0.89 [0.72, 0.97] | 0.82 [0.46, 0.96] | 200 |
+| 1 | ∞† | 0.68 [0.37, 0.90] | 0.43 [0.11, 0.79] | ∞ |
 
 \* Extrapolation: the study observed 10 orders; 20 assumes further orders vary like those ten.
 
-With one fixed order (any order, including the standard one), the model × order effect of that order never averages out: G is the 1-order row, however many personas are used.
+† Limit for one order as personas grow without bound: model / (model + model × order).
+
+With one fixed order (any order, including the standard one), more personas help but cannot remove the model × order effect of that order: G stays below the † row however many personas are used.
 
 ## How far does question order alone move each model?
 
