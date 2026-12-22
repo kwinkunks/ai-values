@@ -6,16 +6,28 @@
 Each poster is <name>.md (content: three ::: {.col} blocks) and <name>.css (page size, layout, type). The page size
 comes from the CSS (@page); the preview PNG is the page at 96 dpi.
 """
-import re, subprocess, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 POSTERS = Path(__file__).parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 
+def fill(d, name):
+    """<name>.md with {{key}} placeholders filled from <name>/numbers.json (written by the figure script), if any."""
+    md = (d / f"{name}.md").read_text()
+    keys = set(re.findall(r"{{(\w+)}}", md))
+    if not keys:
+        return md
+    numbers = json.loads((d / "numbers.json").read_text())
+    if missing := keys - set(numbers):
+        sys.exit(f"{name}.md uses {sorted(missing)}, not in numbers.json")
+    return re.sub(r"{{(\w+)}}", lambda m: str(numbers[m.group(1)]), md)
+
+
 def build(name):
     d = POSTERS / name
-    body = subprocess.run(["quarto", "pandoc", str(d / f"{name}.md"), "-f", "markdown", "-t", "html"],
+    body = subprocess.run(["quarto", "pandoc", "-f", "markdown", "-t", "html"], input=fill(d, name),
                           capture_output=True, text=True, check=True).stdout
     css = (d / f"{name}.css").read_text()
     w, h = (float(x) for x in re.search(r"@page\s*{\s*size:\s*([\d.]+)mm\s+([\d.]+)mm", css).groups())

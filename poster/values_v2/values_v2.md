@@ -22,7 +22,7 @@ In 2025 the US government asked for AI "free from ideological bias" (White House
 
 ## What we did
 
-We asked **28 recent models from 13 vendors** the map's **10 questions**, one conversation each, as **30 personas**. Question order and answer order both move the answers, so every model got the same **balanced survey**: 10 question orders, options reversed for half the personas. We projected the answers with the WVS's own recipe for the map: a **weighted PCA of 396,000 people** in the World Values Survey and European Values Study (after Tao et al. 2024).
+We asked **{{models}} recent models from {{vendors}} vendors** the map's **10 questions**, one conversation each, as **30 personas**. Question order and answer order both move the answers, so every model got the same **balanced survey**: 10 question orders, options reversed for half the personas. We projected the answers with the WVS's own recipe for the map: a **weighted PCA of 396,000 people** in the World Values Survey and European Values Study (after Tao et al. 2024).
 
 ### Balancing the survey makes a model's position reliable
 
@@ -34,15 +34,15 @@ We asked **28 recent models from 13 vendors** the map's **10 questions**, one co
 
 ### Most models land near European countries, and they spread half as widely as countries do
 
-![Countries (grey; labelled ones circled) and each model's position (by vendor): posterior median over the balanced survey; shaded, ±1 posterior SD. Open: more than 10% of answers unscored. For 27 of 28 models the nearest country is European (24 of 25 without three that often declined to answer as a person); the average model lands nearest Germany.](../figures/v2_map.svg){.fig}
+![Countries (grey; labelled ones circled) and each model's position (by vendor): posterior median over the balanced survey; shaded, ±1 posterior SD. Open: more than 10% of answers unscored. For {{near_eu}} of {{models}} models the nearest country is European ({{near_eu_kept}} of {{models_kept}} without {{refusers}} that often declined to answer as a person); the average model lands nearest {{nearest_mean}}.](../figures/v2_map.svg){.fig}
 
-### Models answer differently every time; 5 of 28 vary more than Norwegians
+### Models answer differently every time; {{wider}} of {{models}} vary more than Norwegians
 
 ![Every Norwegian respondent, and every conversation with GPT-6.3 Astra, a model with typical spread (open circles: means).](../figures/v2_spread.svg){.fig}
 
 ### With a native-language questionnaire and personas, models move — but not always toward that country
 
-![Arrows run from each model's position in English (open circle) to its position with the questionnaire and personas in another language; star: that country. Both ends: the 15 interviews with the answer options as printed (only English has a reversed version). 9 models per language, coloured as on the map. Faint cones: 89% region of each shift.](../figures/v2_language.svg){.fig}
+![Arrows run from each model's position in English (open circle) to its position with the questionnaire and personas in another language; star: that country. Both ends: the 15 interviews with the answer options as printed (only English has a reversed version). {{lang_models}} models per language, coloured as on the map. Faint cones: 89% region of each shift.](../figures/v2_language.svg){.fig}
 
 :::
 

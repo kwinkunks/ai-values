@@ -1,0 +1,12 @@
+{
+ "models": 28,
+ "vendors": 13,
+ "near_eu": 27,
+ "refusers": "three",
+ "models_kept": 25,
+ "near_eu_kept": 24,
+ "nearest_mean": "Germany",
+ "wider": 5,
+ "lang_models": 9,
+ "manifest": "values_v2"
+}
