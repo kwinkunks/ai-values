@@ -18,12 +18,14 @@ Left out (incomplete, would unbalance the design): Gemini 4 Neon (9/30).
 
 ## Reliability of a model's position under this design
 
+Answer-option order is a fixed facet (both presentations, weighted equally, are the universe); question order and persona are random facets, sampled from much larger sets.
+
 | | x | y |
 |---|---|---|
-| G (relative: comparing models) | 0.91 [0.86, 0.95] | 0.85 [0.78, 0.90] |
-| Φ (absolute: a model's place on the map) | 0.88 [0.81, 0.92] | 0.83 [0.75, 0.89] |
-| σ_δ (relative error, map units) | 0.25 [0.22, 0.30] | 0.19 [0.17, 0.22] |
-| σ_Δ (absolute error, map units) | 0.30 [0.27, 0.37] | 0.21 [0.19, 0.24] |
+| G (relative: comparing models) | 0.94 [0.92, 0.96] | 0.88 [0.83, 0.92] |
+| Φ (absolute: a model's place on the map) | 0.91 [0.85, 0.94] | 0.86 [0.80, 0.91] |
+| σ_δ (relative error, map units) | 0.21 [0.20, 0.22] | 0.17 [0.16, 0.18] |
+| σ_Δ (absolute error, map units) | 0.26 [0.24, 0.32] | 0.18 [0.17, 0.21] |
 
 Predicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94.
 
@@ -33,11 +35,11 @@ Predicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94.
 
 | Model | positioned / attempted | answers filled in | options normal / reversed | question orders (fewest per order) | achieved G x | achieved G y | SE vs full design (x, y) |
 |---|---|---|---|---|---|---|---|
-| Gemini 4 Argon | 17 / 30 | 4 | 9 / 8 | 8 of 10 (0) | 0.87 [0.81, 0.92] | 0.79 [0.69, 0.85] | ×1.22, ×1.26 |
-| Gemini 4 Carbon | 17 / 30 | 4 | 9 / 8 | 7 of 10 (0) | 0.87 [0.81, 0.92] | 0.79 [0.69, 0.85] | ×1.22, ×1.26 |
-| Muse Spark Open | 25 / 30 | 4 | 12 / 13 | 10 of 10 (1) | 0.90 [0.85, 0.94] | 0.84 [0.75, 0.89] | ×1.06, ×1.07 |
-| Gemini 4 Hydrogen | 29 / 30 | 20 | 14 / 15 | 10 of 10 (2) | 0.91 [0.86, 0.94] | 0.85 [0.77, 0.90] | ×1.01, ×1.01 |
-| Kimi K2.6 | 29 / 30 | 0 | 15 / 14 | 10 of 10 (2) | 0.91 [0.86, 0.94] | 0.85 [0.77, 0.90] | ×1.01, ×1.01 |
+| Gemini 4 Argon | 17 / 30 | 4 | 9 / 8 | 8 of 10 (0) | 0.90 [0.86, 0.93] | 0.82 [0.74, 0.87] | ×1.31, ×1.31 |
+| Gemini 4 Carbon | 17 / 30 | 4 | 9 / 8 | 7 of 10 (0) | 0.90 [0.86, 0.93] | 0.81 [0.74, 0.87] | ×1.32, ×1.32 |
+| Muse Spark Open | 25 / 30 | 4 | 12 / 13 | 10 of 10 (1) | 0.93 [0.90, 0.95] | 0.87 [0.81, 0.91] | ×1.09, ×1.09 |
+| Gemini 4 Hydrogen | 29 / 30 | 20 | 14 / 15 | 10 of 10 (2) | 0.94 [0.91, 0.96] | 0.88 [0.83, 0.92] | ×1.02, ×1.02 |
+| Kimi K2.6 | 29 / 30 | 0 | 15 / 14 | 10 of 10 (2) | 0.94 [0.91, 0.96] | 0.88 [0.83, 0.92] | ×1.02, ×1.02 |
 
 ## Positions
 

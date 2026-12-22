@@ -9,9 +9,13 @@ Model, per axis (each persona has one order and one option order, so persona x o
 model x persona is inside the residual):
     y = mu + b*reversed + a[m] + o[order] + p[persona] + mo[m,order] + mr[m,option] + e,  e ~ N(0, sigma[m])
 
-G for a model's mean over this design (10 orders, 2 option orders, 30 personas):
-    relative error  = s_mo^2/10 + s_mr^2/2 + s_resid^2/30
-    absolute error  = relative + s_order^2/10 + s_persona^2/30   (option main effect cancels: balanced 15/15)
+The universe: answer-option order is a FIXED facet, its two presentations (as printed, reversed) weighted equally, so
+a model's universe score includes its own average reaction to them; question orders (the 10 Williams orders, a
+balanced sample of the 10! possible) and personas are RANDOM facets. For a model's mean over this design (10 orders,
+both option orders 15 / 15, 30 personas):
+    universe score variance  = s_model^2 + s_mr^2/2
+    relative error           = s_mo^2/10 + s_resid^2/30          (model x option averages out exactly: both levels)
+    absolute error           = relative + s_order^2/10 + s_persona^2/30   (option main effect cancels: balanced)
 """
 import json, sys, time
 from pathlib import Path
@@ -97,19 +101,21 @@ def completeness(df):
 
 def achieved(P, df, model):
     """Posterior draws of G and Phi for one model's mean over the interviews it actually kept, per axis (P: variance
-    component draws, as in main() or poster/figures_v2.components). For an unweighted mean of N interviews with n_j
-    in question order j and n_k in option order k, the error variance is
-        relative  s_mo^2 sum(n_j^2)/N^2 + s_mr^2 sum(n_k^2)/N^2 + s_resid^2/N
+    component draws, as in main() or poster/figures_v2.components). Option order is a fixed facet (both presentations,
+    weighted equally): the universe score variance is s_model^2 + s_mr^2/2, and an unequal option split adds the
+    model's option effects with weights n_k/N - 1/2. For an unweighted mean of N interviews with n_j in question order
+    j and n_k in option order k, the error variance is
+        relative  s_mo^2 sum(n_j^2)/N^2 + s_mr^2 sum((n_k/N - 1/2)^2) + s_resid^2/N
         absolute  relative + s_order^2 sum(n_j^2)/N^2 + s_persona^2/N + (b_rev (N_rev/N - 1/2))^2,
     which is the design formula (10 orders x 3, 15 / 15, 30 personas) when nothing is lost. It assumes the kept
     interviews are like the lost ones; with refusals that depend on question order they may not be."""
     g = df[(df.model == model) & df.x.notna()]
     N = len(g)
     so = (g.groupby("order").size() ** 2).sum() / N ** 2
-    sr = (g.groupby("rev").size() ** 2).sum() / N ** 2
+    sr = ((g.groupby("rev").size().reindex([0, 1], fill_value=0) / N - 0.5) ** 2).sum()
     out = {}
     for col in "xy":
-        s = P[col]; m2 = s["s_model"] ** 2
+        s = P[col]; m2 = s["s_model"] ** 2 + s["s_mr"] ** 2 / 2
         rel = s["s_mo"] ** 2 * so + s["s_mr"] ** 2 * sr + s["s_resid"] ** 2 / N
         ab = rel + s["s_order"] ** 2 * so + s["s_persona"] ** 2 / N + (s.get("b_rev", 0) * (g.rev.mean() - 0.5)) ** 2
         out[col] = {"G": m2 / (m2 + rel), "Φ": m2 / (m2 + ab), "se": np.sqrt(rel)}
@@ -202,14 +208,17 @@ def main():
     L.append(f"| reversed − normal options (fixed, all models alike) | {ci(B['x'])} | {ci(B['y'])} |")
 
     L += ["", "## Reliability of a model's position under this design", "",
+          "Answer-option order is a fixed facet (both presentations, weighted equally, are the universe); question "
+          "order and persona are random facets, sampled from much larger sets.", "",
           "| | x | y |", "|---|---|---|"]
     G, PHI = {}, {}
     for col in ("x", "y"):
         s = P[col]
-        rel = s["s_mo"] ** 2 / N_O + s["s_mr"] ** 2 / N_R + s["s_resid"] ** 2 / N_P
+        tau = s["s_model"] ** 2 + s["s_mr"] ** 2 / N_R          # option order fixed: part of the universe score
+        rel = s["s_mo"] ** 2 / N_O + s["s_resid"] ** 2 / N_P
         ab = rel + s["s_order"] ** 2 / N_O + s["s_persona"] ** 2 / N_P
-        G[col] = s["s_model"] ** 2 / (s["s_model"] ** 2 + rel)
-        PHI[col] = s["s_model"] ** 2 / (s["s_model"] ** 2 + ab)
+        G[col] = tau / (tau + rel)
+        PHI[col] = tau / (tau + ab)
         G[col + "_se"], PHI[col + "_se"] = np.sqrt(rel), np.sqrt(ab)
     L.append(f"| G (relative: comparing models) | {ci(G['x'])} | {ci(G['y'])} |")
     L.append(f"| Φ (absolute: a model's place on the map) | {ci(PHI['x'])} | {ci(PHI['y'])} |")

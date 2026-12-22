@@ -34,7 +34,9 @@ POS = {"MAI Thinking 1": (0.85, 1.18, "right"), "Mistral L 3": (1.10, 1.62, "rig
 
 
 def universe_scores(df):
-    """Posterior draws of each model's universe score per axis: mu + a[m] + b_rev/2 (options balanced), plus one
+    """Posterior draws of each model's universe score per axis: mu + a[m] + b_rev/2 + the mean of the model's two
+    option-order effects (answer-option order is a fixed facet: the universe is both presentations, weighted equally),
+    plus one
     shared draw for the finite sample of orders and personas (the absolute-error terms of Phi). Axes are fitted
     separately, so the joint posterior has no x-y correlation."""
     from order_full import fit_cached
@@ -47,7 +49,9 @@ def universe_scores(df):
         f = lambda v: tr.posterior[v].stack(s=("chain", "draw")).values
         a = f("z_model") * f("s_model") / np.sqrt((k - 1) / k)               # (models, draws)
         shared = rng.standard_normal(a.shape[1]) * np.sqrt(f("s_order") ** 2 / B.N_O + f("s_persona") ** 2 / B.N_P)
-        out[col] = f("mu") + f("b_rev") / 2 + shared + a
+        z_mr = f("z_mr") * f("s_mr")                                          # (model x option cells, draws)
+        mr = np.stack([z_mr[np.unique(df.mr[df.model == m])].mean(axis=0) for m in models])
+        out[col] = f("mu") + f("b_rev") / 2 + shared + a + mr
     return {m: np.column_stack([out["x"][i], out["y"][i]]) for i, m in enumerate(models)}
 
 

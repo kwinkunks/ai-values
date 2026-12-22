@@ -226,14 +226,20 @@ def components(df=None):
 
 
 def design(P, n_o, n_r, n_p, single_opt):
-    """Posterior draws of G and Phi for a model's mean over n_o orders, n_r option orders and n_p personas.
-    single_opt: one option order for every model (as printed), so its shared shift counts as absolute error."""
+    """Posterior draws of G and Phi for a model's mean over n_o question orders, n_r option orders (2: both, balanced;
+    1: one) and n_p personas. Answer-option order is a fixed facet: the universe is the equal-weight average of its
+    two presentations, so a model's own option effect (s_mr) is part of its universe score (variance s_mr^2/2) and is
+    error only when one presentation stands in for both (deviation variance s_mr^2/2). Question orders and personas
+    are random facets. single_opt: one option order for every model (as printed), so the shared option shift is
+    absolute error too."""
+    assert n_r in (1, 2) and single_opt == (n_r == 1)
     out = {}
     for col in "xy":
-        s = P[col]; m2 = s["s_model"] ** 2
-        rel = s["s_mo"] ** 2 / n_o + s["s_mr"] ** 2 / n_r + s["s_resid"] ** 2 / n_p
+        s = P[col]
+        tau = s["s_model"] ** 2 + s["s_mr"] ** 2 / 2
+        rel = s["s_mo"] ** 2 / n_o + s["s_resid"] ** 2 / n_p + (s["s_mr"] ** 2 / 2 if single_opt else 0)
         ab = rel + s["s_order"] ** 2 / n_o + s["s_persona"] ** 2 / n_p + ((s["b_rev"] / 2) ** 2 if single_opt else 0)
-        out[col] = {"G": m2 / (m2 + rel), "Φ": m2 / (m2 + ab)}
+        out[col] = {"G": tau / (tau + rel), "Φ": tau / (tau + ab)}
     return out
 
 
