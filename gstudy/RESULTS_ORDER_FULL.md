@@ -32,8 +32,10 @@ Relative G for comparing models (English), 1 run.
 | 5 | 10 | 0.81 [0.57, 0.94] | 0.66 [0.26, 0.90] | 50 |
 | 10 | 1 | 0.47 [0.21, 0.77] | 0.34 [0.09, 0.71] | 10 |
 | 10 | 10 | 0.86 [0.66, 0.96] | 0.76 [0.36, 0.94] | 100 |
-| 20 | 1 | 0.51 [0.24, 0.80] | 0.40 [0.10, 0.76] | 20 |
-| 20 | 10 | 0.89 [0.72, 0.97] | 0.82 [0.46, 0.96] | 200 |
+| 20* | 1 | 0.51 [0.24, 0.80] | 0.40 [0.10, 0.76] | 20 |
+| 20* | 10 | 0.89 [0.72, 0.97] | 0.82 [0.46, 0.96] | 200 |
+
+\* Extrapolation: the study observed 10 orders; 20 assumes further orders vary like those ten.
 
 With one fixed order (any order, including the standard one), the model × order effect of that order never averages out: G is the 1-order row, however many personas are used.
 

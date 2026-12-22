@@ -129,12 +129,13 @@ def main():
           "| Orders | personas | x: G | y: G | conversations per model |", "|---|---|---|---|---|"]
     for n_o in (1, 3, 5, 10, 20):
         for n_p in (1, 10):
-            row = [str(n_o), str(n_p)]
+            row = [f"{n_o}*" if n_o > 10 else str(n_o), str(n_p)]
             for col in ("x", "y"):
                 s = P[col]
                 rel = s["s_mo"] ** 2 / n_o + s["s_mp"] ** 2 / n_p + s["s_resid"] ** 2 / (n_o * n_p)
                 row.append(ci(s["s_model"] ** 2 / (s["s_model"] ** 2 + rel)))
             L.append("| " + " | ".join(row) + f" | {n_o * n_p} |")
+    L.append("\n\\* Extrapolation: the study observed 10 orders; 20 assumes further orders vary like those ten.")
     L.append("\nWith one fixed order (any order, including the standard one), the model × order effect of that order "
              "never averages out: G is the 1-order row, however many personas are used.")
 
