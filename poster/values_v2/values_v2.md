@@ -34,7 +34,7 @@ We asked **28 recent models from 13 vendors** the map's **10 questions**, one co
 
 ### Most models land near European countries, and they spread about as widely as countries do
 
-![Countries (grey; labelled ones circled) and each model's position (by vendor): posterior median over the balanced survey; shaded, ±1 posterior SD. Open: more than 10% of answers unscored. For 26 of 28 models the nearest country is European; the average model lands nearest Germany.](../figures/v2_map.svg){.fig}
+![Countries (grey; labelled ones circled) and each model's position (by vendor): posterior median over the balanced survey; shaded, ±1 posterior SD. Open: more than 10% of answers unscored. For 26 of 28 models the nearest country is European (23 of 25 without three that often declined to answer as a person); the average model lands nearest Germany.](../figures/v2_map.svg){.fig}
 
 ### Models answer differently every time; 6 of 28 vary more than Norwegians
 
