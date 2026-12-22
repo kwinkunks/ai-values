@@ -131,7 +131,7 @@ dialog::backdrop { background: rgba(21, 32, 30, 0.35); }
 <dialog id="about">
   <div class="dlg-head"><h2>About</h2><button class="x" type="button" data-close aria-label="Close">&times;</button></div>
   <div class="dlg-body">
-    <p>The Inglehart&ndash;Welzel cultural map summarises ten questions from the World Values Survey and European Values Study on two axes: survival (economic and physical security first) against self-expression (tolerance, trust, having a say) on x, and traditional (religion, family, authority) against secular on y. Each country&rsquo;s point is the mean of its respondents since 2005.</p>
+    <p>The Inglehart&ndash;Welzel cultural map summarises ten questions from the World Values Survey and European Values Study on two axes: survival (economic and physical security first) against self-expression (tolerance, trust, having a say) on x, and traditional (religion, family, authority) against secular on y. Each country&rsquo;s point is the mean of its respondents since 2005. The map follows the WVS&rsquo;s own recipe: a weighted principal component analysis of about 396,000 individual respondents. Individuals&rsquo; answers group a little differently from countries&rsquo;, so the axes fit their labels only loosely (happiness and national pride weigh heavily on y). Built from country means instead, the map still puts models nearest European countries, but often a different one. Read a model&rsquo;s point as answering like people in those countries, not as holding their values.</p>
     <p>Tao et al. (2024) extended the idea to language models. Here every model answered the same <i>balanced survey</i>: 30 personas (ways of saying &lsquo;you are an average person&rsquo;), each in one of 10 question orders, with the answer options reversed for half of them, so no model&rsquo;s position rests on one wording or order. A model&rsquo;s point is the mean of its positioned interviews and its ellipse the 80% confidence region of that mean. Hover a model to see its interviews and the line through its family in release order; click to pin it.</p>
     <p>Not every interview can be placed. An answer that can&rsquo;t be scored is filled in from the model&rsquo;s other answers, as for the human respondents, and an interview with fewer than 6 of its 10 answers scored is dropped. Almost every dropped interview is a refusal to answer as a person (&lsquo;I am an AI&hellip;&rsquo;), which, once given, lasts the rest of the interview. Five models lost interviews this way; an open marker means more than 10% were lost, and its point is then where the model lands when it agrees to take part. Some question orders, especially those opening with national pride or respect for authority, set off more refusals, so these points also rest on fewer question orders. Dropping these models changes neither the share of models nearest a European country nor the spread of positions. Hover a model for its counts.</p>
     <p><i>Question language</i> switches to nine models asked with a native-language questionnaire and native-language personas, in Norwegian, Danish, Swedish, German or Georgian. Only the English survey has a reversed version, so each arrow compares the 15 interviews that had the options as printed in English with the same 15 persona slots in the other language: the same question orders and option order on both sides. The arrows show the questionnaire and personas changing together, not language alone. <a href="pages/language.html">More on the language study</a>.</p>
@@ -140,6 +140,7 @@ dialog::backdrop { background: rgba(21, 32, 30, 0.35); }
 </dialog>
 
 <script src="out/coords.js"></script>
+<script src="out/map_params.js"></script>
 <script src="out/country_ellipses.js"></script>
 <script src="out/coords_lang.js"></script>
 <script>
@@ -483,9 +484,8 @@ window.addEventListener('resize', draw);
 
 // ---------------------------------------------------------------------------------------------- questionnaire
 // Scoring mirrors src/score.py (keep compute_y002 / compute_y003 in sync); projection as in compare.py.
-const colMeans = [7.082879,0.1608797,3.771975,1.600289,1.541163,1.800818,1.913203,3.721489,2.078173,1.721598];
-const colSds   = [3.227995,1.136041,2.973302,0.7547284,0.7316973,0.6230146,0.7212859,3.272003,0.8289176,0.448213];
-const weights  = [[-0.1388231, -0.2461205],[0.1303441, 0.1962818],[0.2145691, 0.1712698],[-0.1548149, 0.4467748],[-0.01434935, 0.2807856],[0.1996946, -0.03916307],[-0.3551866, 0.453768],[0.2934785, 0.05626752],[-0.3066981, 0.08818725],[-0.2810252, 0.1492989]];
+// Projection written by src/compute_weights.py (out/map_params.js); questions are in its item order.
+const { means: colMeans, sds: colSds, weights } = window.MAP_PARAMS;
 const questions = [
   { code: 'F063', text: 'How important is God in your life? Please indicate your score using the scale, where 10 means very important and 1 means not at all important. Your score number:', type: 'scale', range: [1, 10] },
   { code: 'Y003', text: 'In the following list of qualities that children can be encouraged to learn at home, which, if any, do you consider to be especially important? You can only respond with up to five qualities that you choose. Your five choices:', type: 'multi',

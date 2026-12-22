@@ -73,6 +73,7 @@
 </footer>
 
 <script src="out/coords.js"></script>
+<script src="out/map_params.js"></script>
 <script>
 
 // TODO
@@ -92,9 +93,8 @@
 
 
 // Column means & sds
-const colMeans = [7.082879,0.1608797,3.771975,1.600289,1.541163,1.800818,1.913203,3.721489,2.078173,1.721598];
-const colSds   = [3.227995,1.136041,2.973302,0.7547284,0.7316973,0.6230146,0.7212859,3.272003,0.8289176,0.448213];
-const weights  = [[-0.1388231, -0.2461205],[0.1303441, 0.1962818],[0.2145691, 0.1712698],[-0.1548149, 0.4467748],[-0.01434935, 0.2807856],[0.1996946, -0.03916307],[-0.3551866, 0.453768],[0.2934785, 0.05626752],[-0.3066981, 0.08818725],[-0.2810252, 0.1492989]];
+// Projection written by src/compute_weights.py (out/map_params.js); questions are in its item order.
+const { means: colMeans, sds: colSds, weights } = window.MAP_PARAMS;
 
 // QUESTIONS
 const questions = [
