@@ -37,7 +37,10 @@ survey (41 models, 10 orders, both option orders, 30 personas).
 ### What we conclude
 
 1. **Models do differ, beyond noise.** A stable, model-specific tilt survives changes of language, question order and
-   persona: 69% of model pairs remain distinguishable in the seven-language matrix. The GPT-6 family consistently
+   persona: in the seven-language matrix, the language-general positions of 69% of model pairs can be told apart
+   (approximate 95% joint region of the difference excludes zero, one pair at a time). That is a statement about the
+   models' average positions, not about every language, order and persona: two such models can still swap places in
+   some conditions. The GPT-6 family consistently
    leans furthest toward self-expression; most Claude models are the most typical relative to the people who answered
    in the same language.
 2. **There is no condition-free "position".** Language, persona wording (including gender), question order,
@@ -314,8 +317,8 @@ standard order. Each solution was rotated to the project's own human solution, a
   language a model is asked in moves it more than the difference between typical models (x: 27–49% of variance for
   language, 9–13% for the model).
 - **There is a stable, model-specific component.** Even across seven languages and balanced (Williams) orders, 13–22% of
-  single-conversation variance is the model, 61–83% of each model's signal holds across languages, and 69% of model
-  pairs remain distinguishable. Relative claims ("model A answers more toward secular/self-expression than model B")
+  single-conversation variance is the model, 61–83% of each model's signal holds across languages, and the
+  language-general positions of 69% of model pairs can be told apart. Relative claims ("model A answers more toward secular/self-expression than model B")
   hold up much better than absolute ones ("model A is at Norway").
 - **Absolute location depends on the conditions.** Switching to balanced question orders shifts models by +0.4 / +0.5 on
   average, and asking in Scandinavian languages by +1.2 to +1.6 on x; the map's centre belongs to the human survey,

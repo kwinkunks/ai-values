@@ -61,7 +61,7 @@ Each interview gives one point on the map. We varied how we asked (the *facets*)
 ::: {.col .right}
 
 ::: {.box .big}
-Models **do differ**: 69% of pairs stay distinguishable across languages, orders and personas. But **many factors** can move a model's position.
+Models **do differ**: averaged over languages, orders and personas, 69% of pairs can be told apart. But **many factors** can move a model's position.
 :::
 
 ## Two kinds of facet

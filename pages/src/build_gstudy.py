@@ -108,15 +108,10 @@ def balanced_section():
                        "miss": r(g[C.VARIABLES].isna().to_numpy().mean(), 3),
                        "att": len(g), "pos": int(g.x.notna().sum()),
                        "pts": r(g[["x", "y"]].dropna().to_numpy(), 2)})
-    # pairs told apart: the 89% interval of the difference excludes 0 on at least one axis (the shared order and
-    # persona draw cancels in a difference)
+    # pairs told apart: the approximate 95% joint region of the difference excludes the origin (B.distinguishable;
+    # the shared order and persona draw cancels in a difference)
     names = sorted(U)
-    apart = 0
-    for i, a in enumerate(names):
-        for b in names[i + 1:]:
-            d = U[a] - U[b]
-            lo, hi = np.percentile(d, [5.5, 94.5], axis=0)
-            apart += bool(((lo > 0) | (hi < 0)).any())
+    apart = sum(B.distinguishable(U[a] - U[b]) for i, a in enumerate(names) for b in names[i + 1:])
     P = V2.components(df)
     rel = {}
     for name, des in (("fixed", V2.FIXED), ("balanced", V2.BALANCED)):

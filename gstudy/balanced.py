@@ -194,6 +194,16 @@ def fit(df, col, seed=1, draws=2000, tune=1500):
     return tr, time.time() - t0
 
 
+def distinguishable(d, chi2=5.991):
+    """Is a pair of models told apart? d: posterior draws of the difference of their positions, shape (draws, 2).
+    The criterion used throughout (Phases 1 and 3, the balanced survey): the approximate 95% joint region of the
+    difference (normal approximation from the posterior mean and covariance of the draws) excludes the origin.
+    It is a statement about one pair at a time, not a simultaneous one about all pairs, and about the models'
+    average positions over the universe of conditions, not about every condition."""
+    m = d.mean(axis=0)
+    return bool(m @ np.linalg.solve(np.cov(d.T), m) > chi2)
+
+
 REPORT_MANIFEST = "reports_2026_12"   # the frozen selection behind RESULTS_BALANCED.md and the G-study page
 
 
