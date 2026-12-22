@@ -23,7 +23,7 @@ the part specific to each model. Map units, per axis (x / y).
 | **Question order** | 0.21 / 0.23 (God-first vs homosexuality-first orders span 1.0 / 0.8) | **0.34 / 0.35** | Full crossing, 6 models |
 | **Answer-option order** | ≈ 0 (+0.08 / −0.21, intervals include 0) | **typical shift 0.36 / 0.29** | Option experiment, 6 models |
 | **Mode** (zero-shot vs conversation) | −0.34 / +0.25 vs balanced-order conversation; zero-shot scatters less (0.77 vs 1.34) | large for some models (Mistral M 3.5 +1.86 on y) | Phase 4, 9 models |
-| **Repeat run** (a whole batch, as a block) | ≈ 0.03 | — | Phases 1, 2 |
+| **Repeat run** (a whole batch, as a block; run within model) | — | ≈ 0.03 | Phases 1, 2 |
 | **Persona × order combination** (three-way, model × persona × order) | 0.10 / 0.05 | 0.34 / 0.30 | Replicated full crossing, 6 models |
 | **Residual** (pure repeat: same model, persona and order, a different conversation) | 0.73 / 0.67 (0.75–0.85 where not separated) | varies a lot by model (Mistral M 3.5 0.46 / 0.25, DeepSeek 4.1 Flash 1.07 / 1.03) | Replicated full crossing; all |
 

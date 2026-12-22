@@ -370,7 +370,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
         <tr><td>Question order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.35</td><td>One fixed order caps reliability; the first map&rsquo;s order pulls towards survival.</td></tr>
         <tr><td>Answer-option order</td><td class="tag sp">model-specific</td><td class="tag">up to 0.8 per model</td><td>Average near zero, but individual models move.</td></tr>
         <tr><td>Zero-shot vs conversation</td><td class="tag sp">mostly model-specific</td><td class="tag">&minus;0.36 / +0.25 on average</td><td>Zero-shot answers are also more consistent.</td></tr>
-        <tr><td>Repeat run (batch)</td><td class="tag">&ndash;</td><td class="tag">SD 0.03</td><td>A whole run doesn&rsquo;t shift a model as a block.</td></tr>
+        <tr><td>Repeat run (batch)</td><td class="tag sp">model-specific</td><td class="tag">SD 0.03</td><td>A whole run doesn&rsquo;t shift a model as a block.</td></tr>
         <tr><td>Wording &times; order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.32</td><td>The particular combination matters too; averaged out by crossing many wordings with many orders.</td></tr>
         <tr><td>Residual</td><td class="tag">noise</td><td class="tag">SD 0.74 / 0.69</td><td>Unexplained variation from one interview to the next; the largest single part. Average many interviews.</td></tr>
       </tbody>

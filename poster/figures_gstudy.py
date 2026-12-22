@@ -42,7 +42,7 @@ FACETS = [
     ("Gendered persona", (0.27, 0.09), (0.19, 0.12), "person / man / woman · 6 models"),
     ("Zero-shot vs conversation", "ZEROSHOT", "ZEROSHOT", "2 modes · 9 models"),
     ("Wording × order", (0.09, 0.05), (0.34, 0.32), "the particular combination · 6 models"),
-    ("Repeat run (batch)", (0.03, 0.03), None, "a whole run of interviews repeated"),
+    ("Repeat run (batch)", None, (0.03, 0.03), "a whole run of interviews repeated, per model"),  # run within model
 ]
 # Residual: what is left once model, persona, order and their combinations are accounted for, i.e. the scatter of
 # conversations with the same model, persona and order (pure repeat noise). From the replicated full crossing
@@ -228,7 +228,7 @@ def fig_shifts():
     _panel(a[5], "Repeat run vs single interviews\nsame model, prompt and order")
     a[5].add_patch(Ellipse((0, 0), 2 * RESIDUAL[0], 2 * RESIDUAL[1], fc="none", ec=RESID_COL, lw=1.4, ls=(0, (3, 2)),
                            zorder=2))
-    a[5].add_patch(Ellipse((0, 0), 0.12, 0.12, fc=INK, ec="none", zorder=3))
+    a[5].add_patch(Ellipse((0, 0), 0.12, 0.12, fc="none", ec=SPECIFIC, lw=1.6, zorder=3))
     a[5].annotate("a whole run: SD ≈ 0.03", (0, 0), xytext=(-1.6, -1.15), fontsize=10.5, color=INK2,
                   arrowprops=dict(arrowstyle="-", color=PALE, lw=0.8))
     a[5].text(0.05, 0.95, "single interviews: SD ≈ 0.7\n(dashed, 1 SD)", fontsize=10.5, color=RESID_COL)
