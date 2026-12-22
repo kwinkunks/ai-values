@@ -14,6 +14,9 @@ __pycache__/
 # Regenerable experiment outputs (responses.csv is committed: LLM runs cannot be repeated)
 out/coords.csv
 
+# Run logs (progress bars; the results are in responses.csv and out/transcripts/)
+*.log
+
 # Raw WVS/EVS data (licensed, must not be redistributed)
 data/*.dta
 EVS_WVS_Joint*
