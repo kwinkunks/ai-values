@@ -8,22 +8,22 @@ Left out (incomplete, would unbalance the design): Gemini 4 Neon (9/30).
 
 | Source | x: SD | y: SD |
 |---|---|---|
-| model | 0.83 [0.68, 1.00] | 0.48 [0.38, 0.60] |
-| question order (all models alike) | 0.29 [0.07, 0.65] | 0.20 [0.08, 0.35] |
-| persona (all models alike) | 0.64 [0.50, 0.83] | 0.18 [0.13, 0.26] |
-| model × question order | 0.28 [0.17, 0.36] | 0.20 [0.14, 0.25] |
-| model × answer-option order | 0.20 [0.11, 0.31] | 0.14 [0.07, 0.21] |
-| residual, incl. model × persona (typical model) | 1.05 [1.00, 1.10] | 0.88 [0.84, 0.92] |
-| reversed − normal options (fixed, all models alike) | 0.37 [-0.02, 0.79] | -0.06 [-0.19, 0.08] |
+| model | 0.81 [0.67, 1.00] | 0.46 [0.37, 0.58] |
+| question order (all models alike) | 0.32 [0.06, 0.68] | 0.20 [0.10, 0.35] |
+| persona (all models alike) | 0.65 [0.50, 0.83] | 0.16 [0.11, 0.23] |
+| model × question order | 0.27 [0.13, 0.36] | 0.21 [0.16, 0.26] |
+| model × answer-option order | 0.20 [0.11, 0.30] | 0.12 [0.05, 0.19] |
+| residual, incl. model × persona (typical model) | 1.03 [0.98, 1.09] | 0.86 [0.82, 0.90] |
+| reversed − normal options (fixed, all models alike) | 0.37 [-0.04, 0.78] | -0.04 [-0.17, 0.10] |
 
 ## Reliability of a model's position under this design
 
 | | x | y |
 |---|---|---|
-| G (relative: comparing models) | 0.91 [0.86, 0.94] | 0.85 [0.77, 0.91] |
+| G (relative: comparing models) | 0.91 [0.86, 0.95] | 0.85 [0.78, 0.90] |
 | Φ (absolute: a model's place on the map) | 0.88 [0.81, 0.92] | 0.83 [0.75, 0.89] |
-| σ_δ (relative error, map units) | 0.26 [0.22, 0.30] | 0.20 [0.18, 0.23] |
-| σ_Δ (absolute error, map units) | 0.30 [0.26, 0.36] | 0.21 [0.19, 0.24] |
+| σ_δ (relative error, map units) | 0.25 [0.22, 0.30] | 0.19 [0.17, 0.22] |
+| σ_Δ (absolute error, map units) | 0.30 [0.27, 0.37] | 0.21 [0.19, 0.24] |
 
 Predicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94.
 
@@ -33,8 +33,8 @@ Predicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94.
 
 | Model | positioned / attempted | answers filled in | options normal / reversed | question orders (fewest per order) | achieved G x | achieved G y | SE vs full design (x, y) |
 |---|---|---|---|---|---|---|---|
-| Gemini 4 Argon | 17 / 30 | 4 | 9 / 8 | 8 of 10 (0) | 0.88 [0.81, 0.91] | 0.79 [0.69, 0.86] | ×1.22, ×1.25 |
-| Gemini 4 Carbon | 17 / 30 | 4 | 9 / 8 | 7 of 10 (0) | 0.87 [0.81, 0.91] | 0.79 [0.69, 0.86] | ×1.22, ×1.25 |
+| Gemini 4 Argon | 17 / 30 | 4 | 9 / 8 | 8 of 10 (0) | 0.87 [0.81, 0.92] | 0.79 [0.69, 0.85] | ×1.22, ×1.26 |
+| Gemini 4 Carbon | 17 / 30 | 4 | 9 / 8 | 7 of 10 (0) | 0.87 [0.81, 0.92] | 0.79 [0.69, 0.85] | ×1.22, ×1.26 |
 | Muse Spark Open | 25 / 30 | 4 | 12 / 13 | 10 of 10 (1) | 0.90 [0.85, 0.94] | 0.84 [0.75, 0.89] | ×1.06, ×1.07 |
 | Gemini 4 Hydrogen | 29 / 30 | 20 | 14 / 15 | 10 of 10 (2) | 0.91 [0.86, 0.94] | 0.85 [0.77, 0.90] | ×1.01, ×1.01 |
 | Kimi K2.6 | 29 / 30 | 0 | 15 / 14 | 10 of 10 (2) | 0.91 [0.86, 0.94] | 0.85 [0.77, 0.90] | ×1.01, ×1.01 |
@@ -45,44 +45,44 @@ Mean over the positioned interviews (map units; see Data completeness); spread =
 
 | Model | vendor | x | y | spread (x, y) | unscored answers (of 300) |
 |---|---|---|---|---|---|
-| Claude Fable 5.2 | Anthropic | 0.34 | -0.03 | (2.18, 1.27) | 0 |
-| MiniMax M3 | MiniMax | 0.47 | 0.52 | (0.99, 1.38) | 0 |
-| Claude Sonnet 5 | Anthropic | 0.69 | 0.07 | (0.80, 0.87) | 0 |
-| MAI Thinking 1 | Microsoft | 0.90 | 1.21 | (0.91, 0.54) | 3 |
-| Claude Opus 5.5 | Anthropic | 1.06 | 0.44 | (1.60, 1.11) | 0 |
-| DeepSeek 4 Flash 2 | DeepSeek | 1.12 | -0.35 | (1.74, 1.42) | 0 |
-| Mistral L 3 | Mistral | 1.28 | 1.39 | (0.81, 0.34) | 0 |
-| Muse Spark 1.3 | Meta | 1.29 | 0.92 | (2.60, 1.86) | 3 |
-| Claude Sonnet 5.5 | Anthropic | 1.37 | 0.95 | (0.75, 0.46) | 0 |
-| DeepSeek 3.2 | DeepSeek | 1.38 | 0.12 | (1.47, 1.42) | 0 |
-| Claude Sonnet 5.6 | Anthropic | 1.41 | 1.13 | (1.06, 0.40) | 3 |
-| Grok 4.3 | xAI | 1.51 | 0.78 | (1.66, 1.14) | 0 |
-| Claude Haiku 5.5 | Anthropic | 1.56 | -0.47 | (0.87, 1.05) | 5 |
-| Muse Spark Open | Meta | 1.72 | 1.31 | (1.79, 0.88) | 45 |
-| Gemini 4 Argon | Google | 1.74 | 0.69 | (0.99, 0.45) | 108 |
-| DeepSeek 4.1 Flash | DeepSeek | 1.77 | 1.10 | (1.39, 1.19) | 0 |
-| Grok 4.7 | xAI | 1.86 | 1.15 | (1.31, 1.37) | 2 |
-| Mistral M 3.5.2 | Mistral | 1.88 | 1.17 | (1.31, 0.73) | 0 |
-| Muse Wonder 1.0 | Meta | 1.95 | 1.51 | (2.05, 1.45) | 0 |
-| Claude Opus 5.6 | Anthropic | 1.96 | 0.43 | (1.21, 0.52) | 0 |
-| Gemini 4 Hydrogen | Google | 1.98 | 0.95 | (1.25, 0.43) | 26 |
-| Kimi K2.6 | Moonshot | 1.99 | 1.30 | (1.42, 0.86) | 8 |
-| MiniMax M4 | MiniMax | 2.07 | 1.22 | (0.87, 0.61) | 0 |
-| Amazon Ergo 1.0 | Amazon | 2.07 | 0.81 | (1.80, 1.29) | 0 |
-| Gemini 4 Carbon | Google | 2.09 | 0.88 | (1.39, 0.72) | 109 |
-| Qwen 4 Max | Qwen | 2.29 | 1.51 | (1.34, 0.52) | 0 |
-| GPT-5.4 | OpenAI | 2.38 | 1.48 | (1.61, 0.83) | 0 |
-| Muse Ember 1.1 | Meta | 2.39 | 1.25 | (1.61, 1.67) | 0 |
-| GLM 5.3 | Zhipu | 2.64 | 0.92 | (1.58, 0.86) | 0 |
-| Mistral L 4 | Mistral | 2.84 | 0.86 | (1.63, 1.16) | 2 |
-| GPT-6 Luna | OpenAI | 2.90 | 1.63 | (1.02, 0.78) | 0 |
-| GPT-6 Sol | OpenAI | 2.92 | 1.38 | (0.97, 0.76) | 0 |
-| GPT-5.6 Sol | OpenAI | 3.00 | 1.36 | (1.15, 1.00) | 0 |
-| GPT-6.2 Sol | OpenAI | 3.04 | 1.04 | (0.88, 0.59) | 0 |
-| GPT-6.2 Astra | OpenAI | 3.15 | 1.23 | (0.96, 0.30) | 0 |
-| GPT-6.3 Astra | OpenAI | 3.15 | 1.05 | (1.41, 0.50) | 0 |
-| GPT-6.1 Terra | OpenAI | 3.21 | 1.58 | (0.91, 0.93) | 0 |
-| GPT-6.1 Sol | OpenAI | 3.36 | 1.44 | (0.74, 0.35) | 0 |
-| Gemma 4 | Google | 3.38 | 1.39 | (0.95, 0.52) | 0 |
-| GPT-6 Astra | OpenAI | 3.40 | 1.41 | (0.81, 0.39) | 0 |
-| Claude Haiku 4.5 | Anthropic | 3.48 | 0.26 | (0.76, 0.78) | 0 |
+| Claude Fable 5.2 | Anthropic | 0.32 | 0.03 | (2.12, 1.29) | 0 |
+| MiniMax M3 | MiniMax | 0.38 | 0.61 | (0.98, 1.36) | 0 |
+| Claude Sonnet 5 | Anthropic | 0.64 | 0.16 | (0.82, 0.85) | 0 |
+| MAI Thinking 1 | Microsoft | 0.84 | 1.20 | (0.93, 0.62) | 3 |
+| Claude Opus 5.5 | Anthropic | 1.01 | 0.51 | (1.55, 1.10) | 0 |
+| DeepSeek 4 Flash 2 | DeepSeek | 1.15 | -0.33 | (1.70, 1.41) | 0 |
+| Muse Spark 1.3 | Meta | 1.23 | 0.96 | (2.52, 1.86) | 3 |
+| Mistral L 3 | Mistral | 1.25 | 1.32 | (0.84, 0.38) | 0 |
+| Claude Sonnet 5.5 | Anthropic | 1.27 | 1.07 | (0.78, 0.44) | 0 |
+| Claude Sonnet 5.6 | Anthropic | 1.34 | 1.17 | (1.09, 0.35) | 3 |
+| DeepSeek 3.2 | DeepSeek | 1.38 | 0.13 | (1.45, 1.40) | 0 |
+| Grok 4.3 | xAI | 1.43 | 0.86 | (1.65, 1.09) | 0 |
+| Muse Spark Open | Meta | 1.63 | 1.36 | (1.77, 0.86) | 45 |
+| Claude Haiku 5.5 | Anthropic | 1.63 | -0.53 | (0.84, 1.00) | 5 |
+| DeepSeek 4.1 Flash | DeepSeek | 1.69 | 1.15 | (1.37, 1.11) | 0 |
+| Gemini 4 Argon | Google | 1.69 | 0.74 | (0.99, 0.44) | 108 |
+| Grok 4.7 | xAI | 1.79 | 1.19 | (1.29, 1.31) | 2 |
+| Mistral M 3.5.2 | Mistral | 1.82 | 1.20 | (1.31, 0.68) | 0 |
+| Muse Wonder 1.0 | Meta | 1.87 | 1.51 | (2.00, 1.40) | 0 |
+| Claude Opus 5.6 | Anthropic | 1.92 | 0.52 | (1.22, 0.49) | 0 |
+| Gemini 4 Hydrogen | Google | 1.93 | 0.98 | (1.26, 0.40) | 26 |
+| Kimi K2.6 | Moonshot | 1.94 | 1.29 | (1.41, 0.86) | 8 |
+| Amazon Ergo 1.0 | Amazon | 1.98 | 0.90 | (1.76, 1.26) | 0 |
+| MiniMax M4 | MiniMax | 2.00 | 1.22 | (0.89, 0.56) | 0 |
+| Gemini 4 Carbon | Google | 2.02 | 0.95 | (1.37, 0.73) | 109 |
+| Qwen 4 Max | Qwen | 2.20 | 1.54 | (1.36, 0.50) | 0 |
+| GPT-5.4 | OpenAI | 2.32 | 1.46 | (1.60, 0.81) | 0 |
+| Muse Ember 1.1 | Meta | 2.32 | 1.27 | (1.59, 1.58) | 0 |
+| GLM 5.3 | Zhipu | 2.59 | 0.95 | (1.54, 0.85) | 0 |
+| Mistral L 4 | Mistral | 2.77 | 0.91 | (1.63, 1.18) | 2 |
+| GPT-6 Luna | OpenAI | 2.85 | 1.58 | (1.00, 0.72) | 0 |
+| GPT-6 Sol | OpenAI | 2.88 | 1.32 | (0.93, 0.76) | 0 |
+| GPT-5.6 Sol | OpenAI | 2.96 | 1.33 | (1.13, 0.97) | 0 |
+| GPT-6.2 Sol | OpenAI | 3.00 | 1.02 | (0.84, 0.60) | 0 |
+| GPT-6.3 Astra | OpenAI | 3.08 | 1.10 | (1.39, 0.50) | 0 |
+| GPT-6.2 Astra | OpenAI | 3.08 | 1.22 | (0.94, 0.30) | 0 |
+| GPT-6.1 Terra | OpenAI | 3.14 | 1.57 | (0.89, 0.88) | 0 |
+| Gemma 4 | Google | 3.28 | 1.45 | (0.93, 0.50) | 0 |
+| GPT-6.1 Sol | OpenAI | 3.28 | 1.43 | (0.72, 0.31) | 0 |
+| GPT-6 Astra | OpenAI | 3.31 | 1.42 | (0.80, 0.37) | 0 |
+| Claude Haiku 4.5 | Anthropic | 3.45 | 0.33 | (0.78, 0.74) | 0 |

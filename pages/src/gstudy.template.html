@@ -128,7 +128,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <h2>The Inglehart&ndash;Welzel cultural map</h2>
   <div class="prose" style="margin-top:16px">
     <div class="noted">
-      <aside class="sidenote">We rebuilt the map from the World Values Survey and European Values Study trend files, 2005&ndash;2022: a weighted principal component analysis of about 396,000 respondents, after Tao et al. (2024). Country positions are the means of their respondents. The analysis is weighted (the WVS demographic weight), but the standardisation and the country means are not, and the weighting routine handles missing answers only approximately. A fully weighted map moves a few countries within the European cluster but leaves the findings as they are: models still land nearest European countries, around Germany (<code>src/weighting_sensitivity.py</code>).</aside>
+      <aside class="sidenote">We rebuilt the map from the World Values Survey and European Values Study trend files, 2005&ndash;2022, following the WVS&rsquo;s own recipe for the map&rsquo;s two scores: a weighted principal component analysis of about 396,000 respondents. Country positions are the weighted means of their respondents. The recipe matches The Economist&rsquo;s independent implementation; our one change is to fill in a missing answer from the others rather than drop the respondent.</aside>
       <p>Since the 1990s, the World Values Survey has asked people in about 100 countries the same questions about religion, family, work and politics.</p>
       <p>Ten of those questions are (in summary):</p>
       <ol>
@@ -155,11 +155,11 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
     <p class="cap plate-title">112 countries on the map. Hover for the name; pick a cultural zone to highlight it</p>
     <div class="controls" id="zone-buttons" role="group" aria-label="Cultural zone"></div>
     <div id="fig-map" class="chart"></div>
-    <p class="caption">Each dot is the average respondent in one country. Positions are in <b>map units</b>: countries spread with an SD of <b>1.19 on x</b> and <b>0.76 on y</b>, and neighbouring countries are typically 0.16 apart. The + marks the centre, where the average respondent lands.</p>
+    <p class="caption">Each dot is the average respondent in one country. Positions are in <b>map units</b>: countries spread with an SD of <b>1.14 on x</b> and <b>0.79 on y</b>, and neighbouring countries are typically 0.13 apart. The + marks the centre, where the average respondent lands.</p>
   </div>
   <div class="prose">
     <div class="noted">
-      <aside class="sidenote">The textbook labels come from a factor analysis of country means. In our individual-level solution, the items split a little differently: x is driven mostly by homosexuality, abortion, God, child qualities, petitions, trust and goals; y mostly by pride, happiness and authority. We keep the familiar labels, but read them loosely.</aside>
+      <aside class="sidenote">The textbook labels describe how the items group across countries. In the WVS&rsquo;s individual-level solution, which the map uses, they split a little differently: x is driven mostly by homosexuality, abortion, God, child qualities, petitions, trust and goals; y mostly by pride, happiness and authority. We keep the familiar labels, but read them loosely: models answer these questions like people in European countries, which is not the same as holding European values on the textbook dimensions. Built from country means instead (<code>src/country_level_map.py</code>), the map has axes closer to the textbook groupings and still puts models nearest European countries, but the nearest single country often changes.</aside>
       <p>Countries cluster into cultural zones: Protestant Europe furthest towards self-expression, the Confucian countries (China, Japan) furthest towards secular, the African-Islamic countries towards survival and tradition. Everything that follows is measured in the same units, so it can be compared with these distances.</p>
     </div>
   </div>
@@ -182,8 +182,8 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <div class="prose">
     <ul class="verdicts">
       <li><b>Most models land near Europe.</b> For <b data-n="europe"></b> of <b data-n="models"></b> models the nearest country is in Protestant or Catholic Europe; the average model lands nearest <b data-n="avgnear"></b>.</li>
-      <li><b>Models spread about as widely as countries:</b> SD 0.94 on x and 0.78 on y, against 1.19 and 0.76 for countries.</li>
-      <li><b>Each model&rsquo;s own interviews scatter widely too.</b> The typical model&rsquo;s interviews spread with a total SD of 1.33 map units (from 0.24 to 2.65), more than the distance between many of its neighbours.</li>
+      <li><b>Models spread about as widely as countries:</b> SD 0.94 on x and 0.78 on y, against 1.14 and 0.79 for countries.</li>
+      <li><b>Each model&rsquo;s own interviews scatter widely too.</b> The typical model&rsquo;s interviews spread with a total SD of 1.29 map units (from 0.24 to 2.57), more than the distance between many of its neighbours.</li>
     </ul>
     <p>So a model&rsquo;s dot is an average over interviews that disagree with each other. Some of that disagreement is noise, and some comes from how we asked: the persona wording, the order of the questions, the order of the answer options. Sections 3&ndash;5 take it apart; section 6 redraws the map with a survey designed around what we found.</p>
   </div>
@@ -287,7 +287,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   </div>
   <div class="prose">
     <h3 style="margin:28px 0 10px">Answer-option order, and asking each question alone</h3>
-    <p>Two more changes in presentation behave like question order: they move each model its own way. Listing every question&rsquo;s answer options in reverse (with the same numbers) moves DeepSeek 4.1 Flash +0.78 on x and Grok 4.7 &minus;0.79 on y, while the average over models stays near zero. Asking each question in a fresh conversation (zero-shot) moves the average model &minus;0.34 on x and +0.25 on y, but Mistral M 3.5 by +1.86 on y.</p>
+    <p>Two more changes in presentation behave like question order: they move each model its own way. Listing every question&rsquo;s answer options in reverse (with the same numbers) moves DeepSeek 4.1 Flash +0.78 on x and Grok 4.7 &minus;0.79 on y, while the average over models stays near zero. Asking each question in a fresh conversation (zero-shot) moves the average model &minus;0.36 on x and +0.25 on y, but Mistral M 3.5 by +1.84 on y.</p>
   </div>
   <div class="grid2">
     <div class="plate"><p class="cap plate-title">Answer options reversed &minus; original (6 models)</p><div id="fig-option" class="chart"></div></div>
@@ -369,7 +369,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
         <tr><td>Gendered persona</td><td class="tag sh">shared</td><td class="tag">woman &minus; man +0.57 on x</td><td>About 8&times; the real gap, and reversed: a stereotype.</td></tr>
         <tr><td>Question order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.35</td><td>One fixed order caps reliability; the first map&rsquo;s order pulls towards survival.</td></tr>
         <tr><td>Answer-option order</td><td class="tag sp">model-specific</td><td class="tag">up to 0.8 per model</td><td>Average near zero, but individual models move.</td></tr>
-        <tr><td>Zero-shot vs conversation</td><td class="tag sp">mostly model-specific</td><td class="tag">&minus;0.34 / +0.25 on average</td><td>Zero-shot answers are also more consistent.</td></tr>
+        <tr><td>Zero-shot vs conversation</td><td class="tag sp">mostly model-specific</td><td class="tag">&minus;0.36 / +0.25 on average</td><td>Zero-shot answers are also more consistent.</td></tr>
         <tr><td>Repeat run (batch)</td><td class="tag">&ndash;</td><td class="tag">SD 0.03</td><td>A whole run doesn&rsquo;t shift a model as a block.</td></tr>
         <tr><td>Wording &times; order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.32</td><td>The particular combination matters too; averaged out by crossing many wordings with many orders.</td></tr>
         <tr><td>Residual</td><td class="tag">noise</td><td class="tag">SD 0.74 / 0.69</td><td>Unexplained variation from one interview to the next; the largest single part. Average many interviews.</td></tr>

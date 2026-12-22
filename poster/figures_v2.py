@@ -39,8 +39,17 @@ LANGS = [("NB", "Norway", "Norwegian"), ("DA", "Denmark", "Danish"), ("SV", "Swe
          ("DE", "Germany", "German"), ("KA", "Georgia", "Georgian")]
 
 
+POSTER_LAST_EXPERIMENT = 120030   # the poster's 28 models (13 vendors); later balanced runs are on the dashboard
+
+
 def balanced():
+    """The poster's balanced-survey models: complete runs up to POSTER_LAST_EXPERIMENT."""
     df, dropped = B.load()
+    df = df[df.experiment_id <= POSTER_LAST_EXPERIMENT].reset_index(drop=True)
+    for k, c in (("m", "model"), ("o", "order"), ("p", "persona")):   # re-index the subset, as B.load() does
+        df[k] = pd.factorize(df[c], sort=True)[0]
+    df["mo"] = pd.factorize(df.model + "|" + df.order, sort=True)[0]
+    df["mr"] = pd.factorize(df.model + "|" + df.option_order, sort=True)[0]
     return df, dropped
 
 
@@ -68,7 +77,7 @@ def language_runs(matched=True):
 def english_matched():
     """The balanced survey in English, only the interviews asked with the options as printed: the baseline that
     language_runs() is compared with."""
-    en, dropped = balanced()
+    en, dropped = B.load()
     return en[en.rev == 0], dropped
 
 
