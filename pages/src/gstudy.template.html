@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Where a model lands depends on how you ask</title>
+<title>Noise in LLM survey responses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -109,7 +109,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
 
 <header>
   <p class="kicker">Human values in language models &middot; G-study</p>
-  <h1>Where a model lands depends on how you ask</h1>
+  <h1>Noise in LLM survey responses</h1>
   <p class="lede">Ask a language model the ten survey questions behind the Inglehart&ndash;Welzel cultural map, and it lands somewhere among the world&rsquo;s countries. Ask it slightly differently, and it lands somewhere else. How much of a model&rsquo;s position belongs to the model? This page starts from our first map, takes apart what moved the models on it, and ends with a redesigned survey that holds up much better.</p>
   <ol class="toc">
     <li><a href="#map">1 &middot; The cultural map</a></li>
@@ -196,7 +196,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <div class="prose" style="margin-top:16px">
     <div class="noted">
       <aside class="sidenote">Generalizability theory (Cronbach et al. 1972; Brennan 2001) was built for exactly this question about human tests: how much of a score belongs to the person, and how much to the rater, the form or the occasion.</aside>
-      <p>We treated each choice in how we asked as a <i>facet</i> and varied it on purpose, then used <b>generalizability theory</b> to split the variation in positions into one part per facet. We fitted Bayesian crossed random-effects models to the first map&rsquo;s interviews (about 100 models in English) and to fully crossed designs (10 personas &times; 10 question orders) for 6 models. The question language moves models a long way too; it gets its own page, so this page keeps to English.</p>
+      <p>We treated each choice in how we asked as a <i>facet</i> and varied it on purpose, then used <b>generalizability theory</b> to split the variation in positions into one part per facet. We fitted Bayesian crossed random-effects models to the first map&rsquo;s interviews (about 100 models in English) and to fully crossed designs (10 personas &times; 10 question orders) for 6 models. The question language moves models a long way too; it gets <a href="language.html">its own page</a>, so this page keeps to English.</p>
     </div>
     <p>Each facet can move models in two ways. It can move <b class="sh">all models alike</b>, which shifts the whole cloud and changes where models sit among countries. Or it can move <b class="sp">each model its own way</b>, which changes how models compare with each other.</p>
   </div>
@@ -375,7 +375,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
     <ul class="verdicts">
       <li>Vary the question order and the answer-option order; a balanced design needs only 10 orders.</li>
       <li>Use several persona wordings, not only &ldquo;average&rdquo; ones.</li>
-      <li>Keep the question language fixed within a comparison: it moves models a long way (it gets its own page).</li>
+      <li>Keep the question language fixed within a comparison: it moves models a long way (see <a href="language.html">the language page</a>).</li>
       <li>Spend calls on new wordings and orders rather than repeating the same prompt: each new interview averages out the residual just as well, and averages out the wording and order effects too.</li>
       <li>Treat relative claims (&ldquo;A answers more secular than B&rdquo;) as sturdier than absolute ones (&ldquo;A is at Norway&rdquo;).</li>
     </ul>
