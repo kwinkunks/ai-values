@@ -1,0 +1,56 @@
+EVS waves kept: 5.0.0 (2022-06-08)=66280, 5.0.0 (2022-05-16)=59438
+WVS waves kept: WVS5 v.20180912=83975, WVS6 v.20201117=89565, WVS7 v.5.0=97220
+Combined: 396182 weighted respondents; Y003 range now [-2.0, 2.0]
+psych cor.wt reproduced: max |diff| vs saved item_correlations = 3.05e-16
+principal() on psych r reproduces saved weights: max |diff| = 3.79e-15
+
+Items
+      missing %   mean  weighted mean  psych weighted mean     sd  weighted sd
+F063      3.239  7.195          7.185                6.952  3.212        3.216
+Y003      2.468  0.197          0.193                0.188  1.138        1.138
+F120      4.938  3.843          3.816                3.628  3.062        3.053
+G006      4.659  1.569          1.568                1.494  0.733        0.732
+E018      5.853  1.538          1.536                1.446  0.728        0.726
+Y002      4.899  1.797          1.796                1.708  0.619        0.618
+A008      0.973  1.894          1.895                1.876  0.714        0.714
+F118      8.874  3.910          3.893                3.551  3.395        3.391
+E025      7.349  2.127          2.133                1.976  0.824        0.821
+A165      3.500  1.725          1.728                1.667  0.447        0.445
+
+Correlations, psych vs jointly-observed weighted: median |diff| 0.009, max 0.053
+  largest: F118-E025: psych -0.330, pairwise -0.383
+
+Variant A reproduces country_centroids.csv: max |diff| = 0.00e+00
+
+variant                                           A           B           C           D
+country shift median                          0.000       0.013       0.016       0.090
+country shift max                             0.000       0.019       0.389       0.382
+largest shift                               Albania     Denmark    Portugal    Portugal
+countries whose nearest country changes           0           2          21          36
+model shift median                            0.000       0.017       0.017       0.076
+model shift max                               0.000       0.020       0.020       0.154
+models whose nearest country changes              0           0           4           6
+models nearest a European country          37 of 41    37 of 41    36 of 41    37 of 41
+nearest to the model mean                   Germany     Germany     Germany     Germany
+model median x, y                        1.98, 1.10  2.00, 1.10  2.00, 1.10  1.93, 1.15
+
+C: nearest country changes: Claude Fable 5.2: Croatia -> Italy; Claude Opus 5.6: Andorra -> Finland; Claude Sonnet 5.6: Germany -> Czechia; Muse Spark Open: Germany -> Japan
+
+D: nearest country changes: Claude Fable 5.2: Croatia -> Italy; Claude Opus 5.6: Andorra -> Finland; Claude Sonnet 5.6: Germany -> Czechia; DeepSeek 3.2: Austria -> Luxembourg; MAI Thinking 1: Macau SAR -> Czechia; Muse Spark Open: Germany -> Japan
+
+For scale, in A: median distance from a country to its nearest country 0.158
+C: countries moving most: Portugal 0.39, Argentina 0.20, Slovakia 0.19, Malta 0.15, Croatia 0.15, North Macedonia 0.15; 13 countries move more than 0.1
+D: countries moving most: Portugal 0.38, Malta 0.22, Australia 0.22, Argentina 0.19, China 0.18, Nicaragua 0.18; 49 countries move more than 0.1
+
+Loadings (score weights), A vs D:
+        A x    A y    D x    D y
+F063 -0.185 -0.215 -0.157 -0.245
+Y003  0.152  0.181  0.133  0.196
+F120  0.263  0.091  0.253  0.093
+G006 -0.083  0.492 -0.100  0.481
+E018 -0.014  0.329 -0.023  0.315
+Y002  0.180 -0.081  0.208 -0.129
+A008 -0.238  0.493 -0.256  0.483
+F118  0.310 -0.011  0.313 -0.018
+E025 -0.273  0.128 -0.272  0.094
+A165 -0.225  0.149 -0.213  0.105

@@ -128,7 +128,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <h2>The Inglehart&ndash;Welzel cultural map</h2>
   <div class="prose" style="margin-top:16px">
     <div class="noted">
-      <aside class="sidenote">We rebuilt the map from the World Values Survey and European Values Study trend files, 2005&ndash;2022: a weighted principal component analysis of about 396,000 respondents, after Tao et al. (2024). Country positions are the means of their respondents.</aside>
+      <aside class="sidenote">We rebuilt the map from the World Values Survey and European Values Study trend files, 2005&ndash;2022: a weighted principal component analysis of about 396,000 respondents, after Tao et al. (2024). Country positions are the means of their respondents. The analysis is weighted (the WVS demographic weight), but the standardisation and the country means are not, and the weighting routine handles missing answers only approximately. A fully weighted map moves a few countries within the European cluster but leaves the findings as they are: models still land nearest European countries, around Germany (<code>src/weighting_sensitivity.py</code>).</aside>
       <p>Since the 1990s, the World Values Survey has asked people in about 100 countries the same questions about religion, family, work and politics.</p>
       <p>Ten of those questions are (in summary):</p>
       <ol>

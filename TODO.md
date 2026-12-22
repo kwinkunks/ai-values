@@ -32,6 +32,20 @@ in every language restores the full design, and also measures the option effect 
 - [x] The G-study page (`pages/gstudy.html`) rebuilt with all 41 balanced-survey models (with the data-completeness
   table for remark 2).
 
+## Map weighting (review remark 3)
+
+The map's PCA is S017-weighted but its standardisation and country means are not, and psych's `cor.wt()` mishandles
+missing answers (see README, step 2). `src/weighting_sensitivity.py` compares the variants; the findings hold, but some
+nearest-country assignments change. Do this together with the language rerun, so everything is rebuilt once:
+
+- [ ] Switch `src/compute_weights.py` to variant D: weighted means and SDs over each item's respondents, weighted
+  pairwise correlations over jointly observed respondents (computed in Python, then `principal()` on the matrix),
+  S017-weighted country means.
+- [ ] Rebuild everything downstream: `out/` coordinates, centroids, correlations and country ellipses,
+  `out/coords.js`, `out/coords_lang.js`, the pages, the poster figures, and the G-study fits (positions change).
+- [ ] Update the README, the G-study page's map note and the `compute_weights.py` docstring, which describe the
+  current conventions.
+
 ## Refusals (review remark 2)
 
 Some models decline to answer as a person, and the refusal lasts the rest of the interview. It depends on the

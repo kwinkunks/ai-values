@@ -21,7 +21,11 @@ Reproduces Tao et al. (2024)'s workflow but fixes its errors:
 Case weighting is S017, the WVS demographic weight (matching the WVS SPSS
 syntax and Tao et al.). NB S018 is deliberately NOT used: it is S017 rescaled so
 each survey sums to N=1000 and is meant to REPLACE S017 for equal-country
-pooling, never to be multiplied by it. Requires R with `psych` (installed on
+pooling, never to be multiplied by it. Only the PCA's correlations are weighted: the
+standardisation params and the country centroids are unweighted, and psych's
+weighted correlations (cor.wt) treat missing answers only approximately. See
+src/weighting_sensitivity.py for a fully weighted map and how little it changes.
+Requires R with `psych` (installed on
 first run) and the licensed WVS/EVS .dta files in data/.
 
 Usage:
