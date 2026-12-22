@@ -25,7 +25,7 @@ Answer-option order is a fixed facet (both presentations, weighted equally, are 
 | σ_δ (relative error, map units) | 0.21 [0.20, 0.22] | 0.17 [0.16, 0.18] |
 | σ_Δ (absolute error, map units) | 0.26 [0.24, 0.32] | 0.18 [0.17, 0.21] |
 
-Predicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94.
+Predicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94. That prediction borrowed variance components from other model sets (6 to 105 models) and other universes, so it is a rough guide, not a test: G depends on the design, on how widely the compared models spread, and on which conditions count as error.
 
 ## Data completeness
 

@@ -243,7 +243,10 @@ def main():
     L.append(f"| Φ (absolute: a model's place on the map) | {ci(PHI['x'])} | {ci(PHI['y'])} |")
     L.append(f"| σ_δ (relative error, map units) | {ci(G['x_se'])} | {ci(G['y_se'])} |")
     L.append(f"| σ_Δ (absolute error, map units) | {ci(PHI['x_se'])} | {ci(PHI['y_se'])} |")
-    L.append("\nPredicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94.")
+    L.append("\nPredicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94. That prediction borrowed "
+             "variance components from other model sets (6 to 105 models) and other universes, so it is a rough guide, "
+             "not a test: G depends on the design, on how widely the compared models spread, and on which conditions "
+             "count as error.")
 
     comp = completeness(df)
     short = comp[comp.dropped > 0]

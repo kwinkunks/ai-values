@@ -27,9 +27,12 @@ the part specific to each model. Map units, per axis (x / y).
 | **Persona × order combination** (three-way, model × persona × order) | 0.10 / 0.05 | 0.34 / 0.30 | Replicated full crossing, 6 models |
 | **Residual** (pure repeat: same model, persona and order, a different conversation) | 0.73 / 0.67 (0.75–0.85 where not separated) | varies a lot by model (Mistral M 3.5 0.46 / 0.25, DeepSeek 4.1 Flash 1.07 / 1.03) | Replicated full crossing; all |
 
-Reliability of a model's position: 0.90 / 0.87 with 10 personas in English with one order (0.96 / 0.95 with 30);
-0.54 / 0.36 for one fixed order × 10 personas when question order counts as noise (6 similar models), 0.86 / 0.79
-with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 personas.
+Reliability belongs to a measurement design, a set of models and a universe of conditions (what counts as error), not
+to the questionnaire. The values below differ on all three, so compare them only with that in mind (see Reliability):
+0.90 / 0.87 with 10 personas in English with one order, which counts as part of the model (105 models; 0.96 / 0.95 with
+30); 0.55 / 0.32 for one fixed order × 10 personas when question order counts as error (6 similar models), 0.86 / 0.76
+with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 personas (25 models); 0.94 / 0.88 for the balanced
+survey (41 models, 10 orders, both option orders, 30 personas).
 
 ### What we conclude
 
@@ -235,17 +238,25 @@ to question order (SD ≈ 0.35). It is a further reason that comparisons between
 
 ## Reliability
 
-How reliably a model's position is measured, by what we treat as noise:
+How reliably a model's position is measured. G is not a property of the questionnaire: it depends on the design (how
+many personas, orders, languages), on the models compared (G is the models' spread relative to error, so a set of
+similar models gives a lower G than a varied one) and on the universe (which conditions count as error rather than as
+part of the model). Each row states all three; rows from different studies are not directly comparable.
 
-| If the position should hold across… | Design | G (x / y) |
-|---|---|---|
-| personas and runs (English, standard order) | 10 personas × 1 run | 0.90 / 0.87 |
-| | 30 personas × 1 run | 0.96 / 0.95 |
-| …and question orders (English) | 30 personas, all in one fixed order | 0.60 / 0.69 |
-| …and languages (matrix components) | 1 language × 10 personas | 0.52 / 0.69 |
-| | 3 languages × 10 | 0.74 / 0.85 |
-| | 7 languages × 10 | 0.85 / 0.91 |
-| | 10 languages × 10 | 0.88 / 0.93 |
+| If the position should hold across… | Models | Design | G (x / y) |
+|---|---|---|---|
+| personas and runs (English, standard order; the order's effect counts as part of the model) | 105 (Phase 1) | 10 personas × 1 run | 0.90 / 0.87 |
+| | | 30 personas × 1 run | 0.96 / 0.95 |
+| …and question orders (English) | 9 (Phase 4) | 30 personas, all in one fixed order | 0.60 / 0.69 |
+| | 6 (full crossing) | 1 order × 10 personas | 0.55 / 0.32 |
+| | | 10 orders × 10 personas | 0.86 / 0.76 |
+| …and question orders, with answer-option order fixed (English) | 41 (balanced survey) | 10 orders, both option orders, 30 personas | 0.94 / 0.88 |
+| …and languages (matrix components) | 25 (Phase 3) | 1 language × 10 personas | 0.52 / 0.69 |
+| | | 3 languages × 10 | 0.74 / 0.85 |
+| | | 7 languages × 10 | 0.85 / 0.91 |
+| | | 10 languages × 10 | 0.88 / 0.93 |
+
+The full-crossing and balanced rows are on the current map; the others come from the earlier map.
 
 A repeat run doesn't shift a model as a block (run SD ≈ 0.03 everywhere): asking again is just another draw of the residual, which is large (SD ≈ 0.8).
 
