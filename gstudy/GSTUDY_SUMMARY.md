@@ -70,7 +70,7 @@ with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 personas.
 effects), `fig_order_god_vs_homosexuality.png` and `order_full.png` (question order), `fig_option_order.png`
 (answer-option order), `fig_language_shift_vectors.png` and `fig_language_mean_shifts.png` (language),
 `fig_language_panels.png` (models against the people who answered in each language; these three now from the balanced
-language study, 9 models × 5 languages, 30 interviews each; the matrix versions are kept as `*_phase3.png`),
+language study, 9 models × 5 languages; each comparison uses the 15 persona slots with the answer options as printed in English, on both sides, since only English has a reversed questionnaire; the matrix versions are kept as `*_phase3.png`),
 `fig_rank_stability.png`,
 `fig_consistency_lean.png`, `fig_zeroshot_main.png`, `fig_gender_shift.png`, `fig_gender_women_minus_men.png` and
 `fig_measurement_invariance.png` (item structure, LLMs vs people).

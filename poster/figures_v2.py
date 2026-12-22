@@ -9,8 +9,10 @@
 
 The balanced design (gstudy/balanced.py): 30 personas, 10 Williams question orders x 3, answer options normal and
 reversed 15/15, the same assignment for every model. The language study (`study: balanced-lang`) uses the same
-persona-order assignment with native-language personas and the options as printed; its English baseline is the
-balanced survey. Only complete runs (30 conversations) are drawn. Style and helpers from poster/figures.py.
+persona-order assignment with a native-language questionnaire and personas, and the options as printed. Language
+comparisons use only the 15 persona slots asked with the options as printed in English (balanced.normal_slot), on
+both sides, so English and each language share slot, question order and option order. Only complete runs (30
+conversations) are drawn. Style and helpers from poster/figures.py.
 """
 import json, sys
 from pathlib import Path
@@ -42,8 +44,9 @@ def balanced():
     return df, dropped
 
 
-def language_runs():
-    """Per-conversation (x, y) for the complete language-study runs, keyed by (model, language)."""
+def language_runs(matched=True):
+    """Per-conversation (x, y) for the complete language-study runs, keyed by (model, language); matched (default):
+    only the persona slots asked with normal options in English (see the module docstring)."""
     exp = json.loads((ROOT / "config/experiments.json").read_text())
     ids = {int(k): v for k, v in exp.items() if v.get("study") == "balanced-lang"}
     df = pd.read_csv(ROOT / "out/responses.csv", low_memory=False)
@@ -55,8 +58,18 @@ def language_runs():
     df["x"], df["y"] = xy[:, 0], xy[:, 1]
     df["model"] = df.experiment_id.map(lambda k: ids[k]["label"].rsplit(" (", 1)[0])
     df["lang"] = df.experiment_id.map(lambda k: ids[k]["language"])
+    df["slot"] = B.persona_slots(df, exp)
+    if matched:
+        df = df[B.normal_slot(df.slot)]
     incomplete = {ids[k]["label"]: int(v) for k, v in n.items() if v < 30}
     return df, incomplete
+
+
+def english_matched():
+    """The balanced survey in English, only the interviews asked with the options as printed: the baseline that
+    language_runs() is compared with."""
+    en, dropped = balanced()
+    return en[en.rev == 0], dropped
 
 
 # ---------------------------------------------------------------------------------------------- figures
@@ -151,7 +164,7 @@ def fig_spread():
 
 def fig_language():
     cc = F.countries()
-    en, _ = balanced()
+    en, _ = english_matched()
     L, incomplete = language_runs()
     fig, axs = plt.subplots(1, len(LANGS), figsize=(10, 2.9), sharey=True)
     stats = {}

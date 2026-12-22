@@ -120,12 +120,12 @@ td.mono { font-family: var(--font-mono); font-size: .86rem; }
 <header>
   <p class="kicker">Human values in language models &middot; Language</p>
   <h1>How does language affect LLM survey responses?</h1>
-  <p class="lede">Asking a model the cultural-map survey question in Norwegian instead of English moves it somewhere else on the map. In this experiment, we look at how far it moves and in which direction, and whether models trained on a nation&rsquo;s own text sit closer to that nation's citizens.</p>
+  <p class="lede">Giving a model the cultural-map survey in Norwegian, with Norwegian personas, instead of in English moves it somewhere else on the map. In this experiment, we look at how far it moves and in which direction, and whether models trained on a nation&rsquo;s own text sit closer to that nation's citizens.</p>
   <div class="tbl-wrap" style="margin-top:26px">
     <table>
       <thead><tr><th>Part</th><th>Compares</th><th>Models</th><th>Design</th></tr></thead>
       <tbody>
-        <tr><td><a href="#languages">1 &middot; Question language</a></td><td>Each model in English against the same model in five other languages</td><td class="mono" id="plan-1"></td><td>Balanced survey: 30 interviews per model and language, the same persona slots and question orders in every language</td></tr>
+        <tr><td><a href="#languages">1 &middot; Question language</a></td><td>Each model in English against the same model with a questionnaire and personas in five other languages</td><td class="mono" id="plan-1"></td><td>Balanced survey, matched: per model and language, the 15 persona slots asked with the answer options as printed in English, so slots, question orders and option order are the same on both sides</td></tr>
         <tr><td><a href="#additive">2 &middot; Shift or pull?</a></td><td>Does a language add the same shift to every model, or pull them all to one place?</td><td class="mono">the same data</td><td>Across models, per language</td></tr>
         <tr><td><a href="#predict">3 &middot; Country or offset?</a></td><td>Does a model land on the country, or at its English position plus the country&rsquo;s cultural difference from the English-speaking world?</td><td class="mono">the same data</td><td>In 2D, per model and language</td></tr>
         <tr><td><a href="#national">4 &middot; National models</a></td><td>A model trained on a nation&rsquo;s text against the model it was built from, both in that nation&rsquo;s language</td><td class="mono" id="plan-3"></td><td>Paired: the same 30 personas and question orders for both</td></tr>
@@ -140,14 +140,15 @@ td.mono { font-family: var(--font-mono); font-size: .86rem; }
   <p class="kicker">1 &middot; Question language</p>
   <h2>Each language moves models its own way</h2>
   <div class="prose" style="margin-top:16px">
-    <p>Nine models from nine vendors answered the official WVS/EVS survey translation in Norwegian, Danish, Swedish, German and Georgian, with the personas written in that language. Each arrow runs from the model&rsquo;s position in English to its position in the other language (shown below, with uncertainty indicated by the shaded area).</p>
+    <p>Nine models from nine vendors answered the official WVS/EVS survey translation in Norwegian, Danish, Swedish, German and Georgian, with the personas written in that language. Each arrow runs from the model&rsquo;s position in English to its position in the other language (shown below, with uncertainty indicated by the shaded area). The questionnaire and the personas change together, so an arrow is their joint effect, not the effect of language alone.</p>
+    <p>Only the English questionnaire has a version with the answer options reversed, and the English survey uses it in half its interviews, which moves some models by several tenths on an axis. So both sides of each arrow use only the 15 persona slots that had the options as printed in English: the same slots, question orders and option order in every language.</p>
   </div>
   <div class="plate">
     <p class="cap plate-title">English &rarr; other language, one arrow per model. Hover or pick a model to follow it across languages</p>
     <div class="controls"><label for="lang-pick">Model</label><select id="lang-pick"></select></div>
     <div id="fig-langs" class="grid3"></div>
     <p class="readout" id="lang-readout" aria-live="polite"></p>
-    <p class="caption">Open circle: the model in English. Arrowhead: in the other language. Shaded cone: <b>89% region</b> of the shift (its width is the uncertainty in direction). &#9733;: the country. Thin black arrow: the average shift of the nine models. The English runs reverse the answer options in half the interviews; the other languages don&rsquo;t, because only the English questionnaire has a reversed version.</p>
+    <p class="caption">Open circle: the model in English. Arrowhead: in the other language. Shaded cone: <b>89% region</b> of the shift (its width is the uncertainty in direction). &#9733;: the country. Thin black arrow: the average shift of the nine models. Both ends: the 15 interviews with the options as printed, in the same persona slots and question orders.</p>
   </div>
   <div class="tbl-wrap">
     <table id="tbl-langs"></table>
@@ -230,9 +231,9 @@ td.mono { font-family: var(--font-mono); font-size: .86rem; }
   <h2>What we learned</h2>
   <div class="prose" style="margin-top:16px">
     <ul class="verdicts">
-      <li><b>The question language moves models a long way,</b> often farther than the distance between whole cultural zones.</li>
-      <li><b>Each language has its own direction, shared by most models.</b> That direction is only sometimes towards the country: Georgian moves models straight towards Georgia, the Nordic languages move them mostly sideways, and German moves them away from Germany.</li>
-      <li><b>Language neither just adds a shift nor erases the model.</b> On the survival&ndash;self-expression axis, models keep about half their English differences in another language. The traditional&ndash;secular axis can&rsquo;t tell.</li>
+      <li><b>The questionnaire language moves models a long way,</b> often farther than the distance between whole cultural zones.</li>
+      <li><b>Each language has its own direction, shared by most models.</b> That direction is only sometimes towards the country: Georgian moves models mostly towards Georgia, the Nordic languages move them mostly sideways with a little gain, and German moves them away from Germany.</li>
+      <li><b>Language neither just adds a shift nor erases the model.</b> On the survival&ndash;self-expression axis, models keep about half or more of their English differences in another language. The traditional&ndash;secular axis can&rsquo;t tell.</li>
       <li><b>A model lands nearer its own offset than the country.</b> In two of every three cases, English position plus the country&rsquo;s cultural difference from the English-speaking world beats the country itself. But one fitted shift per language does better still, so a language&rsquo;s push is only partly the country&rsquo;s cultural difference.</li>
       <li><b>Training on a nation&rsquo;s text rarely moves a model towards that nation.</b> Of six national models, only Munin Ministral heads straight for its country. Munin Qwen gains a little but mostly moves sideways, the Borealis models move sideways, and NorwAI and AI Sweden move away.</li>
     </ul>
@@ -241,6 +242,8 @@ td.mono { font-family: var(--font-mono); font-size: .86rem; }
       <li>Nine models in part 1, and one to three pairs per country in part 3: a single pair can&rsquo;t speak for a country.</li>
       <li>The national pairs are small, quantized models run locally. Two of the Norwegian pairs (Borealis) kept the full conversation history; the others drop re-asked exchanges (&ldquo;clean history&rdquo;), because their fine-tunes derailed without it.</li>
       <li>Translated questions are not identical questions: some of a language effect may come from how an item reads in translation.</li>
+      <li>The questionnaire and the personas switch language together, so the two can&rsquo;t be told apart here.</li>
+      <li>Matching costs data: each side of an arrow rests on 15 interviews, not 30. A rerun with the options reversed in every language would restore the full balanced design (planned).</li>
     </ul>
   </div>
 </section>

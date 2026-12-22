@@ -96,7 +96,7 @@ def unscored(g):
 # ------------------------------------------------------------------------------------- 1. the language study
 
 def language_study(cc):
-    en, _ = B.load()
+    en, _ = V2.english_matched()   # matched to the language runs: same slots, orders and option order
     L, _ = V2.language_runs()
     exp = json.loads((ROOT / "config/experiments.json").read_text())
     meta = {}

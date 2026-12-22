@@ -32,6 +32,30 @@ NAMES = {"s_model": "model", "s_order": "question order (all models alike)",
 N_O, N_R, N_P = 10, 2, 30
 
 
+def persona_slots(df, exp):
+    """Persona slot of each interview: its position in its experiment's persona list. The slot fixes the question
+    order (Williams row slot % 10) in every language and, in the English balanced survey, the option order."""
+    import run_experiments as R
+    out = pd.Series(np.nan, index=df.index)
+    for k, g in df.groupby("experiment_id"):
+        cfg = exp[str(k)]
+        personas = R.personas_for(R.load_respondents(R.persona_of(cfg)), cfg.get("batch", "v1"))
+        idx = {C._persona(p): i for i, p in enumerate(personas)}
+        out[g.index] = g.system.map(lambda s: idx.get(C._persona(s), np.nan))
+    if out.isna().any():
+        raise ValueError(f"{int(out.isna().sum())} interviews match no persona slot")
+    return out.astype(int)
+
+
+def normal_slot(slot):
+    """True for the 15 persona slots asked with the answer options as printed in the English balanced survey (the
+    others are reversed, run_experiments.options_reversed). The other languages print every option list in its
+    normal order, so comparing a language with English on these slots only matches persona slot, question order and
+    option order; the 15 reversed English slots would otherwise add about half each model's option effect."""
+    slot = np.asarray(slot)
+    return (slot + slot // 10) % 2 == 0
+
+
 def load(min_personas=30):
     """Balanced-study runs with all 30 personas (paused or partial runs would unbalance the design)."""
     exp = json.loads((ROOT / "config/experiments.json").read_text())
@@ -55,10 +79,14 @@ def load(min_personas=30):
     return df.reset_index(drop=True), dropped
 
 
-def load_language(min_personas=30):
-    """The balanced language study, one row per interview, columns base (model), lang, vendor, x, y: the
-    language-study models in English (from the balanced survey, half of it with the options reversed) and in each
-    language of study 'balanced-lang' (native-language personas, options as printed). Same shape as phase3.load()."""
+def load_language(min_personas=30, matched=True):
+    """The balanced language study, one row per interview, columns base (model), lang, vendor, slot, x, y: the
+    language-study models in English (from the balanced survey) and in each language of study 'balanced-lang'
+    (native-language questionnaire and personas, options as printed). Same shape as phase3.load().
+
+    matched (default): only the 15 persona slots asked with the options as printed in English (normal_slot), in
+    every language, so English and each language share slots, question orders and option order. matched=False keeps
+    all 30 (English then mixes in the reversed options the other languages lack)."""
     exp = json.loads((ROOT / "config/experiments.json").read_text())
     ids = {int(k): v for k, v in exp.items() if v.get("study") == "balanced-lang"}
     W, M, S = (np.loadtxt(ROOT / "out" / f) for f in ("weights.txt", "column_means.txt", "column_sds.txt"))
@@ -71,10 +99,13 @@ def load_language(min_personas=30):
     df["base"] = df.experiment_id.map(lambda k: ids[k]["label"].rsplit(" (", 1)[0])
     df["lang"] = df.experiment_id.map(lambda k: ids[k]["language"])
     df["vendor"] = df.experiment_id.map(lambda k: ids[k]["vendor"])
+    df["slot"] = persona_slots(df, exp)
     en, _ = load(min_personas)
     en = en[en.model.isin(set(df.base))].assign(base=lambda d: d.model, lang="EN")
-    cols = ["base", "lang", "vendor", "x", "y"]
-    return pd.concat([en[cols], df[cols]], ignore_index=True)
+    en["slot"] = persona_slots(en, exp)
+    cols = ["base", "lang", "vendor", "slot", "x", "y"]
+    out = pd.concat([en[cols], df[cols]], ignore_index=True)
+    return out[normal_slot(out.slot)].reset_index(drop=True) if matched else out
 
 
 def fit(df, col, seed=1, draws=2000, tune=1500):

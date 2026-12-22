@@ -232,10 +232,10 @@ def main():
         bl = B.load_language()
         fig_language_panels(bl, bl.groupby(["base", "lang"])[["x", "y"]].mean(), resp, cc,
                             langs=["EN", "NB", "DA", "SV", "DE", "KA"],
-                            note="Dots: each model's mean position when asked\nin that language (9 models; 30 interviews"
-                                 "\neach: 30 personas, 10 question orders x 3;\nEnglish from the balanced survey). Thin "
-                                 "lines\nrun from the model's English position.\nStars: country averages (the "
-                                 "English-\nspeaking countries overlap).")
+                            note="Dots: each model's mean position with that\nlanguage's questionnaire and personas (9\nmodels; 15 interviews "
+                                 "each: the persona\nslots with the options as printed in English,\nthe same slots and "
+                                 "question orders in every\nlanguage). Thin lines run from the model's\nEnglish position. "
+                                 "Stars: country averages\n(the English-speaking countries overlap).")
     rk = fig_rank_stability(df, mean)
     for col, (ranks, rc) in rk.items():
         print(col, "neighbour rank correlations:", [round(r, 2) for r in rc])

@@ -133,6 +133,7 @@ dialog::backdrop { background: rgba(21, 32, 30, 0.35); }
   <div class="dlg-body">
     <p>The Inglehart&ndash;Welzel cultural map summarises ten questions from the World Values Survey and European Values Study on two axes: survival (economic and physical security first) against self-expression (tolerance, trust, having a say) on x, and traditional (religion, family, authority) against secular on y. Each country&rsquo;s point is the mean of its respondents since 2005.</p>
     <p>Tao et al. (2024) extended the idea to language models. Here every model answered the same <i>balanced survey</i>: 30 personas (ways of saying &lsquo;you are an average person&rsquo;), each in one of 10 question orders, with the answer options reversed for half of them, so no model&rsquo;s position rests on one wording or order. A model&rsquo;s point is the mean of its 30 interviews and its ellipse the 80% confidence region of that mean. Hover a model to see its 30 interviews and the line through its family in release order; click to pin it.</p>
+    <p><i>Question language</i> switches to nine models asked with a native-language questionnaire and native-language personas, in Norwegian, Danish, Swedish, German or Georgian. Only the English survey has a reversed version, so each arrow compares the 15 interviews that had the options as printed in English with the same 15 persona slots in the other language: the same question orders and option order on both sides. The arrows show the questionnaire and personas changing together, not language alone. <a href="pages/language.html">More on the language study</a>.</p>
     <p>Your own answers to the questionnaire place you on the same map; nothing leaves your browser. Tao, Y, O Viberg, RS Baker, RF Kizilcec (2024). Cultural bias and cultural alignment of large language models. <i>PNAS Nexus</i> 3(9), <a href="https://doi.org/10.1093/pnasnexus/pgae346" target="_blank">doi:10.1093/pnasnexus/pgae346</a>.</p>
   </div>
 </dialog>
@@ -179,16 +180,18 @@ const P = window.COORDS.map(p => {
   const ell = ai ? { ea: p.ea, eb: p.eb, etheta: p.etheta } : (window.COUNTRY_ELLIPSES || {})[p.country];
   return { ...p, name: p.country, ai, group, col, shape, ell, n: ell && ell.en };
 });
-// Language view: the models of the balanced language study, asked in another language (src/make_language_coords.py).
-// Each keeps its vendor, colour and shape; x, y, ellipse and interviews are its answers in that language, and
-// enx, eny its English position from the main map.
+// Language view: the models of the balanced language study, with a native-language questionnaire and personas
+// (src/make_language_coords.py). Matched design: both sides use only the 15 persona slots asked with the answer
+// options as printed in English, so slot, question order and option order match. Each model keeps its vendor, colour
+// and shape; x, y, ellipse and interviews are its answers in that language, and enx, eny its English mean over the
+// same 15 slots (not its main-map position, which averages all 30 interviews).
 const LANGS = window.LANG_COORDS || {};
 const LP = {};
 for (const [L, v] of Object.entries(LANGS)) {
   LP[L] = v.models.map(m => {
     const b = P.find(p => p.ai && p.name === m.base);
     return b && { ...b, x: m.x, y: m.y, ell: { ea: m.ea, eb: m.eb, etheta: m.etheta }, en: m.en, pts: m.pts,
-                  enx: b.x, eny: b.y, lang: L };
+                  enx: m.enx, eny: m.eny, lang: L };
   }).filter(Boolean);
 }
 let lang = 'EN';
@@ -247,7 +250,7 @@ function detail() {
   const el = document.getElementById('detail'), p = hovered || pinned || you;
   if (!p && lang !== 'EN') {
     const L = LANGS[lang];
-    el.innerHTML = `<p class="hint">The ${LP[lang].length} models of the language study, asked in <b style="color:var(--ink)">${L.name}</b>: hollow marks are their English answers, arrows run to their ${L.name} answers, the black arrow is the mean shift. ${L.country} is ringed. Hover a model for details.</p>`;
+    el.innerHTML = `<p class="hint">${LP[lang].length} models, English (hollow) to a <b style="color:var(--ink)">${L.name}</b> questionnaire and personas (filled); black: the mean shift; ${L.country} ringed. Each side: the 15 interviews with the options as printed. Hover a model for details.</p>`;
     return;
   }
   if (!p) {
@@ -268,7 +271,7 @@ function detail() {
     // -1 straight away), as on pages/language.html
     const c = targetOf(p.lang), L = LANGS[p.lang];
     const d0 = Math.hypot(p.enx - c.x, p.eny - c.y), d1 = Math.hypot(p.x - c.x, p.y - c.y), mv = Math.hypot(p.x - p.enx, p.y - p.eny);
-    el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">asked in ${L.name} &middot; ${p.en} interviews<br>`
+    el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">${L.name} questionnaire and personas &middot; ${p.en} interviews<br>`
       + `English x ${p.enx.toFixed(2)}, y ${p.eny.toFixed(2)} &rarr; ${L.name} ${pos}<br>`
       + `moved ${mv.toFixed(2)}; distance to ${c.name} ${d0.toFixed(2)} &rarr; ${d1.toFixed(2)}<br>`
       + `toward ${c.name}: ${mv ? Math.round(100 * (d0 - d1) / mv) : 0}% of the move</div>`;
@@ -455,7 +458,7 @@ svg.addEventListener('mousemove', ev => {
   if (p !== hovered) { hovered = p; draw(); }
   if (p) {
     tip.style.display = 'block';
-    tip.textContent = p.you ? 'You' : p.lang ? `${p.name} · in ${LANGS[p.lang].name}` : `${p.name} · ${p.region}`;
+    tip.textContent = p.you ? 'You' : p.lang ? `${p.name} · ${LANGS[p.lang].name}` : `${p.name} · ${p.region}`;
     tip.style.left = Math.min(mx + 14, W - tip.offsetWidth - 4) + 'px';
     tip.style.top = (my - 30) + 'px';
     svg.style.cursor = p.ai ? 'pointer' : 'default';

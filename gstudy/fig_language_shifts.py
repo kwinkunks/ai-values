@@ -75,8 +75,9 @@ def design_note(n):
     if PHASE3:
         return (f"{n} models; each arrow end = mean of 10 conversations (one per persona), conversation mode, "
                 "balanced question order.")
-    return (f"{n} models; each arrow end = mean of 30 interviews (30 personas, 10 question orders x 3); English "
-            "from the balanced survey, half of it with the answer options reversed.")
+    return (f"{n} models; each arrow end = mean of the 15 persona slots asked with the answer options as printed in "
+            "English, in both languages (same slots, question orders and option order); native-language "
+            "questionnaire and personas.")
 
 
 def fig_vectors(D, cc):

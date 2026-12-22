@@ -40,16 +40,16 @@ We asked **28 recent models from 13 vendors** the map's **10 questions**, one co
 
 ![Every Norwegian respondent, and every conversation with GPT-6.3 Astra, a model with typical spread (open circles: means).](../figures/v2_spread.svg){.fig}
 
-### Asked in another language, models move — but not always toward that country
+### With a native-language questionnaire and personas, models move — but not always toward that country
 
-![Arrows run from each model's position with English questions (open circle) to its position with the same questions in another language, with native-language personas; star: that country. 9 models per language, coloured as on the map. Faint cones: 89% region of each shift.](../figures/v2_language.svg){.fig}
+![Arrows run from each model's position in English (open circle) to its position with the questionnaire and personas in another language; star: that country. Both ends: the 15 interviews with the answer options as printed (only English has a reversed version). 9 models per language, coloured as on the map. Faint cones: 89% region of each shift.](../figures/v2_language.svg){.fig}
 
 :::
 
 ::: {.col .right}
 
 ::: {.box .big}
-Asked to answer a survey as an average person, models **cluster near Europe**. Another **language moves them**, but not reliably toward that country.
+Asked to answer a survey as an average person, models **cluster near Europe**. A **native-language questionnaire moves them**, but not reliably toward that country.
 :::
 
 ## Why we need to be careful
@@ -57,6 +57,7 @@ Asked to answer a survey as an average person, models **cluster near Europe**. A
 - This is a narrow view of values.
 - Question order and answer order move models: we balance both.
 - Human data: 2005–2022, models: 2025–2026.
+- Language runs change questionnaire and personas together.
 - Closed questions may be a poor instrument (Röttger et al. 2024; Kabir et al. 2025).
 - We measured answers to 10 questions, not conduct.
 
@@ -64,7 +65,7 @@ Asked to answer a survey as an average person, models **cluster near Europe**. A
 
 - We see measurable and consistent differences between LLMs.
 - With one fixed question order, a model's place on the map is barely more signal than noise.
-- Language moves models, often unpredictably.
+- The questionnaire's language moves models, often unpredictably.
 - More personas would sharpen positions most.
 
 ::: {.refs}
