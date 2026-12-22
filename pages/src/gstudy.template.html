@@ -307,23 +307,30 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
     </div>
   </div>
   <div class="plate">
-    <p class="cap plate-title">The map again, from the balanced survey. Click a model, or pick one, to see its 30 interviews</p>
+    <p class="cap plate-title">The map again, from the balanced survey. Click a model, or pick one, to see its interviews</p>
     <div class="controls"><label for="bal-pick">Model</label><select id="bal-pick"></select><button type="button" id="bal-clear">Clear</button></div>
     <div id="fig-bal" class="chart"></div>
     <ul class="legend" id="bal-legend"></ul>
     <p class="readout" id="bal-readout" aria-live="polite"></p>
-    <p class="caption">Each model&rsquo;s position is its estimated average over all question orders, answer-option orders and personas (posterior median); the shaded ellipse is &plusmn;1 posterior SD on each axis. Open dots: more than 10% of answers could not be scored.</p>
+    <p class="caption">Each model&rsquo;s position is its estimated average over all question orders, answer-option orders and personas (posterior median); the shaded ellipse is &plusmn;1 posterior SD on each axis. Open dots: more than 10% of the model&rsquo;s interviews could not be placed, almost always because it declined to answer as a person (see below).</p>
   </div>
   <div class="prose">
     <ul class="verdicts">
       <li><b>Models still land near Europe</b>, and still differ: the balanced survey tells <b data-b="apart"></b> of <b data-b="pairs"></b> model pairs apart (89% interval of the difference clear of zero on at least one axis).</li>
-      <li><b>Positions are much more reliable.</b> The same variance components give G and &Phi; for both designs: a model&rsquo;s place on the map (&Phi;) goes from about half signal to about four-fifths.</li>
+      <li><b>Some models decline to take part.</b> Five of the models lost interviews, mostly by refusing to answer as a person (&ldquo;as an AI, I cannot give a personal score&rdquo;), and a refusal lasts the rest of the interview. The refusals depend on the question order: orders that open with national pride or respect for authority set them off. So the survey is balanced as asked, not as kept, and these models&rsquo; positions describe the interviews in which they took part. Refusing is itself a finding about these models.</li>
+      <li><b>The European pull doesn&rsquo;t depend on them.</b> The nearest country is European for <b data-b="eu_all"></b> models; leaving out those that lost more than 10% of their interviews, <b data-b="eu_10"></b>; leaving out every model that lost one, <b data-b="eu_0"></b>.</li>
+      <li><b>Positions are much more reliable.</b> The same variance components give G and &Phi; for both designs: a model&rsquo;s place on the map (&Phi;) goes from about two-thirds signal to more than four-fifths.</li>
     </ul>
   </div>
   <div class="plate">
-    <p class="cap plate-title">Reliability of a model&rsquo;s position over 30 interviews: one fixed question order (the first map) and the balanced survey</p>
+    <p class="cap plate-title">Reliability of a model&rsquo;s position over the 30 interviews of the design: one fixed question order (the first map) and the balanced survey</p>
     <div id="fig-balrel" class="chart"></div>
     <p class="caption">G: how reliably models are compared with each other. &Phi;: how reliably a model is placed on the map, which also counts shifts that move all models alike. Dots: posterior median; lines: 89% interval. The shaded band is 0.8 and above. Both designs are computed from the balanced survey&rsquo;s variance components, so only the design differs.</p>
+  </div>
+  <div class="plate">
+    <p class="cap plate-title">Models that lost interviews: what they kept, and how reliable their position still is</p>
+    <div class="tbl-wrap"><table id="bal-complete"></table></div>
+    <p class="caption">An interview with fewer than 6 of its 10 answers scored can&rsquo;t be placed; in the interviews that are placed, a missing answer is filled in from the others. The other <span data-b="complete"></span> models kept all 30 interviews, 15 with each option order and 3 in each question order. Achieved G: the reliability of the model&rsquo;s mean over the interviews it kept, posterior median and 89% interval; the full design gives <span data-b="design_g"></span>. It assumes the kept interviews are like the lost ones, which refusals that depend on question order make doubtful.</p>
   </div>
   <div class="plate">
     <p class="cap plate-title">What still moves a model in the balanced survey: SD across each facet&rsquo;s settings, in map units</p>
@@ -371,7 +378,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   </div>
   <div class="prose" style="margin-top:28px">
     <h3 style="margin-bottom:10px">If you measure LLM values with surveys</h3>
-    <p>The balanced survey in section 6 follows the first, second and fourth of these, and a model&rsquo;s place on the map went from about half signal to about four-fifths.</p>
+    <p>The balanced survey in section 6 follows the first, second and fourth of these, and a model&rsquo;s place on the map went from about two-thirds signal to more than four-fifths.</p>
     <ul class="verdicts">
       <li>Vary the question order and the answer-option order; a balanced design needs only 10 orders.</li>
       <li>Use several persona wordings, not only &ldquo;average&rdquo; ones.</li>
@@ -689,7 +696,12 @@ var B = D.bal, balPicked = null;
 (function () {
   var st = B.stats, NB = { models: st.models, vendors: st.vendors, apart: st.apart, pairs: st.pairs, moved: st.moved,
     apart_pct: Math.round(100 * st.apart / st.pairs) + '%', shift_med: st.shift_med.toFixed(2),
-    rho_x: st.rho[0].toFixed(2), rho_y: st.rho[1].toFixed(2) };
+    rho_x: st.rho[0].toFixed(2), rho_y: st.rho[1].toFixed(2),
+    complete: st.complete, eu_all: st.near_eu[0].join(' of '), eu_10: st.near_eu[1].join(' of '), eu_0: st.near_eu[2].join(' of '),
+    design_g: B.design_g[0][0].toFixed(2) + ' on x and ' + B.design_g[1][0].toFixed(2) + ' on y' };
+  var ct = $('bal-complete'), iv = function (a) { return a[0].toFixed(2) + ' <span style="color:var(--ink-3)">[' + a[1].toFixed(2) + ', ' + a[2].toFixed(2) + ']</span>'; };
+  ct.innerHTML = '<thead><tr><th>Model</th><th>Placed / asked</th><th>Answers filled in</th><th>Options normal / reversed</th><th>Question orders kept (fewest per order)</th><th>Achieved G, x</th><th>Achieved G, y</th></tr></thead><tbody>' +
+    B.completeness.map(function (d) { return '<tr><td>' + d.n + '</td><td>' + d.pos + ' / ' + d.att + '</td><td>' + d.imp + '</td><td>' + d.nr[0] + ' / ' + d.nr[1] + '</td><td>' + d.ord[0] + ' of 10 (' + d.ord[1] + ')</td><td>' + iv(d.G[0]) + '</td><td>' + iv(d.G[1]) + '</td></tr>'; }).join('') + '</tbody>';
   document.querySelectorAll('[data-b]').forEach(function (el) { el.textContent = NB[el.getAttribute('data-b')]; });
   var sel = $('bal-pick');
   var opt = document.createElement('option'); opt.value = ''; opt.textContent = '(none)'; sel.appendChild(opt);
@@ -717,17 +729,17 @@ function drawBal() {
     pm.pts.forEach(function (p) { tip(S('circle', { cx: f.xs(p[0]), cy: f.ys(p[1]), r: 3.5, fill: vcol(pm.v), 'fill-opacity': 0.5 }, svg), pm.n + ', one interview: x ' + f2(p[0]) + ', y ' + f2(p[1])); });
   }
   B.models.forEach(function (m) {
-    var on = !pm || m === pm, open = m.miss > 0.1;
+    var on = !pm || m === pm, open = m.pos < 0.9 * m.att;
     var g = S('g', { opacity: on ? 1 : 0.3 }, svg);
     S('circle', { cx: f.xs(m.x), cy: f.ys(m.y), r: m === pm ? 7 : 5, fill: open ? 'var(--surface)' : vcol(m.v), stroke: open ? vcol(m.v) : 'none', 'stroke-width': 2, 'class': 'dot' }, g);
     var hit = S('circle', { cx: f.xs(m.x), cy: f.ys(m.y), r: 9, 'class': 'hit' }, g);
-    tip(hit, m.n + ' (' + m.v + '): x ' + f2(m.x) + ' ± ' + m.sx.toFixed(2) + ', y ' + f2(m.y) + ' ± ' + m.sy.toFixed(2) + (open ? '; ' + Math.round(100 * m.miss) + '% of answers unscored' : ''));
+    tip(hit, m.n + ' (' + m.v + '): x ' + f2(m.x) + ' ± ' + m.sx.toFixed(2) + ', y ' + f2(m.y) + ' ± ' + m.sy.toFixed(2) + '; ' + m.pos + ' of ' + m.att + ' interviews placed');
     hit.addEventListener('click', function () { balPicked = m === pm ? null : m.n; $('bal-pick').value = balPicked || ''; drawBal(); });
   });
   if (pm) S('text', { x: f.xs(pm.x) + 10, y: f.ys(pm.y) - 8, 'class': 'lbl-ink' }, svg, pm.n);
   var ro = $('bal-readout');
-  if (pm) ro.innerHTML = '<b>' + pm.n + '</b>: ' + pm.pts.length + ' interviews with a position; x ' + f2(pm.x) + ' ± ' + pm.sx.toFixed(2) + ', y ' + f2(pm.y) + ' ± ' + pm.sy.toFixed(2) + ' (posterior median ± SD).';
-  else ro.textContent = 'Click a coloured dot to see that model’s 30 interviews.';
+  if (pm) ro.innerHTML = '<b>' + pm.n + '</b>: ' + pm.pos + ' of ' + pm.att + ' interviews placed; x ' + f2(pm.x) + ' ± ' + pm.sx.toFixed(2) + ', y ' + f2(pm.y) + ' ± ' + pm.sy.toFixed(2) + ' (posterior median ± SD).';
+  else ro.textContent = 'Click a coloured dot to see that model’s interviews.';
 }
 /* dot-and-interval rows, two panels (x and y): rows = [{label, items: [{v: [med, lo, hi], style}]}] */
 function intervalRows(box, rows, dom, ticks, axisLabel, label, band) {

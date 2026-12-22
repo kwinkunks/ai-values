@@ -106,6 +106,7 @@ def balanced_section():
         models.append({"n": m, "v": g.vendor.iloc[0], "x": r(np.median(u[:, 0]), 3), "y": r(np.median(u[:, 1]), 3),
                        "sx": r(u[:, 0].std(), 3), "sy": r(u[:, 1].std(), 3),
                        "miss": r(g[C.VARIABLES].isna().to_numpy().mean(), 3),
+                       "att": len(g), "pos": int(g.x.notna().sum()),
                        "pts": r(g[["x", "y"]].dropna().to_numpy(), 2)})
     # pairs told apart: the 89% interval of the difference excludes 0 on at least one axis (the shared order and
     # persona draw cancels in a difference)
@@ -129,6 +130,20 @@ def balanced_section():
     for label, kind, v in comp:
         vals = {c: (np.abs(P[c][v]) / 2 if v == "b_rev" else P[c][v]) for c in "xy"}   # 2 settings: half the shift
         comps.append({"f": label, "k": kind, "x": q(vals["x"]), "y": q(vals["y"])})
+    # data completeness: models that lost interviews (refusals), with the reliability their kept interviews achieve
+    full = V2.design(P, *V2.BALANCED)
+    comp_tab = []
+    for m, row in B.completeness(df).iterrows():
+        if row.dropped == 0 and row.imputed < 10:
+            continue
+        a = B.achieved(P, df, m)
+        comp_tab.append({"n": m, "pos": int(row.positioned), "att": int(row.attempted), "imp": int(row.imputed),
+                         "nr": [int(row.normal), int(row.reversed)], "ord": [int(row.orders), int(row.order_min)],
+                         "G": [q(a[c]["G"]) for c in "xy"], "Phi": [q(a[c]["Φ"]) for c in "xy"]})
+    comp_tab.sort(key=lambda d: d["pos"] / d["att"])
+    design_g = [q(full[c]["G"]) for c in "xy"]
+    # sensitivity: is the nearest country European, with and without models that lost interviews
+    near_eu = sensitivity_europe(models)
     old = old_positions()
     moved = [{"n": m["n"], "v": m["v"], "old": r(old[m["n"]], 3), "new": [m["x"], m["y"]]}
              for m in models if m["n"] in old]
@@ -138,8 +153,22 @@ def balanced_section():
              "dropped": dropped, "pairs": len(names) * (len(names) - 1) // 2, "apart": apart,
              "moved": len(moved), "shift": r([np.mean(nx - ox), np.mean(ny - oy)], 2),
              "shift_med": r(np.median(np.hypot(nx - ox, ny - oy)), 2),
-             "rho": r([spearmanr(ox, nx)[0], spearmanr(oy, ny)[0]], 2)}
-    return {"models": models, "rel": rel, "comps": comps, "moved": moved, "stats": stats}
+             "rho": r([spearmanr(ox, nx)[0], spearmanr(oy, ny)[0]], 2),
+             "complete": sum(m["pos"] == m["att"] for m in models), "near_eu": near_eu}
+    return {"models": models, "rel": rel, "comps": comps, "moved": moved, "stats": stats,
+            "completeness": comp_tab, "design_g": design_g}
+
+
+def sensitivity_europe(models):
+    """How many models have a European nearest country (as on the poster): all models, without those that lost more
+    than 10% of their interviews, and without any that lost one."""
+    cc = F.countries()
+    eu = {m["n"]: cc.region.iloc[np.argmin(np.hypot(cc.x - m["x"], cc.y - m["y"]))] in F.EUROPE for m in models}
+    out = []
+    for keep in (lambda m: True, lambda m: m["pos"] >= 0.9 * m["att"], lambda m: m["pos"] == m["att"]):
+        k = [m["n"] for m in models if keep(m)]
+        out.append([sum(eu[n] for n in k), len(k)])
+    return out
 
 
 if __name__ == "__main__":
