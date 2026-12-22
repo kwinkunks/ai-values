@@ -55,7 +55,16 @@ def hotelling_ellipse(x: np.ndarray, y: np.ndarray, conf: float, w: np.ndarray =
     Hotelling's T^2. Returns semi-axes (ea, eb), major-axis angle (etheta, rad)
     and n (en), or None if there aren't enough / the covariance is degenerate.
     With case weights w (survey respondents, S017): the weighted mean's ellipse,
-    using the weighted covariance and Kish's effective sample size as n."""
+    using the weighted covariance and Kish's effective sample size as n.
+
+    The coverage assumes the n points are independent draws. They are not quite:
+    a model's 30 balanced-survey interviews come three to a question order, and
+    the orders and personas are shared by all models; for survey respondents the
+    sampling design (clusters, strata, waves) is ignored beyond the weights. For
+    the balanced survey the ellipses are roughly 10-15% too narrow for the universe
+    of orders and personas (typical model: independent-sample SE 0.24 / 0.16 vs the
+    G-study's absolute error 0.26 / 0.18). The Bayesian map (gstudy/balanced.py)
+    models the shared orders and personas directly."""
     n = len(x)
     if n < MIN_ELLIPSE_N:
         return None

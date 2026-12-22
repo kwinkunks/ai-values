@@ -33,6 +33,11 @@ in every language restores the full design, and also measures the option effect 
   and the facets poster still read older studies directly; give them a manifest when they are rerun.
 - [x] The G-study page (`pages/gstudy.html`) rebuilt with all 41 balanced-survey models (with the data-completeness
   table for remark 2).
+- [ ] Dashboard uncertainty: the model ellipses (Hotelling, `src/compare.py`) treat a model's 30 interviews as
+  independent, but they come three to a question order, so they are roughly 10-15% too narrow. Replace them with
+  ellipses that account for the shared orders: posterior ones from the balanced fit, or ones clustered by order. The
+  country ellipses (`src/country_ellipses.py`) ignore the surveys' clustering, strata and waves; a design-based
+  variance needs the WVS/EVS design variables.
 
 ## Map weighting (review remarks 3 and 4)
 

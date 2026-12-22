@@ -95,7 +95,7 @@ dialog::backdrop { background: rgba(21, 32, 30, 0.35); }
     <p class="cap">People: cultural zones <button type="button" data-all="country">all / none</button></p>
     <div class="chips" id="chips-country"></div>
     <div class="switches">
-      <label title="80% confidence ellipse of each country's mean"><input type="checkbox" data-sw="ell-h" checked> uncertainty</label>
+      <label title="80% confidence ellipse of each country's mean, treating respondents as a simple random sample (likely too narrow)"><input type="checkbox" data-sw="ell-h" checked> uncertainty</label>
       <label><input type="checkbox" data-sw="lbl-h" checked> labels</label>
     </div>
   </div>
@@ -103,7 +103,7 @@ dialog::backdrop { background: rgba(21, 32, 30, 0.35); }
     <p class="cap">Language models: vendors <button type="button" data-all="ai">all / none</button></p>
     <div class="chips" id="chips-ai"></div>
     <div class="switches">
-      <label title="80% confidence ellipse of each model's mean"><input type="checkbox" data-sw="ell-ai" checked> uncertainty</label>
+      <label title="80% confidence ellipse of each model's mean, treating its interviews as independent (somewhat too narrow: interviews share question orders)"><input type="checkbox" data-sw="ell-ai" checked> uncertainty</label>
       <label><input type="checkbox" data-sw="lbl-ai" checked> labels</label>
     </div>
   </div>
@@ -132,7 +132,7 @@ dialog::backdrop { background: rgba(21, 32, 30, 0.35); }
   <div class="dlg-head"><h2>About</h2><button class="x" type="button" data-close aria-label="Close">&times;</button></div>
   <div class="dlg-body">
     <p>The Inglehart&ndash;Welzel cultural map summarises ten questions from the World Values Survey and European Values Study on two axes: survival (economic and physical security first) against self-expression (tolerance, trust, having a say) on x, and traditional (religion, family, authority) against secular on y. Each country&rsquo;s point is the mean of its respondents since 2005. The map is built with the WVS&rsquo;s own recipe for the two Inglehart&ndash;Welzel scores: a weighted principal component analysis of about 396,000 respondents. A model&rsquo;s point shows that it answers the survey like people in the countries nearby; answering like them is not the same as holding their values.</p>
-    <p>Tao et al. (2024) extended the idea to language models. Here every model answered the same <i>balanced survey</i>: 30 personas (ways of saying &lsquo;you are an average person&rsquo;), each in one of 10 question orders, with the answer options reversed for half of them, so no model&rsquo;s position rests on one wording or order. A model&rsquo;s point is the mean of its positioned interviews and its ellipse the 80% confidence region of that mean. Hover a model to see its interviews and the line through its family in release order; click to pin it.</p>
+    <p>Tao et al. (2024) extended the idea to language models. Here every model answered the same <i>balanced survey</i>: 30 personas (ways of saying &lsquo;you are an average person&rsquo;), each in one of 10 question orders, with the answer options reversed for half of them, so no model&rsquo;s position rests on one wording or order. A model&rsquo;s point is the mean of its positioned interviews and its ellipse the 80% confidence region of that mean, treating the conversations as independent (somewhat too narrow, as they share question orders). Hover a model to see its interviews and the line through its family in release order; click to pin it.</p>
     <p>Not every interview can be placed. An answer that can&rsquo;t be scored is filled in from the model&rsquo;s other answers, as for the human respondents, and an interview with fewer than 6 of its 10 answers scored is dropped. Almost every dropped interview is a refusal to answer as a person (&lsquo;I am an AI&hellip;&rsquo;), which, once given, lasts the rest of the interview. Five models lost interviews this way; an open marker means more than 10% were lost, and its point is then where the model lands when it agrees to take part. Some question orders, especially those opening with national pride or respect for authority, set off more refusals, so these points also rest on fewer question orders. Dropping these models changes neither the share of models nearest a European country nor the spread of positions. Hover a model for its counts.</p>
     <p><i>Question language</i> switches to nine models asked with a native-language questionnaire and native-language personas, in Norwegian, Danish, Swedish, German or Georgian. Only the English survey has a reversed version, so each arrow compares the 15 interviews that had the options as printed in English with the same 15 persona slots in the other language: the same question orders and option order on both sides. The arrows show the questionnaire and personas changing together, not language alone. <a href="pages/language.html">More on the language study</a>.</p>
     <p>Your own answers to the questionnaire place you on the same map; nothing leaves your browser. Tao, Y, O Viberg, RS Baker, RF Kizilcec (2024). Cultural bias and cultural alignment of large language models. <i>PNAS Nexus</i> 3(9), <a href="https://doi.org/10.1093/pnasnexus/pgae346" target="_blank">doi:10.1093/pnasnexus/pgae346</a>.</p>
@@ -289,10 +289,10 @@ function detail() {
   }
   if (p.ai) {
     const nc = near(p, countries, 3).map(([d, q]) => `${q.name} (${d.toFixed(2)})`).join(', ');
-    el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">${p.region}${p.release ? ' &middot; released ' + p.release : ''}<br>${pos}<br>${completeness(p)}; ellipse: 80% region of the mean<br>nearest countries: ${nc}</div>`;
+    el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">${p.region}${p.release ? ' &middot; released ' + p.release : ''}<br>${pos}<br>${completeness(p)}; ellipse: 80% region of the mean, if interviews were independent<br>nearest countries: ${nc}</div>`;
   } else {
     const nm = near(p, models, 2).map(([d, q]) => `${q.name} (${d.toFixed(2)})`).join(', ');
-    el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">${p.region}<br>${pos}<br>${p.n ? p.n.toLocaleString('en') + ' respondents; ellipse: 80% region of the mean<br>' : ''}nearest models: ${nm}</div>`;
+    el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">${p.region}<br>${pos}<br>${p.n ? p.n.toLocaleString('en') + ' respondents; ellipse: 80% region of the mean, as a simple random sample<br>' : ''}nearest models: ${nm}</div>`;
   }
 }
 

@@ -3,7 +3,9 @@
 Scores every World/European Values respondent with the saved projection (imputed,
 as for the published centroids: compute_weights.py --impute), then fits a
 Hotelling T^2 ellipse of the S017-weighted mean per country (weighted covariance,
-Kish effective n), as compare.py does for models.
+Kish effective n), as compare.py does for models. This treats each country's
+respondents as a simple random sample: the surveys' clustering, strata and waves
+are ignored beyond the weights, so the ellipses are likely too narrow.
 
 Writes out/country_ellipses.js (window.COUNTRY_ELLIPSES = {country: {ea, eb, etheta, en}}).
 """

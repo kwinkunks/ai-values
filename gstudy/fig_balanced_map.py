@@ -36,9 +36,16 @@ POS = {"MAI Thinking 1": (0.85, 1.18, "right"), "Mistral L 3": (1.10, 1.62, "rig
 def universe_scores(df):
     """Posterior draws of each model's universe score per axis: mu + a[m] + b_rev/2 + the mean of the model's two
     option-order effects (answer-option order is a fixed facet: the universe is both presentations, weighted equally),
-    plus one
-    shared draw for the finite sample of orders and personas (the absolute-error terms of Phi). Axes are fitted
-    separately, so the joint posterior has no x-y correlation."""
+    plus a shared term for the finite sample of orders and personas.
+
+    The shared term is added after the fit, not estimated in it. The fit's order and persona effects sum to zero over
+    the 10 orders and 30 personas asked, so mu is the average over this sample. The average over all orders and
+    personas differs from it by an amount with variance s_order^2/10 + s_persona^2/30 (the absolute-error terms of
+    Phi). Every model got the same orders and personas, so that amount is the same for all models: one normal draw
+    per posterior draw, added to every model. It widens each model's interval but not the differences between models.
+
+    Axes are fitted separately, so the joint posterior has no x-y correlation. An ellipse with radii of one marginal
+    posterior SD per axis is not a 68% joint region; for an uncorrelated bivariate normal it holds about 39%."""
     from order_full import fit_cached
     models = sorted(df.model.unique())
     k = len(models)
@@ -95,7 +102,7 @@ def main():
     handles.append(Line2D([], [], marker="o", ls="", ms=7, mfc="white", mec=INK2, label=f">{IMPUTED:.0%} unscored"))
     ax.legend(handles=handles, frameon=False, fontsize=8.5, loc="lower right", ncol=1)
     note = ("Point: posterior median of the model's universe score (over all question orders, personas and option "
-            "orders); shaded: ±1 posterior SD per axis. Grey dots: countries (World Values Survey).")
+            "orders); shaded: ±1 posterior SD per axis, including the shared uncertainty from sampling 10 orders and 30 personas. Grey dots: countries (World Values Survey).")
     if dropped:
         note += " Not shown (incomplete): " + ", ".join(f"{k} ({v}/30)" for k, v in dropped.items()) + "."
     fig.text(0.01, 0.01, note, fontsize=8.5, color=INK2, wrap=True)
