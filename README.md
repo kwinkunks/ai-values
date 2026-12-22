@@ -52,6 +52,21 @@ y = 1.61 * PC1 - 0.1.   # trad-rat
 
 PC0/PC1 are the dot product of standardized scores with the 10×2 PCA weight matrix. Note that Tao et al.'s R code uses the wrong parameters for this transformation (0.38 and -0.01). I believe this to be the authoritative source: https://worldvaluessurvey.org/WVSContents.jsp?CMSID=tradrat
 
+## Published outputs
+
+The dashboard is live: it shows every complete balanced-survey run, so it grows as models are added. The posters, pages and reports are snapshots. Current ones read a frozen selection, a manifest in `config/manifests/` (`src/manifest.py`) that lists their experiment IDs and conversation counts and fingerprints the map files; their builds stop with an error if the map or any listed run has changed. Earlier ones were made with an earlier selection and map, so regenerating them from `main` won't reproduce them: check out their tag instead.
+
+| Output | Models | Data | Status |
+|---|---|---|---|
+| Dashboard (`index.html`) | all complete balanced runs (41 in December 2026) | live | live |
+| Values poster v2 (`poster/values_v2`) | 28 (13 vendors) + language study | manifest `values_v2`; numbers in the text filled from `poster/values_v2/numbers.json` | frozen, tag `poster-values-v2` |
+| G-study page, language page, `gstudy/RESULTS_BALANCED.md` and their figures | 41 + language study | manifest `reports_2026_12` | frozen, tag `reports-2026-12` |
+| Values poster v1 (`poster/values`) | 96, fixed question order | earlier selection and map | frozen, tag `poster-values-v1` |
+| Facets poster (`poster/facets`) | G-study facets, 6 models | earlier map | frozen, tag `poster-facets` |
+| Earlier G-study reports (`RESULTS_PHASE*.md` and others not listed here) | 25–105 | earlier map | frozen, tag `map-psych-weighting` (the last commit before the WVS-recipe map) |
+
+To update a frozen output on purpose, refreeze its manifest (`uv run python src/manifest.py freeze NAME ...`), rebuild it, and tag the new version.
+
 ## Adding a new model
 
 1. Add entries to `config/experiments.json`. Each experiment is one run; add a couple of entries per model if you want more runs. Set `batch: v2` on new experiments to interrogate the model with the full 30 persona phrasings (better-sampled position → tighter ellipse).

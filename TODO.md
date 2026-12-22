@@ -21,13 +21,16 @@ in every language restores the full design, and also measures the option effect 
    they keep the matched-15 comparison.
 4. [ ] Rebuild everything on the balanced cells: `out/coords_lang.js` (`src/make_language_coords.py`), the language
    page, the G-study language figures and the poster's language figure. Drop the matched-15 restriction where a
-   cell is balanced, and update the captions and the language page's caveat ("planned").
+   cell is balanced, and update the captions and the language page's caveat ("planned"). The pages and poster read frozen
+   manifests (`reports_2026_12`, `values_v2`): make new ones that include the new runs, and tag the new versions.
 5. [ ] Report the reversed-minus-normal effect per language next to the English one.
 
 ## Other
 
-- [ ] The poster keeps its 28 balanced-survey models (`POSTER_LAST_EXPERIMENT` in `poster/figures_v2.py`), redrawn
-  on the current map. Redraw it with all 41, and update its model counts, or keep the 28?
+- [ ] The poster keeps its 28 balanced-survey models (manifest `values_v2`). Redraw it with all 41 (refreeze the
+  manifest; the text's numbers follow from `numbers.json`), or keep the 28?
+- [ ] Manifests freeze the posters, pages and reports (README, *Published outputs*). Sections 3–5 of the G-study page
+  and the facets poster still read older studies directly; give them a manifest when they are rerun.
 - [x] The G-study page (`pages/gstudy.html`) rebuilt with all 41 balanced-survey models (with the data-completeness
   table for remark 2).
 
