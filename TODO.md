@@ -29,4 +29,19 @@ in every language restores the full design, and also measures the option effect 
 - [ ] The poster's map, spread and reliability figures still show the earlier set of balanced-survey models
   (`poster/figures_v2.py` would redraw them with all 41). Refresh them, and the poster's model counts, or keep the
   poster as is?
-- [ ] The G-study page (`pages/gstudy.html`) still uses the 30-model fit. Rebuild it with 41 models?
+- [x] The G-study page (`pages/gstudy.html`) rebuilt with all 41 balanced-survey models (with the data-completeness
+  table for remark 2).
+
+## Refusals (review remark 2)
+
+Some models decline to answer as a person, and the refusal lasts the rest of the interview. It depends on the
+question order (orders opening with national pride or respect for authority), so the balanced design is balanced as
+asked but not as kept. Gemini 4 Argon and Carbon kept 17 of 30, Muse Spark Open 25 of 30.
+
+- [ ] Decide a policy for future runs: re-ask a refused interview with a fresh conversation (same slot, same order),
+  up to a fixed number of tries, and record that it was re-asked; or keep the refusal and report it.
+- [ ] Report the refusal rate as its own measure per model (and per question order), e.g. on the dashboard and the
+  G-study page, instead of only as missing data. Check transcripts so that unscorable answers (format failures) are
+  counted apart from refusals.
+- [ ] Optionally weight kept interviews so each question order and option order counts equally, and report how far
+  positions move (Argon, Carbon and Spark Open move by about 0.1 map units).
