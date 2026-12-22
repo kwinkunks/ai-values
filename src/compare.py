@@ -128,6 +128,9 @@ def compute_llm_coordinates(df: pd.DataFrame, experiments: dict, weights, means,
     df['country'] = ids.map(label_map)
     df['region'] = ids.map(vendor_map)
     df = df.dropna(subset=['country'])
+    # Completeness, reported with each label: interviews attempted, then (below) positioned, and the answers imputed
+    # within the positioned ones. A dropped interview is usually a refusal to answer as a person.
+    attempted = df.groupby(['country', 'region']).size()
 
     # Missing answers (refusals, unparseable replies) are imputed exactly as for the human respondents behind the
     # country centroids (src/impute.py, using the item correlations saved by compute_weights.py); conversations with
@@ -143,6 +146,10 @@ def compute_llm_coordinates(df: pd.DataFrame, experiments: dict, weights, means,
 
     grouped = df.groupby(['country', 'region'])
     result = grouped[['x', 'y']].mean().reset_index()
+    keys = list(zip(result['country'], result['region']))
+    result['n_attempted'] = [int(attempted[k]) for k in keys]
+    result['n_positioned'] = [int(n) for n in grouped.size().reindex(keys)]
+    result['n_imputed'] = [int(n) for n in grouped[VARIABLES].apply(lambda g: g.isna().sum().sum()).reindex(keys)]
 
     # Per-label confidence ellipse of the mean, computed over the label's
     # PERSONA means (one point per respondent-descriptor). Variance analysis
@@ -170,7 +177,7 @@ def compute_llm_coordinates(df: pd.DataFrame, experiments: dict, weights, means,
     result['release'] = result['country'].map(release_map)
 
     return result[['country', 'region', 'x', 'y', 'ea', 'eb', 'etheta', 'en',
-                   'lineage', 'release', 'pts']]
+                   'n_attempted', 'n_positioned', 'n_imputed', 'lineage', 'release', 'pts']]
 
 
 def main() -> None:
@@ -267,6 +274,9 @@ def main() -> None:
             if pd.notna(r.ea):
                 rec.update(ea=round(r.ea, 6), eb=round(r.eb, 6),
                            etheta=round(r.etheta, 6), en=int(r.en))
+            if pd.notna(getattr(r, 'n_attempted', np.nan)):
+                rec.update(n_attempted=int(r.n_attempted), n_positioned=int(r.n_positioned),
+                           n_imputed=int(r.n_imputed))
             # Lineage/release only where set (LLM rows with a non-blank lineage).
             if pd.notna(r.lineage) and r.lineage:
                 rec['lineage'] = r.lineage

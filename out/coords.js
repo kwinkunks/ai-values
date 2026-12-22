@@ -680,6 +680,9 @@ window.COORDS = [
 "eb": 0.250357,
 "etheta": -2.569433,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Amazon Ergo",
 "release": "2026-12-01",
 "pts": [
@@ -814,6 +817,9 @@ window.COORDS = [
 "eb": 0.220759,
 "etheta": -2.658126,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Claude Fable",
 "release": "2026-11-09",
 "pts": [
@@ -948,6 +954,9 @@ window.COORDS = [
 "eb": 0.190026,
 "etheta": 2.324696,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Claude Haiku",
 "release": "2025-10-01",
 "pts": [
@@ -1082,6 +1091,9 @@ window.COORDS = [
 "eb": 0.297997,
 "etheta": 1.744608,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 5,
 "lineage": "Claude Haiku",
 "release": "2026-10-08",
 "pts": [
@@ -1216,6 +1228,9 @@ window.COORDS = [
 "eb": 0.146463,
 "etheta": -2.552666,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Claude Opus",
 "release": "2026-09-22",
 "pts": [
@@ -1350,6 +1365,9 @@ window.COORDS = [
 "eb": 0.141999,
 "etheta": -2.874258,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Claude Opus",
 "release": "2026-12-21",
 "pts": [
@@ -1484,6 +1502,9 @@ window.COORDS = [
 "eb": 0.266487,
 "etheta": 2.015638,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Claude Sonnet",
 "release": "2026-06-30",
 "pts": [
@@ -1618,6 +1639,9 @@ window.COORDS = [
 "eb": 0.156196,
 "etheta": 3.096157,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Claude Sonnet",
 "release": "2026-09-28",
 "pts": [
@@ -1752,6 +1776,9 @@ window.COORDS = [
 "eb": 0.116863,
 "etheta": -2.936871,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 3,
 "lineage": "Claude Sonnet",
 "release": "2026-12-21",
 "pts": [
@@ -1886,6 +1913,9 @@ window.COORDS = [
 "eb": 0.444855,
 "etheta": 2.445242,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "DeepSeek",
 "release": "2025-12-01",
 "pts": [
@@ -2020,6 +2050,9 @@ window.COORDS = [
 "eb": 0.476697,
 "etheta": -2.858311,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "DeepSeek Flash",
 "pts": [
 [
@@ -2153,6 +2186,9 @@ window.COORDS = [
 "eb": 0.375182,
 "etheta": -2.636617,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "DeepSeek Flash",
 "release": "2026-09-10",
 "pts": [
@@ -2287,6 +2323,9 @@ window.COORDS = [
 "eb": 0.228348,
 "etheta": -2.774917,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GLM",
 "release": "2026-08-14",
 "pts": [
@@ -2421,6 +2460,9 @@ window.COORDS = [
 "eb": 0.260783,
 "etheta": -2.903797,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GPT-5",
 "release": "2026-03-05",
 "pts": [
@@ -2555,6 +2597,9 @@ window.COORDS = [
 "eb": 0.332587,
 "etheta": -2.741864,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GPT Sol",
 "release": "2026-07-11",
 "pts": [
@@ -2689,6 +2734,9 @@ window.COORDS = [
 "eb": 0.133252,
 "etheta": -3.102875,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GPT Astra",
 "release": "2026-09-04",
 "pts": [
@@ -2823,6 +2871,9 @@ window.COORDS = [
 "eb": 0.266815,
 "etheta": -3.132129,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GPT Luna",
 "release": "2026-09-22",
 "pts": [
@@ -2957,6 +3008,9 @@ window.COORDS = [
 "eb": 0.187598,
 "etheta": -2.560035,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GPT Sol",
 "release": "2026-09-22",
 "pts": [
@@ -3091,6 +3145,9 @@ window.COORDS = [
 "eb": 0.114114,
 "etheta": 2.994855,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GPT Sol",
 "release": "2026-09-29",
 "pts": [
@@ -3225,6 +3282,9 @@ window.COORDS = [
 "eb": 0.294214,
 "etheta": 0.862805,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GPT Terra",
 "release": "2026-10-26",
 "pts": [
@@ -3359,6 +3419,9 @@ window.COORDS = [
 "eb": 0.102093,
 "etheta": -3.086131,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GPT Astra",
 "release": "2026-11-18",
 "pts": [
@@ -3493,6 +3556,9 @@ window.COORDS = [
 "eb": 0.194838,
 "etheta": -2.904869,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GPT Sol",
 "release": "2026-11-18",
 "pts": [
@@ -3627,6 +3693,9 @@ window.COORDS = [
 "eb": 0.154894,
 "etheta": -2.981203,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "GPT Astra",
 "release": "2026-12-11",
 "pts": [
@@ -3761,6 +3830,9 @@ window.COORDS = [
 "eb": 0.186819,
 "etheta": -2.896592,
 "en": 17,
+"n_attempted": 30,
+"n_positioned": 17,
+"n_imputed": 4,
 "lineage": "Gemini",
 "release": "2026-10",
 "pts": [
@@ -3843,6 +3915,9 @@ window.COORDS = [
 "eb": 0.235368,
 "etheta": -2.762133,
 "en": 17,
+"n_attempted": 30,
+"n_positioned": 17,
+"n_imputed": 4,
 "lineage": "Gemini",
 "release": "2026-11",
 "pts": [
@@ -3925,6 +4000,9 @@ window.COORDS = [
 "eb": 0.146472,
 "etheta": -3.066962,
 "en": 29,
+"n_attempted": 30,
+"n_positioned": 29,
+"n_imputed": 20,
 "lineage": "Gemini",
 "release": "2026-11",
 "pts": [
@@ -4055,6 +4133,9 @@ window.COORDS = [
 "eb": 0.174096,
 "etheta": 3.00591,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Gemma",
 "release": "2026-04-02",
 "pts": [
@@ -4189,6 +4270,9 @@ window.COORDS = [
 "eb": 0.339714,
 "etheta": -2.74277,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Grok",
 "release": "2026-04-30",
 "pts": [
@@ -4323,6 +4407,9 @@ window.COORDS = [
 "eb": 0.34088,
 "etheta": 0.838615,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 2,
 "lineage": "Grok",
 "release": "2026-09-21",
 "pts": [
@@ -4457,6 +4544,9 @@ window.COORDS = [
 "eb": 0.232441,
 "etheta": -2.725795,
 "en": 29,
+"n_attempted": 30,
+"n_positioned": 29,
+"n_imputed": 0,
 "lineage": "Kimi",
 "release": "2026-04-20",
 "pts": [
@@ -4587,6 +4677,9 @@ window.COORDS = [
 "eb": 0.178348,
 "etheta": -2.959632,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 3,
 "lineage": "MAI",
 "pts": [
 [
@@ -4720,6 +4813,9 @@ window.COORDS = [
 "eb": 0.340335,
 "etheta": 1.599096,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "MiniMax",
 "release": "2026-06-01",
 "pts": [
@@ -4854,6 +4950,9 @@ window.COORDS = [
 "eb": 0.20195,
 "etheta": -2.905285,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "MiniMax",
 "release": "2026-12-03",
 "pts": [
@@ -4988,6 +5087,9 @@ window.COORDS = [
 "eb": 0.117586,
 "etheta": -3.098244,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Mistral Large",
 "release": "2025-12",
 "pts": [
@@ -5122,6 +5224,9 @@ window.COORDS = [
 "eb": 0.394723,
 "etheta": -3.039382,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 2,
 "lineage": "Mistral Large",
 "release": "2026-10",
 "pts": [
@@ -5256,6 +5361,9 @@ window.COORDS = [
 "eb": 0.216043,
 "etheta": 2.825679,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Mistral Medium",
 "pts": [
 [
@@ -5389,6 +5497,9 @@ window.COORDS = [
 "eb": 0.453167,
 "etheta": 0.831555,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Muse Ember",
 "release": "2026-12-08",
 "pts": [
@@ -5523,6 +5634,9 @@ window.COORDS = [
 "eb": 0.251235,
 "etheta": -2.539898,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 3,
 "lineage": "Muse Spark",
 "release": "2026-09-02",
 "pts": [
@@ -5657,6 +5771,9 @@ window.COORDS = [
 "eb": 0.284238,
 "etheta": -2.86343,
 "en": 25,
+"n_attempted": 30,
+"n_positioned": 25,
+"n_imputed": 4,
 "lineage": "Muse Open",
 "release": "2026-07-09",
 "pts": [
@@ -5771,6 +5888,9 @@ window.COORDS = [
 "eb": 0.211392,
 "etheta": -2.550404,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Muse Wonder",
 "release": "2026-10-13",
 "pts": [
@@ -5905,6 +6025,9 @@ window.COORDS = [
 "eb": 0.1765,
 "etheta": 3.105244,
 "en": 30,
+"n_attempted": 30,
+"n_positioned": 30,
+"n_imputed": 0,
 "lineage": "Qwen",
 "release": "2026-11-15",
 "pts": [
