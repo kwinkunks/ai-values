@@ -79,6 +79,43 @@ def load(min_personas=30):
     return df.reset_index(drop=True), dropped
 
 
+def completeness(df):
+    """Per model, from load(): interviews attempted and positioned (an interview with fewer than impute.MIN_OBSERVED
+    scored answers is dropped; almost always a refusal to answer as a person), answers filled in within the positioned
+    ones, and the balance that survives: normal / reversed options and question orders represented (of 10) among the
+    positioned interviews, with the fewest in any order. The design is balanced as asked, not necessarily as kept."""
+    rows = []
+    for m, g in df.groupby("model"):
+        k = g[g.x.notna()]
+        rows.append({"model": m, "attempted": len(g), "positioned": len(k), "dropped": len(g) - len(k),
+                     "imputed": int(k[C.VARIABLES].isna().to_numpy().sum()),
+                     "normal": int((k.rev == 0).sum()), "reversed": int((k.rev == 1).sum()),
+                     "orders": int(k.order.nunique()),
+                     "order_min": int(k.groupby("order").size().reindex(g.order.unique(), fill_value=0).min())})
+    return pd.DataFrame(rows).set_index("model")
+
+
+def achieved(P, df, model):
+    """Posterior draws of G and Phi for one model's mean over the interviews it actually kept, per axis (P: variance
+    component draws, as in main() or poster/figures_v2.components). For an unweighted mean of N interviews with n_j
+    in question order j and n_k in option order k, the error variance is
+        relative  s_mo^2 sum(n_j^2)/N^2 + s_mr^2 sum(n_k^2)/N^2 + s_resid^2/N
+        absolute  relative + s_order^2 sum(n_j^2)/N^2 + s_persona^2/N + (b_rev (N_rev/N - 1/2))^2,
+    which is the design formula (10 orders x 3, 15 / 15, 30 personas) when nothing is lost. It assumes the kept
+    interviews are like the lost ones; with refusals that depend on question order they may not be."""
+    g = df[(df.model == model) & df.x.notna()]
+    N = len(g)
+    so = (g.groupby("order").size() ** 2).sum() / N ** 2
+    sr = (g.groupby("rev").size() ** 2).sum() / N ** 2
+    out = {}
+    for col in "xy":
+        s = P[col]; m2 = s["s_model"] ** 2
+        rel = s["s_mo"] ** 2 * so + s["s_mr"] ** 2 * sr + s["s_resid"] ** 2 / N
+        ab = rel + s["s_order"] ** 2 * so + s["s_persona"] ** 2 / N + (s.get("b_rev", 0) * (g.rev.mean() - 0.5)) ** 2
+        out[col] = {"G": m2 / (m2 + rel), "Φ": m2 / (m2 + ab), "se": np.sqrt(rel)}
+    return out
+
+
 def load_language(min_personas=30, matched=True):
     """The balanced language study, one row per interview, columns base (model), lang, vendor, slot, x, y: the
     language-study models in English (from the balanced survey) and in each language of study 'balanced-lang'
@@ -159,6 +196,7 @@ def main():
         P[col] = {k: f(k) for k in COMPONENTS}
         P[col]["s_resid"] = np.sqrt((f("sigma_resid") ** 2).mean(axis=0))
         B[col] = f("b_rev")
+        P[col]["b_rev"] = B[col]
     ci = lambda a: f"{np.median(a):.2f} [{np.percentile(a, 5.5):.2f}, {np.percentile(a, 94.5):.2f}]"
     L += [f"| {NAMES[k]} | {ci(P['x'][k])} | {ci(P['y'][k])} |" for k in COMPONENTS]
     L.append(f"| reversed − normal options (fixed, all models alike) | {ci(B['x'])} | {ci(B['y'])} |")
@@ -179,10 +217,28 @@ def main():
     L.append(f"| σ_Δ (absolute error, map units) | {ci(PHI['x_se'])} | {ci(PHI['y_se'])} |")
     L.append("\nPredicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94.")
 
+    comp = completeness(df)
+    short = comp[comp.dropped > 0]
+    L += ["", "## Data completeness", "",
+          f"{len(comp) - len(short)} of {len(comp)} models kept all 30 interviews, with 15 / 15 option orders and 3 "
+          "interviews in each question order. An interview with fewer than 6 of its 10 answers scored is dropped; "
+          "almost every dropped interview is a refusal to answer as a person, which then lasts the rest of the "
+          "interview. Refusals cluster on some question orders, so the kept interviews are not a random half of the "
+          "design. Achieved G: the reliability of the model's mean over the interviews it kept (`achieved()`), "
+          "against the design's G for the full 30.", "",
+          "| Model | positioned / attempted | answers filled in | options normal / reversed | question orders (fewest per order) | achieved G x | achieved G y | SE vs full design (x, y) |",
+          "|---|---|---|---|---|---|---|---|"]
+    for m, c in short.sort_values("positioned").iterrows():
+        a = achieved(P, df, m)
+        se = tuple(np.median(a[k]["se"] / G[k + "_se"]) for k in "xy")
+        L.append(f"| {m} | {c.positioned} / {c.attempted} | {c.imputed} | {c.normal} / {c.reversed} | "
+                 f"{c.orders} of 10 ({c.order_min}) | {ci(a['x']['G'])} | {ci(a['y']['G'])} | ×{se[0]:.2f}, ×{se[1]:.2f} |")
+
     pos = df.groupby("model").agg(vendor=("vendor", "first"), x=("x", "mean"), y=("y", "mean"),
                                   n=("x", "count"), sx=("x", "std"), sy=("y", "std"))
     unscored = df.groupby("model")[C.VARIABLES].apply(lambda g: int(g.isna().sum().sum()))
-    L += ["", "## Positions", "", "Mean over the 30 personas (map units); spread = SD of single conversations.", "",
+    L += ["", "## Positions", "", "Mean over the positioned interviews (map units; see Data completeness); spread = SD of "
+          "single conversations.", "",
           "| Model | vendor | x | y | spread (x, y) | unscored answers (of 300) |", "|---|---|---|---|---|---|"]
     for m, r in pos.sort_values("x").iterrows():
         L.append(f"| {m} | {r.vendor} | {r.x:.2f} | {r.y:.2f} | ({r.sx:.2f}, {r.sy:.2f}) | {unscored[m]} |")
