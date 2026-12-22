@@ -49,6 +49,13 @@ h1 { font: 700 1.32rem/1.1 var(--display); letter-spacing: -0.015em; margin: 0; 
 .detail { position: absolute; left: 50px; top: 22px; width: 270px; z-index: 4; pointer-events: none;
           border: 1px solid var(--rule); border-radius: 6px; padding: 9px 11px; font-size: 0.84rem;
           background: rgba(255, 255, 255, 0.92); box-shadow: 0 1px 3px rgba(21, 32, 30, 0.08); }
+.langs { position: absolute; right: 26px; bottom: 50px; z-index: 4; border: 1px solid var(--rule); border-radius: 6px;
+         padding: 8px 10px; background: rgba(255, 255, 255, 0.92); }
+.langs .cap { margin: 0 0 6px; }
+#lang-btns { display: flex; gap: 3px; }
+#lang-btns button { font: 500 0.74rem/1 var(--mono); padding: 5px 7px; border: 1px solid var(--rule); border-radius: 4px;
+                    background: var(--surface); color: var(--ink); cursor: pointer; }
+#lang-btns button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .detail .name { font: 700 0.98rem/1.2 var(--display); margin: 0 0 3px; display: flex; align-items: center; gap: 7px; }
 .detail .meta { font: 400 0.74rem/1.5 var(--mono); color: var(--ink-2); }
 .detail .hint { color: var(--ink-3); font-size: 0.8rem; margin: 0; }
@@ -108,6 +115,10 @@ dialog::backdrop { background: rgba(21, 32, 30, 0.35); }
 <main id="main">
   <svg id="map" role="img" aria-label="Inglehart-Welzel cultural map of countries and language models"></svg>
   <div class="detail" id="detail" aria-live="polite"></div>
+  <div class="langs" role="group" aria-label="Question language">
+    <span class="cap">Question language</span>
+    <div id="lang-btns"></div>
+  </div>
   <div id="tip"></div>
 </main>
 
@@ -128,6 +139,7 @@ dialog::backdrop { background: rgba(21, 32, 30, 0.35); }
 
 <script src="out/coords.js"></script>
 <script src="out/country_ellipses.js"></script>
+<script src="out/coords_lang.js"></script>
 <script>
 (function () {
 'use strict';
@@ -167,6 +179,21 @@ const P = window.COORDS.map(p => {
   const ell = ai ? { ea: p.ea, eb: p.eb, etheta: p.etheta } : (window.COUNTRY_ELLIPSES || {})[p.country];
   return { ...p, name: p.country, ai, group, col, shape, ell, n: ell && ell.en };
 });
+// Language view: the models of the balanced language study, asked in another language (src/make_language_coords.py).
+// Each keeps its vendor, colour and shape; x, y, ellipse and interviews are its answers in that language, and
+// enx, eny its English position from the main map.
+const LANGS = window.LANG_COORDS || {};
+const LP = {};
+for (const [L, v] of Object.entries(LANGS)) {
+  LP[L] = v.models.map(m => {
+    const b = P.find(p => p.ai && p.name === m.base);
+    return b && { ...b, x: m.x, y: m.y, ell: { ea: m.ea, eb: m.eb, etheta: m.etheta }, en: m.en, pts: m.pts,
+                  enx: b.x, eny: b.y, lang: L };
+  }).filter(Boolean);
+}
+let lang = 'EN';
+const targetOf = L => L === 'EN' ? null : P.find(p => p.name === LANGS[L].country);
+const points = () => lang === 'EN' ? P : P.filter(p => !p.ai).concat(LP[lang]);
 const hidden = new Set();
 const show = { 'ell-h': true, 'lbl-h': true, 'ell-ai': true, 'lbl-ai': true };
 const on = (k, p) => show[k + (p.ai ? '-ai' : '-h')];
@@ -199,12 +226,30 @@ function sync() {
   if (pinned && hidden.has(pinned.group)) pinned = null;
   draw();
 }
+function setLang(L) {
+  lang = L in LANGS ? L : 'EN'; pinned = null; hovered = null;
+  document.querySelectorAll('#lang-btns button').forEach(x => x.setAttribute('aria-pressed', x.textContent === lang ? 'true' : 'false'));
+  history.replaceState(null, '', lang === 'EN' ? location.pathname : '#' + lang);
+  draw();
+}
+['EN', ...Object.keys(LANGS)].forEach(L => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = L; b.title = L === 'EN' ? 'English: all models' : `${LANGS[L].name} (${LANGS[L].country})`;
+  b.setAttribute('aria-pressed', L === lang ? 'true' : 'false');
+  b.onclick = () => setLang(L);
+  document.getElementById('lang-btns').appendChild(b);
+});
 document.querySelectorAll('[data-sw]').forEach(c => c.onchange = () => { show[c.dataset.sw] = c.checked; draw(); });
 
 const near = (p, pool, k) => pool.filter(q => q !== p).map(q => [Math.hypot(q.x - p.x, q.y - p.y), q])
   .sort((a, b) => a[0] - b[0]).slice(0, k);
 function detail() {
   const el = document.getElementById('detail'), p = hovered || pinned || you;
+  if (!p && lang !== 'EN') {
+    const L = LANGS[lang];
+    el.innerHTML = `<p class="hint">The ${LP[lang].length} models of the language study, asked in <b style="color:var(--ink)">${L.name}</b>: hollow marks are their English answers, arrows run to their ${L.name} answers, the black arrow is the mean shift. ${L.country} is ringed. Hover a model for details.</p>`;
+    return;
+  }
   if (!p) {
     el.innerHTML = '<p class="hint">Hover a point for details. Hover or click a model to see its 30 interviews and its family&rsquo;s path in release order.</p>';
     return;
@@ -218,6 +263,17 @@ function detail() {
     return;
   }
   const countries = P.filter(q => !q.ai), models = P.filter(q => q.ai);
+  if (p.lang) {
+    // closing ratio: the share of the move that brings the model nearer the country (+1 straight at it, 0 sideways,
+    // -1 straight away), as on pages/language.html
+    const c = targetOf(p.lang), L = LANGS[p.lang];
+    const d0 = Math.hypot(p.enx - c.x, p.eny - c.y), d1 = Math.hypot(p.x - c.x, p.y - c.y), mv = Math.hypot(p.x - p.enx, p.y - p.eny);
+    el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">asked in ${L.name} &middot; ${p.en} interviews<br>`
+      + `English x ${p.enx.toFixed(2)}, y ${p.eny.toFixed(2)} &rarr; ${L.name} ${pos}<br>`
+      + `moved ${mv.toFixed(2)}; distance to ${c.name} ${d0.toFixed(2)} &rarr; ${d1.toFixed(2)}<br>`
+      + `toward ${c.name}: ${mv ? Math.round(100 * (d0 - d1) / mv) : 0}% of the move</div>`;
+    return;
+  }
   if (p.ai) {
     const nc = near(p, countries, 3).map(([d, q]) => `${q.name} (${d.toFixed(2)})`).join(', ');
     el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">${p.region}${p.release ? ' &middot; released ' + p.release : ''}<br>${pos}<br>${p.en} interviews; ellipse: 80% region of the mean<br>nearest countries: ${nc}</div>`;
@@ -237,6 +293,15 @@ function S(tag, a, parent, text) {
   (parent || svg).appendChild(e);
   return e;
 }
+// line from (x0, y0) to (x1, y1) with a filled head, stopping `gap` px short of the end (clear of the marker)
+function arrow(x0, y0, x1, y1, col, w, opacity, parent, gap) {
+  const L = Math.hypot(x1 - x0, y1 - y0);
+  if (L < gap + 4) return;
+  const ux = (x1 - x0) / L, uy = (y1 - y0) / L, ex = x1 - ux * gap, ey = y1 - uy * gap, h = 4 + 1.6 * w;
+  S('line', { x1: x0, y1: y0, x2: ex - ux * h * 0.8, y2: ey - uy * h * 0.8, stroke: col, 'stroke-width': w, opacity }, parent);
+  S('path', { d: `M${ex},${ey}L${ex - ux * h - uy * h * 0.5},${ey - uy * h + ux * h * 0.5}L${ex - ux * h + uy * h * 0.5},${ey - uy * h - ux * h * 0.5}Z`,
+              fill: col, opacity }, parent);
+}
 function ellipsePts(p, n = 48) {
   const e = p.ell, c = Math.cos(e.etheta), s = Math.sin(e.etheta), out = [];
   for (let i = 0; i < n; i++) {
@@ -246,11 +311,12 @@ function ellipsePts(p, n = 48) {
   return out;
 }
 // The domain: all data (all groups, ellipses, you), so filtering never rescales the map; then widened along the
-// shorter side to fill the window at exactly equal scale.
+// shorter side to fill the window at exactly equal scale. It also holds every language position, so switching the
+// question language never rescales the map.
 function dataBox() {
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   const add = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
-  P.forEach(p => { add(p.x, p.y); if (p.ell) ellipsePts(p, 24).forEach(q => add(q[0], q[1])); });
+  P.concat(...Object.values(LP)).forEach(p => { add(p.x, p.y); if (p.ell) ellipsePts(p, 24).forEach(q => add(q[0], q[1])); });
   add(...HUMAN_MEAN);
   if (you) add(you.x, you.y);
   return { x0: x0 - 0.2, x1: x1 + 0.2, y0: y0 - 0.15, y1: y1 + 0.15 };
@@ -286,7 +352,7 @@ function placeLabels(pts, layer) {
       const b = { x0: lx - 1, x1: lx + w + 1, y0: py + dy - h + 2, y1: py + dy + 2 };
       if (!hit(b)) {
         boxes.push(b);
-        S('text', { x: px + dx, y: py + dy, 'text-anchor': anchor, class: 'lbl' + (p.ai ? ' ai' : ''), fill: p.ai ? '#15201E' : '#44514C' }, layer, p.name);
+        S('text', { x: px + dx, y: py + dy, 'text-anchor': anchor, class: 'lbl' + (p.ai || p.tgt ? ' ai' : ''), fill: p.ai || p.tgt ? '#15201E' : '#44514C' }, layer, p.name);
         break;
       }
     }
@@ -311,13 +377,17 @@ function draw() {
   S('text', { x: 12, y: H - M.b, class: 'axl', transform: `rotate(-90 12 ${H - M.b})` }, null, '← traditional');
   S('text', { x: 12, y: M.t, 'text-anchor': 'end', class: 'axl', transform: `rotate(-90 12 ${M.t})` }, null, 'secular →');
 
-  const vis = P.filter(p => !hidden.has(p.group));
+  const vis = points().filter(p => !hidden.has(p.group));
   const act = hovered && hovered.ai ? hovered : pinned;
+  const tgt = targetOf(lang);
+  P.forEach(p => { p.tgt = p === tgt; });
+  const fade = p => lang !== 'EN' && !p.ai && p !== tgt;
   const g = S('g', {});
   // uncertainty ellipses
   if (show['ell-h']) vis.filter(p => !p.ai && p.ell).forEach(p => {
     const d = ellipsePts(p, 32).map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1)).join('') + 'Z';
-    S('path', { d, fill: p.col, 'fill-opacity': act ? 0.06 : 0.16, stroke: p.col, 'stroke-opacity': act ? 0.2 : 0.55 }, g);
+    const f = act || fade(p) ? 0.35 : 1;
+    S('path', { d, fill: p.col, 'fill-opacity': 0.16 * f, stroke: p.col, 'stroke-opacity': 0.55 * f }, g);
   });
   if (show['ell-ai']) vis.filter(p => p.ai).forEach(p => {
     const d = ellipsePts(p).map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1)).join('') + 'Z';
@@ -326,7 +396,7 @@ function draw() {
   // the active model's interviews and its family's path in release order
   if (act) {
     (act.pts || []).forEach(([x, y]) => S('circle', { cx: X(x), cy: Y(y), r: 2.4, fill: '#465049', 'fill-opacity': 0.5 }, g));
-    const fam = vis.filter(q => q.ai && q.lineage === act.lineage && q.release).sort((a, b) => a.release.localeCompare(b.release) || a.name.localeCompare(b.name));
+    const fam = lang !== 'EN' ? [] : vis.filter(q => q.ai && q.lineage === act.lineage && q.release).sort((a, b) => a.release.localeCompare(b.release) || a.name.localeCompare(b.name));
     if (fam.length > 1) {
       S('path', { d: fam.map((q, i) => (i ? 'L' : 'M') + X(q.x) + ',' + Y(q.y)).join(''), fill: 'none', stroke: act.col, 'stroke-width': 2, 'stroke-opacity': 0.7 }, g);
     }
@@ -334,6 +404,21 @@ function draw() {
   // the average respondent
   const hx = X(HUMAN_MEAN[0]), hy = Y(HUMAN_MEAN[1]);
   S('path', { d: `M${hx - 7},${hy}h14M${hx},${hy - 7}v14`, stroke: '#15201E', 'stroke-width': 2 }, g);
+  // language view: the target country ringed; each model's English position (hollow) and an arrow to its position in
+  // the question language; a black arrow for the mean shift of the models shown
+  if (tgt) {
+    S('circle', { cx: X(tgt.x), cy: Y(tgt.y), r: 13, fill: 'none', stroke: '#15201E', 'stroke-width': 1.5, 'stroke-dasharray': '3 2.5' }, g);
+  }
+  const shifted = vis.filter(p => p.lang);
+  shifted.forEach(p => {
+    const dim = act && p !== act, o = dim ? 0.25 : 0.85;
+    arrow(X(p.enx), Y(p.eny), X(p.x), Y(p.y), p.col, 1.6, o, g, 7);
+    S('path', { d: markD(p.shape, X(p.enx), Y(p.eny), 4.5), fill: '#FFFFFF', stroke: p.col, 'stroke-width': 1.6, opacity: dim ? 0.35 : 1 }, g);
+  });
+  if (shifted.length > 1) {
+    const m = k => shifted.reduce((a, p) => a + p[k], 0) / shifted.length;
+    arrow(X(m('enx')), Y(m('eny')), X(m('x')), Y(m('y')), '#15201E', 3, act ? 0.35 : 1, g, 0);
+  }
   // points: countries under models
   const pg = S('g', {});
   vis.slice().sort((a, b) => a.ai - b.ai).forEach(p => {
@@ -341,7 +426,7 @@ function draw() {
     const dim = act && p.ai && p !== act && p.lineage !== act.lineage;
     const el = p.ai
       ? S('path', { d: markD(p.shape, x, y, on ? 6 : 5), 'stroke-linejoin': 'round', fill: p.col, stroke: on ? '#15201E' : p.col === HUE.sky ? '#4a86a3' : '#FFFFFF', 'stroke-width': on ? 2 : 1.2, opacity: dim ? 0.35 : 1 }, pg)
-      : S('circle', { cx: x, cy: y, r: on ? 6 : 4.5, fill: p.col, stroke: on ? '#15201E' : '#FFFFFF', 'stroke-width': on ? 2 : 1 }, pg);
+      : S('circle', { cx: x, cy: y, r: on || p === tgt ? 6 : 4.5, fill: p.col, stroke: on || p === tgt ? '#15201E' : '#FFFFFF', 'stroke-width': on || p === tgt ? 2 : 1, opacity: fade(p) ? 0.3 : 1 }, pg);
     el.__p = p;
   });
   if (you) {
@@ -349,7 +434,7 @@ function draw() {
     S('circle', { cx: x, cy: y, r: 8, fill: '#15201E', stroke: '#FFFFFF', 'stroke-width': 2 }, pg).__p = you;
     S('text', { x: x + 11, y: y + 4, class: 'lbl ai', fill: '#15201E' }, pg, 'YOU');
   }
-  const lab = vis.filter(p => on('lbl', p) || p === act || p === hovered);
+  const lab = vis.filter(p => (on('lbl', p) && !fade(p)) || p === act || p === hovered || p === tgt);
   if (act && !lab.includes(act)) lab.push(act);
   placeLabels(lab, S('g', {}));
   detail();
@@ -359,7 +444,7 @@ function draw() {
 function pick(ev) {
   const r = svg.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
   let best = null, bd = 12;
-  P.filter(p => !hidden.has(p.group)).concat(you ? [you] : []).forEach(p => {
+  points().filter(p => !hidden.has(p.group)).concat(you ? [you] : []).forEach(p => {
     const d = Math.hypot(X(p.x) - mx, Y(p.y) - my) - (p.ai ? 1.5 : 0);
     if (d < bd) { bd = d; best = p; }
   });
@@ -370,7 +455,7 @@ svg.addEventListener('mousemove', ev => {
   if (p !== hovered) { hovered = p; draw(); }
   if (p) {
     tip.style.display = 'block';
-    tip.textContent = p.you ? 'You' : `${p.name} · ${p.region}`;
+    tip.textContent = p.you ? 'You' : p.lang ? `${p.name} · in ${LANGS[p.lang].name}` : `${p.name} · ${p.region}`;
     tip.style.left = Math.min(mx + 14, W - tip.offsetWidth - 4) + 'px';
     tip.style.top = (my - 30) + 'px';
     svg.style.cursor = p.ai ? 'pointer' : 'default';
@@ -465,7 +550,7 @@ document.getElementById('about-open').onclick = e => { e.preventDefault(); about
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
-draw();
+setLang(location.hash.slice(1).toUpperCase());
 })();
 </script>
 </body>
