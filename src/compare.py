@@ -50,14 +50,22 @@ def _persona(system: str) -> str:
 MIN_ELLIPSE_N = 4
 
 
-def hotelling_ellipse(x: np.ndarray, y: np.ndarray, conf: float) -> dict | None:
+def hotelling_ellipse(x: np.ndarray, y: np.ndarray, conf: float, w: np.ndarray = None) -> dict | None:
     """80%-style confidence ellipse *of the mean* of n (x, y) points, via
     Hotelling's T^2. Returns semi-axes (ea, eb), major-axis angle (etheta, rad)
-    and n (en), or None if there aren't enough / the covariance is degenerate."""
+    and n (en), or None if there aren't enough / the covariance is degenerate.
+    With case weights w (survey respondents, S017): the weighted mean's ellipse,
+    using the weighted covariance and Kish's effective sample size as n."""
     n = len(x)
     if n < MIN_ELLIPSE_N:
         return None
-    S = np.cov(x, y, ddof=1)
+    if w is None:
+        S = np.cov(x, y, ddof=1)
+    else:
+        ww = np.asarray(w, float) / np.sum(w)
+        d = np.c_[x, y] - ww @ np.c_[x, y]
+        S = (d * ww[:, None]).T @ d / (1 - ww @ ww)
+        n = 1 / (ww @ ww)
     lam, vecs = np.linalg.eigh(S)               # ascending eigenvalues
     lam, vecs = lam[::-1], vecs[:, ::-1]         # major axis first
     if lam[1] <= 0:                              # collinear / degenerate spread
@@ -66,7 +74,7 @@ def hotelling_ellipse(x: np.ndarray, y: np.ndarray, conf: float) -> dict | None:
     c2 = 2 * (n - 1) / (n * (n - 2)) * f_dist.ppf(conf, 2, n - 2)
     a, b = np.sqrt(c2 * lam)
     theta = float(np.arctan2(vecs[1, 0], vecs[0, 0]))
-    return {'ea': a, 'eb': b, 'etheta': theta, 'en': int(n)}
+    return {'ea': a, 'eb': b, 'etheta': theta, 'en': int(round(n))}
 
 
 OFF_MAP_STUDIES = {'reasoning'}

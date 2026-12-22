@@ -7,8 +7,8 @@ replaced by its conditional mean given the respondent's observed items,
 
     z_missing = R[m, o] @ inv(R[o, o]) @ z_observed,
 
-using the item correlation matrix R that the PCA itself factored (psych's `pr$r`,
-saved by compute_weights.py as out/item_correlations.txt). This is single regression
+using the item correlation matrix R that the PCA itself factored (the S017-weighted
+pairwise correlations, saved by compute_weights.py as out/item_correlations.txt). This is single regression
 imputation under a multivariate-normal model: it uses the respondent's own answers (not
 the global mean, which would shrink them towards the map origin). Respondents with fewer
 than `min_observed` items are still dropped.

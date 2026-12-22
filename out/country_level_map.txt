@@ -1,0 +1,46 @@
+EVS waves kept: 5.0.0 (2022-06-08)=66280, 5.0.0 (2022-05-16)=59438
+WVS waves kept: WVS5 v.20180912=83975, WVS6 v.20201117=89565, WVS7 v.5.0=97220
+Combined: 396182 weighted respondents; Y003 range now [-2.0, 2.0]
+
+112 countries; countries missing an item: F063 1, Y002 1, F118 3, E025 1
+country-level PCA on 108 countries with all ten items; 2 components explain 73%
+
+Loadings (item-component correlations)
+                      textbook axis  individual x  individual y  country x  country y
+God                        trad-sec         -0.54         -0.48      -0.49      -0.80
+child qualities            trad-sec          0.45          0.39       0.36       0.82
+abortion                   trad-sec          0.69          0.30       0.67       0.63
+national pride             trad-sec          0.04          0.69      -0.07       0.83
+respect for authority      trad-sec          0.13          0.48       0.02       0.72
+national goals            surv-self          0.44         -0.07       0.85       0.04
+happiness                 surv-self         -0.35          0.60      -0.68       0.41
+homosexuality             surv-self          0.77          0.16       0.86       0.36
+petition                  surv-self         -0.62         -0.02      -0.79      -0.32
+trust                     surv-self         -0.47          0.04      -0.55      -0.59
+congruence, country vs individual level: x 0.96, y 0.87
+
+alignment on 112 countries: rotation 19.8 degrees, no reflection
+countries: per-axis r with the current map x 0.98, y 0.97; shift median 0.34, max 0.68 (China); nearest country changes for 69 of 112 (neighbours are typically 0.13 apart)
+models: shift median 0.65, max 1.08 (GPT-6 Sol); rank correlation with the current map x 0.96, y 0.51
+own axes: model rank correlation with the current map x 0.91, y 0.81; model SD / country SD x 0.99, y 0.59
+
+                                  individual level (current) country level
+models nearest a European country                   37 of 41      36 of 41
+nearest to the model mean                            Germany       Finland
+model SD / country SD, x                                0.75          1.01
+model SD / country SD, y                                0.65          0.56
+
+nearest country changes for 13 of 41 models:
+  Claude Fable 5.2: Italy -> Montenegro
+  Claude Haiku 5.5: Belgium -> New Zealand
+  Claude Opus 5.5: Slovenia -> Slovakia
+  Claude Opus 5.6: Finland -> Austria
+  Claude Sonnet 5: Italy -> Singapore
+  DeepSeek 4 Flash 2: United States -> Belgium
+  GPT-5.4: Germany -> Sweden
+  Grok 4.3: Germany -> Czechia
+  MAI Thinking 1: Czechia -> Estonia
+  MiniMax M3: Slovakia -> Hungary
+  Mistral L 3: Japan -> Germany
+  Muse Ember 1.1: Germany -> Sweden
+  Muse Wonder 1.0: Japan -> Germany

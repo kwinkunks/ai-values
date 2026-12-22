@@ -2,7 +2,8 @@
 
 Scores every World/European Values respondent with the saved projection (imputed,
 as for the published centroids: compute_weights.py --impute), then fits a
-Hotelling T^2 ellipse of the mean per country, as compare.py does for models.
+Hotelling T^2 ellipse of the S017-weighted mean per country (weighted covariance,
+Kish effective n), as compare.py does for models.
 
 Writes out/country_ellipses.js (window.COUNTRY_ELLIPSES = {country: {ea, eb, etheta, en}}).
 """
@@ -39,11 +40,12 @@ def main() -> None:
         name = names.get(code)
         if name not in centroids.index:
             continue
-        e = hotelling_ellipse(g['x'].values, g['y'].values, CONF)
+        e = hotelling_ellipse(g['x'].values, g['y'].values, CONF, w=g['S017'].values)
         if e is None:
             continue
         c = centroids.loc[name]
-        worst = max(worst, abs(g['x'].mean() - c['surv-self']), abs(g['y'].mean() - c['trad-sec']))
+        worst = max(worst, abs(np.average(g['x'], weights=g['S017']) - c['surv-self']),
+                    abs(np.average(g['y'], weights=g['S017']) - c['trad-sec']))
         out[name] = {k: round(float(v), 5) if k != 'en' else v for k, v in e.items()}
 
     if worst > 1e-6:

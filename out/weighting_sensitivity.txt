@@ -1,8 +1,7 @@
 EVS waves kept: 5.0.0 (2022-06-08)=66280, 5.0.0 (2022-05-16)=59438
 WVS waves kept: WVS5 v.20180912=83975, WVS6 v.20201117=89565, WVS7 v.5.0=97220
 Combined: 396182 weighted respondents; Y003 range now [-2.0, 2.0]
-psych cor.wt reproduced: max |diff| vs saved item_correlations = 3.05e-16
-principal() on psych r reproduces saved weights: max |diff| = 3.79e-15
+D reproduces the saved map (compute_weights.py): weights max |diff| = 0.00e+00
 
 Items
       missing %   mean  weighted mean  psych weighted mean     sd  weighted sd
@@ -20,7 +19,7 @@ A165      3.500  1.725          1.728                1.667  0.447        0.445
 Correlations, psych vs jointly-observed weighted: median |diff| 0.009, max 0.053
   largest: F118-E025: psych -0.330, pairwise -0.383
 
-Variant A reproduces country_centroids.csv: max |diff| = 0.00e+00
+Variant D reproduces country_centroids.csv: max |diff| = 0.00e+00
 
 variant                                           A           B           C           D
 country shift median                          0.000       0.013       0.016       0.090

@@ -2,37 +2,53 @@
 """
 Compute the PCA artifacts from the Integrated Values Survey (EVS + WVS).
 
-Reads the two Stata files in `data/`, runs R's `psych::principal()` (via rpy2)
-for the weighted 2-factor varimax PCA, and writes the four files in `out/`
-consumed by `src/compare.py`:
+Reads the two Stata files in `data/`, follows the WVS's published recipe for
+the map's two scores (https://www.worldvaluessurvey.org/WVSContents.jsp?CMSID=tradrat;
+SPSS: WEIGHT BY S017, FACTOR /MISSING PAIRWISE /EXTRACTION PC /ROTATION VARIMAX
+/SAVE REG, then 1.81 x + .038 and 1.61 y - .1, then country means), and writes
+the files in `out/` consumed by `src/compare.py` and the dashboard:
 
     weights.txt  column_means.txt  column_sds.txt  item_correlations.txt
-    country_centroids.csv
+    country_centroids.csv  map_params.js
 
-Reproduces Tao et al. (2024)'s workflow but fixes its errors:
+The recipe is individual-level and S017-weighted throughout: weighted pairwise
+correlations (each pair over the respondents who answered both), a 2-component
+PCA with Kaiser-normalised varimax, regression scores on answers standardised
+with weighted means and SDs, and weighted country means. It matches The
+Economist's independent implementation (github.com/TheEconomist/cultural_map_python),
+which reproduces the scores the WVS distributes, to rounding.
+
+Like Tao et al. (2024)'s workflow, but fixing its errors:
   * Inglehart-Welzel intercepts +0.038 (x) and -0.1 (y) — the WVS official
     values; Tao's R code uses +0.38 / -0.01, a decimal-slip error;
   * content-based axis assignment (which component loads on which item cluster)
-    with fixed sign anchors — robust to psych's arbitrary component order/sign,
-    unlike Tao's positional assignment;
+    with fixed sign anchors — robust to arbitrary component order/sign, unlike
+    Tao's positional assignment;
   * clean Y003 (valid components only, clamped to [-2, 2]) and pairwise missing
     (replace missing codes with NaN rather than dropping rows).
 
 Case weighting is S017, the WVS demographic weight (matching the WVS SPSS
 syntax and Tao et al.). NB S018 is deliberately NOT used: it is S017 rescaled so
 each survey sums to N=1000 and is meant to REPLACE S017 for equal-country
-pooling, never to be multiplied by it. Only the PCA's correlations are weighted: the
-standardisation params and the country centroids are unweighted, and psych's
-weighted correlations (cor.wt) treat missing answers only approximately. See
-src/weighting_sensitivity.py for a fully weighted map and how little it changes.
-Requires R with `psych` (installed on
-first run) and the licensed WVS/EVS .dta files in data/.
+pooling, never to be multiplied by it.
+
+Two deliberate departures from the WVS recipe: missing answers are imputed from
+the item correlations (src/impute.py) instead of leaving the respondent unscored
+(complete-case scoring places only ~70% of respondents and loses every country
+that never asked an item), and a country's point pools all its survey years
+(S003) instead of one point per country-year (S025).
+
+Until December 2026 this script used psych::principal(weight=), which weights
+only the correlations (and, via cor.wt, handles missing answers approximately),
+with unweighted standardisation and country means; src/weighting_sensitivity.py
+compares the two. Needs only the licensed WVS/EVS .dta files in data/ (no R).
 
 Usage:
-  uv run python src/compute_weights.py            # complete-case centroids
-  uv run python src/compute_weights.py --impute   # impute missing items (src/impute.py)
+  uv run python src/compute_weights.py --impute   # as used for the map: impute missing items
+  uv run python src/compute_weights.py            # complete-case country centroids
 """
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -64,9 +80,6 @@ TRAD_ITEMS = {'F063', 'Y003', 'F120', 'G006', 'E018'}   # Traditional vs Secular
 EVS_WAVES = ['5.0.0 (2022-06-08)',   # EVS 2008 (wave 4)
              '5.0.0 (2022-05-16)']   # EVS 2017 (wave 5)
 WVS_WAVES = ['WVS5 v.20180912', 'WVS6 v.20201117', 'WVS7 v.5.0']
-
-CRAN = 'https://cloud.r-project.org'
-
 
 def load_ivs() -> pd.DataFrame:
     """Load + filter EVS and WVS; return combined data with missing codes as NaN
@@ -109,31 +122,63 @@ def _filter_waves(df: pd.DataFrame, waves: list[str], label: str) -> pd.DataFram
     return df.loc[df['versn_w'].isin(waves)]
 
 
-def principal_weights(X: np.ndarray, weight: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Weighted 2-factor varimax PCA via R's psych::principal().
-    Returns the 10x2 factor-score weight matrix (rows in FEATURES order) and the
-    10x10 weighted pairwise correlation matrix psych factored (used for imputation)."""
-    from rpy2.robjects import default_converter, globalenv, numpy2ri, r
-    from rpy2.robjects.conversion import localconverter
-    from rpy2.robjects.packages import importr, isinstalled
+def weighted_pairwise_correlations(X: np.ndarray, w: np.ndarray) -> np.ndarray:
+    """S017-weighted Pearson correlation of each item pair over the respondents who
+    answered both (SPSS WEIGHT + FACTOR /MISSING PAIRWISE)."""
+    p = X.shape[1]
+    R = np.eye(p)
+    for i in range(p):
+        for j in range(i + 1, p):
+            k = ~np.isnan(X[:, i]) & ~np.isnan(X[:, j])
+            a, b, ww = X[k, i], X[k, j], w[k] / w[k].sum()
+            da, db = a - ww @ a, b - ww @ b
+            R[i, j] = R[j, i] = (ww @ (da * db)) / np.sqrt((ww @ da ** 2) * (ww @ db ** 2))
+    return R
 
-    if not isinstalled('psych'):
-        print('Installing R package "psych" (one-time)...')
-        importr('utils').install_packages('psych', repos=CRAN)
-    r('suppressMessages(library(psych))')
 
-    with localconverter(default_converter + numpy2ri.converter):
-        globalenv['X_R'] = X
-        globalenv['w_R'] = weight                     # n x p case-weight matrix
-        r('X_R <- as.matrix(X_R); w_R <- as.matrix(w_R)')
-        r('pr <- principal(X_R, nfactors=2, rotate="varimax", use="pairwise", weight=w_R)')
-        return np.asarray(r('pr$weights')), np.asarray(r('pr$r'))
+def weighted_means_sds(X: np.ndarray, w: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """S017-weighted mean and SD of each item over the respondents who answered it
+    (the standardisation SPSS uses for the regression scores)."""
+    means, sds = [], []
+    for j in range(X.shape[1]):
+        k = ~np.isnan(X[:, j])
+        ww = w[k] / w[k].sum()
+        m = ww @ X[k, j]
+        means.append(m)
+        sds.append(np.sqrt(ww @ (X[k, j] - m) ** 2))
+    return np.array(means), np.array(sds)
+
+
+def varimax(L: np.ndarray, max_iter: int = 500, tol: float = 1e-10) -> np.ndarray:
+    """Kaiser-normalised varimax rotation of a loading matrix (as SPSS and R's
+    stats::varimax(normalize=TRUE))."""
+    h = np.sqrt((L ** 2).sum(1))
+    A = L / h[:, None]
+    p, k = A.shape
+    T, d = np.eye(k), 0.0
+    for _ in range(max_iter):
+        B = A @ T
+        u, sv, vt = np.linalg.svd(A.T @ (B ** 3 - B @ np.diag((B ** 2).sum(0)) / p))
+        T = u @ vt
+        if sv.sum() < d * (1 + tol):
+            break
+        d = sv.sum()
+    return (A @ T) * h[:, None]
+
+
+def principal_weights(R: np.ndarray, n: int = 2) -> np.ndarray:
+    """2-component PCA of a correlation matrix, varimax-rotated; returns the
+    regression factor-score weights R^-1 L (SPSS /SAVE REG; psych's $weights)."""
+    vals, vecs = np.linalg.eigh(R)
+    top = np.argsort(vals)[::-1][:n]
+    L = varimax(vecs[:, top] * np.sqrt(vals[top]))
+    return np.linalg.solve(R, L)
 
 
 def assign_axes(weights: np.ndarray) -> np.ndarray:
     """Return weights with column 0 = Survival–Self-expression and column 1 =
     Traditional–Secular, oriented so self-expression / secular are positive.
-    Content-based, so psych's arbitrary component order/sign can't produce a
+    Content-based, so the arbitrary component order/sign can't produce a
     swapped or mirrored map."""
     idx = {f: i for i, f in enumerate(FEATURES)}
 
@@ -164,23 +209,20 @@ def main() -> None:
 
     dx = load_ivs()
     X = dx[FEATURES].astype(float).values                 # contains NaN (missing)
-    # psych wants an n x p weight matrix; every column is the S017 case weight.
     w = dx['S017'].astype(float).values
-    weight = w[:, None] * np.ones((len(dx), len(FEATURES)))
-    print('Case weighting: S017')
+    print('Case weighting: S017 (correlations, standardisation and country means)')
 
-    raw_weights, item_corr = principal_weights(X, weight)
-    weights = assign_axes(raw_weights)
+    item_corr = weighted_pairwise_correlations(X, w)
+    weights = assign_axes(principal_weights(item_corr))
 
-    # Unweighted standardisation params (used to standardise both countries here
+    # Weighted standardisation params (used to standardise both respondents here
     # and LLMs in compare.py, so both share one projection).
-    column_means = np.nanmean(X, axis=0)
-    column_sds = np.nanstd(X, axis=0, ddof=1)
+    column_means, column_sds = weighted_means_sds(X, w)
 
     # Inglehart-Welzel affine map, using the WVS official rescaling constants.
     # NB Tao et al. (2024)'s R code erroneously uses +0.38 / -0.01.
 
-    # Scores by projection (identical to psych's factor scores). Complete-case unless
+    # Regression factor scores by projection (as SPSS /SAVE REG). Complete-case unless
     # --impute: a respondent with any missing item otherwise gets no position, which
     # drops ~30% of respondents and every country that never asked some item.
     xy = map_coords(X, column_means, column_sds, weights,
@@ -189,7 +231,9 @@ def main() -> None:
     print(f'Scoring: {"imputed" if args.impute else "complete-case"}; '
           f'{np.isfinite(xy[:, 0]).mean():.1%} of respondents positioned')
 
-    cc = dx.groupby('S003')[['surv-self', 'trad-sec']].mean()
+    d = dx.dropna(subset=['surv-self'])
+    g = d.assign(wx=d['surv-self'] * d.S017, wy=d['trad-sec'] * d.S017).groupby('S003')[['wx', 'wy', 'S017']].sum()
+    cc = pd.DataFrame({'surv-self': g.wx / g.S017, 'trad-sec': g.wy / g.S017})   # S017-weighted country means
     s003 = pd.read_csv(S003_FILE).rename(
         columns={'s003': 'S003', 'country.territory': 'country', 'Category': 'region'})
     centroids = (s003.merge(cc, on='S003', how='inner')
@@ -202,6 +246,12 @@ def main() -> None:
     np.savetxt(OUT / 'column_sds.txt', column_sds)
     np.savetxt(OUT / 'item_correlations.txt', item_corr)
     centroids.to_csv(OUT / 'country_centroids.csv', index=False)
+    # the same projection for the dashboard's questionnaire ("Take the survey yourself")
+    js = lambda a: json.dumps(np.round(np.asarray(a), 7).tolist())   # noqa: E731
+    (OUT / 'map_params.js').write_text(
+        '// Written by src/compute_weights.py: projection of raw answers onto the map (items in FEATURES order).\n'
+        f'window.MAP_PARAMS = {{"items": {json.dumps(FEATURES)}, "means": {js(column_means)}, '
+        f'"sds": {js(column_sds)}, "weights": {js(weights)}}};\n')
     print(f'Wrote weights/means/sds/correlations and {len(centroids)} country centroids to {OUT}/')
 
 

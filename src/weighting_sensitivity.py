@@ -2,24 +2,28 @@
 """
 How much do the map's weighting conventions matter? (Review remark 3.)
 
-compute_weights.py fits the PCA on S017-weighted correlations (psych::principal(weight=)), but standardises answers
-with unweighted means / SDs and averages respondents into countries unweighted. This script rebuilds the map four
-ways from the same IVS data and compares countries and models:
+Until December 2026 compute_weights.py fitted the PCA on S017-weighted correlations (psych::principal(weight=)), but
+standardised answers with unweighted means / SDs and averaged respondents into countries unweighted (A below). It now
+follows the WVS's published recipe, weighted throughout (D below). This script rebuilds the map four ways from the
+same IVS data and compares countries and models, with shifts measured from A:
 
-    A  current: psych's weighted correlations; unweighted standardisation; unweighted country means
+    A  the earlier map: psych's weighted correlations; unweighted standardisation; unweighted country means
     B  weighted PCA and weighted standardisation; unweighted country means
     C  B with S017-weighted country means
-    D  C, with the weighted correlations computed over jointly observed respondents (see below)
+    D  C, with the weighted correlations computed over jointly observed respondents (see below): the WVS recipe and
+       the current map (compute_weights.py)
 
 psych (checked on 2.6.5): with `weight=`, principal() calls cor.wt() and ignores use="pairwise". cor.wt normalises
 each item's weights over ALL rows, including those where the item is missing, so with missing answers its weighted
 means are pulled towards 0 and each covariance is summed only over respondents who answered both items while the
 variances are summed over everyone who answered each one. D computes the weighted pairwise correlation properly.
+psych_cor_wt() reproduced the earlier saved item_correlations.txt to 3e-16, and principal() on it the earlier
+weights.txt to 4e-15.
 
 Scoring is as in production (compute_weights.py --impute, src/impute.py), with each variant's own correlations.
 Models: the balanced survey, as in out/coords.js (mean over positioned interviews).
 
-    uv run python src/weighting_sensitivity.py      # needs R + psych and the licensed .dta files
+    uv run python src/weighting_sensitivity.py > out/weighting_sensitivity.txt   # needs the licensed .dta files
 """
 import json
 import sys
@@ -29,7 +33,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from compute_weights import FEATURES, S003_FILE, assign_axes, load_ivs   # noqa: E402
+from compute_weights import (FEATURES, S003_FILE, assign_axes, load_ivs, principal_weights,   # noqa: E402
+                             weighted_means_sds, weighted_pairwise_correlations)
 from impute import MIN_OBSERVED, map_coords                               # noqa: E402
 import compare as C                                                       # noqa: E402
 
@@ -52,39 +57,9 @@ def psych_cor_wt(X, w):
     return cov / np.outer(d, d)
 
 
-def weighted_pairwise_cor(X, w):
-    """Weighted Pearson correlation for each item pair over respondents who answered both."""
-    p = X.shape[1]
-    R = np.eye(p)
-    for i in range(p):
-        for j in range(i + 1, p):
-            k = ~np.isnan(X[:, i]) & ~np.isnan(X[:, j])
-            a, b, ww = X[k, i], X[k, j], w[k] / w[k].sum()
-            ma, mb = ww @ a, ww @ b
-            R[i, j] = R[j, i] = (ww @ ((a - ma) * (b - mb))) / np.sqrt((ww @ (a - ma) ** 2) * (ww @ (b - mb) ** 2))
-    return R
-
-
-def weighted_mean_sd(X, w):
-    m, s = [], []
-    for j in range(X.shape[1]):
-        k = ~np.isnan(X[:, j])
-        ww = w[k] / w[k].sum()
-        mu = ww @ X[k, j]
-        var = (ww @ (X[k, j] - mu) ** 2) / (1 - (ww ** 2).sum())   # reliability-weighted, ~ddof=1
-        m.append(mu); s.append(np.sqrt(var))
-    return np.array(m), np.array(s)
-
-
 def principal_from_r(R):
-    """psych::principal on a correlation matrix: 2 components, varimax; factor-score weights, axes assigned."""
-    from rpy2.robjects import default_converter, globalenv, numpy2ri, r
-    from rpy2.robjects.conversion import localconverter
-    r('suppressMessages(library(psych))')
-    with localconverter(default_converter + numpy2ri.converter):
-        globalenv['R_R'] = R
-        r('pr <- principal(as.matrix(R_R), nfactors=2, rotate="varimax")')
-        return assign_axes(np.asarray(r('pr$weights')))
+    """2-component varimax PCA of a correlation matrix (as psych::principal); score weights, axes assigned."""
+    return assign_axes(principal_weights(R))
 
 
 def centroids(dx, xy, weighted):
@@ -120,22 +95,19 @@ def main():
     w = dx.S017.astype(float).to_numpy()
 
     R_psych = psych_cor_wt(X, w)
-    saved = np.loadtxt(OUT / 'item_correlations.txt')
-    print(f'psych cor.wt reproduced: max |diff| vs saved item_correlations = {np.abs(R_psych - saved).max():.2e}')
-    R_pair = weighted_pairwise_cor(X, w)
+    R_pair = weighted_pairwise_correlations(X, w)
     um, us = np.nanmean(X, 0), np.nanstd(X, 0, ddof=1)
-    wm, ws = weighted_mean_sd(X, w)
+    wm, ws = weighted_means_sds(X, w)
     psych_means = np.nansum(X * (w / w.sum())[:, None], 0)
 
     variants = {
-        'A': dict(R=saved, W=np.loadtxt(OUT / 'weights.txt'), m=np.loadtxt(OUT / 'column_means.txt'),
-                  s=np.loadtxt(OUT / 'column_sds.txt'), wc=False),
+        'A': dict(R=R_psych, W=principal_from_r(R_psych), m=um, s=us, wc=False),
         'B': dict(R=R_psych, W=principal_from_r(R_psych), m=wm, s=ws, wc=False),
         'C': dict(R=R_psych, W=principal_from_r(R_psych), m=wm, s=ws, wc=True),
         'D': dict(R=R_pair, W=principal_from_r(R_pair), m=wm, s=ws, wc=True),
     }
-    print(f'principal() on psych r reproduces saved weights: max |diff| = '
-          f'{np.abs(variants["B"]["W"] - variants["A"]["W"]).max():.2e}')
+    print(f'D reproduces the saved map (compute_weights.py): weights max |diff| = '
+          f'{np.abs(variants["D"]["W"] - np.loadtxt(OUT / "weights.txt")).max():.2e}')
 
     items = pd.DataFrame({'missing %': 100 * np.isnan(X).mean(0), 'mean': um, 'weighted mean': wm,
                           'psych weighted mean': psych_means, 'sd': us, 'weighted sd': ws}, index=FEATURES)
@@ -158,8 +130,9 @@ def main():
 
     A = out['A']
     check = pd.read_csv(OUT / 'country_centroids.csv').set_index('country')
-    print(f'\nVariant A reproduces country_centroids.csv: max |diff| = '
-          f'{np.abs(A["cc"][["x", "y"]].to_numpy() - check.loc[A["cc"].index, ["surv-self", "trad-sec"]].to_numpy()).max():.2e}')
+    D = out['D']['cc']
+    print(f'\nVariant D reproduces country_centroids.csv: max |diff| = '
+          f'{np.abs(D[["x", "y"]].to_numpy() - check.loc[D.index, ["surv-self", "trad-sec"]].to_numpy()).max():.2e}')
 
     rows = []
     for name, o in out.items():
