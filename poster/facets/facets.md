@@ -32,7 +32,7 @@ Each interview gives one point on the map. We varied how we asked (the *facets*)
 
 ## How we measured it
 
-**Generalizability theory** (Cronbach et al. 1972; Brennan 2001) splits the variation in positions into one part per facet. We fitted Bayesian crossed random-effects models to about **9,200 interviews**: ca. 100 models in English, 25 models × 7 languages, and fully crossed designs for 6 models. Each facet has a part that **moves all models alike** and a part that **moves each model its own way**. Effects are in **map units**, per axis.
+**Generalizability theory** (Cronbach et al. 1972; Brennan 2001) splits the variation in positions into one part per facet. We fitted Bayesian crossed random-effects models to about **9,200 interviews**: ca. 100 models in English, 25 models × 7 languages (each persona paired with one order), and fully crossed designs for 6 models, which separate persona from order. Each facet has a part that **moves all models alike** and a part that **moves each model its own way**. Effects are in **map units**, per axis.
 
 ## Why we need to be careful
 
@@ -46,7 +46,7 @@ Each interview gives one point on the map. We varied how we asked (the *facets*)
 
 ### Language & wording move models as much as the models differ from each other
 
-![How far each facet moves a model's position (SD across the facet's levels; for two levels, that's half the range). Filled: the shift all models share. Open: how differently each model reacts. Grey diamond: the residual, unexplained variation from one interview to the next. Shaded: the spread of countries.](../figures/gs_facets.svg){.fig}
+![How far each facet moves a model's position (SD across the facet's levels; for two levels, that's half the range). Filled: the shift all models share. Open: how differently each model reacts. Grey diamond: the residual, unexplained variation from one interview to the next. Shaded: the spread of countries. Language: 25 models; persona wording and question order, separated: the fully crossed designs (6 models).](../figures/gs_facets.svg){.fig}
 
 ### Shared shifts move the whole cloud; model-specific ones scramble the ranking
 
@@ -61,7 +61,7 @@ Each interview gives one point on the map. We varied how we asked (the *facets*)
 ::: {.col .right}
 
 ::: {.box .big}
-Models **do differ**: averaged over languages, orders and personas, 69% of pairs can be told apart. But **many factors** can move a model's position.
+Models **do differ**: averaged over 7 languages and 10 persona–order prompts, 69% of pairs can be told apart. But **many factors** can move a model's position.
 :::
 
 ## Two kinds of facet

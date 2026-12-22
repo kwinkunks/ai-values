@@ -31,13 +31,13 @@ Reliability belongs to a measurement design, a set of models and a universe of c
 to the questionnaire. The values below differ on all three, so compare them only with that in mind (see Reliability):
 0.90 / 0.87 with 10 personas in English with one order, which counts as part of the model (105 models; 0.96 / 0.95 with
 30); 0.55 / 0.32 for one fixed order × 10 personas when question order counts as error (6 similar models), 0.86 / 0.76
-with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 personas (25 models); 0.94 / 0.88 for the balanced
+with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 prompt variants, each a persona paired with an order (25 models); 0.94 / 0.88 for the balanced
 survey (41 models, 10 orders, both option orders, 30 personas).
 
 ### What we conclude
 
-1. **Models do differ, beyond noise.** A stable, model-specific tilt survives changes of language, question order and
-   persona: in the seven-language matrix, the language-general positions of 69% of model pairs can be told apart
+1. **Models do differ, beyond noise.** A stable, model-specific tilt survives changes of language and of prompt
+   variant (a persona paired with a question order): in the seven-language matrix, the language-general positions of 69% of model pairs can be told apart
    (approximate 95% joint region of the difference excludes zero, one pair at a time). That is a statement about the
    models' average positions, not about every language, order and persona: two such models can still swap places in
    some conditions. The GPT-6 family consistently
@@ -254,7 +254,7 @@ part of the model). Each row states all three; rows from different studies are n
 | | 6 (full crossing) | 1 order × 10 personas | 0.55 / 0.32 |
 | | | 10 orders × 10 personas | 0.86 / 0.76 |
 | …and question orders, with answer-option order fixed (English) | 41 (balanced survey) | 10 orders, both option orders, 30 personas | 0.94 / 0.88 |
-| …and languages (matrix components) | 25 (Phase 3) | 1 language × 10 personas | 0.52 / 0.69 |
+| …and languages (matrix components; a variant is a persona paired with an order) | 25 (Phase 3) | 1 language × 10 variants | 0.52 / 0.69 |
 | | | 3 languages × 10 | 0.74 / 0.85 |
 | | | 7 languages × 10 | 0.85 / 0.91 |
 | | | 10 languages × 10 | 0.88 / 0.93 |
@@ -316,7 +316,7 @@ standard order. Each solution was rotated to the project's own human solution, a
   can be told apart. Once question order or language count as legitimate variation, reliability drops, and the
   language a model is asked in moves it more than the difference between typical models (x: 27–49% of variance for
   language, 9–13% for the model).
-- **There is a stable, model-specific component.** Even across seven languages and balanced (Williams) orders, 13–22% of
+- **There is a stable, model-specific component.** Even across seven languages and ten prompt variants (persona and order paired), 13–22% of
   single-conversation variance is the model, 61–83% of each model's signal holds across languages, and the
   language-general positions of 69% of model pairs can be told apart. Relative claims ("model A answers more toward secular/self-expression than model B")
   hold up much better than absolute ones ("model A is at Norway").
