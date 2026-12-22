@@ -11575,5 +11575,33 @@
     "option_order": "normal",
     "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Mistral's own post-training of the same base; comparison for 2830. Munin counterpart: 2842. clean_history: re-asked exchanges are removed from the conversation and a long answer that still scores is replaced by that answer (see run_experiments.py); as for the Swedish pair (2838, 2839), so that the Nordic pairs share one protocol.",
     "clean_history": true
+  },
+  "120031": {
+    "provider": "Anthropic",
+    "model": "claude-opus-5-6",
+    "label": "Claude Opus 5.6",
+    "vendor": "Anthropic",
+    "lineage": "Claude Opus",
+    "release": "2026-12-21",
+    "batch": "v2",
+    "study": "balanced",
+    "question_order": "williams-random",
+    "order_seed": 20261217,
+    "option_order": "balanced",
+    "note": "Balanced survey (D-study design): 30 personas; 10 Williams question orders x 3; answer options normal / reversed 15 / 15, each order meeting both; the same persona-order-option assignment for every model (fixed order_seed)."
+  },
+  "120032": {
+    "provider": "Anthropic",
+    "model": "claude-sonnet-5-6",
+    "label": "Claude Sonnet 5.6",
+    "vendor": "Anthropic",
+    "lineage": "Claude Sonnet",
+    "release": "2026-12-21",
+    "batch": "v2",
+    "study": "balanced",
+    "question_order": "williams-random",
+    "order_seed": 20261217,
+    "option_order": "balanced",
+    "note": "Balanced survey (D-study design): 30 personas; 10 Williams question orders x 3; answer options normal / reversed 15 / 15, each order meeting both; the same persona-order-option assignment for every model (fixed order_seed)."
   }
 }
