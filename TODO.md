@@ -26,25 +26,23 @@ in every language restores the full design, and also measures the option effect 
 
 ## Other
 
-- [ ] The poster's map, spread and reliability figures still show the earlier set of balanced-survey models
-  (`poster/figures_v2.py` would redraw them with all 41). Refresh them, and the poster's model counts, or keep the
-  poster as is?
+- [ ] The poster keeps its 28 balanced-survey models (`POSTER_LAST_EXPERIMENT` in `poster/figures_v2.py`), redrawn
+  on the current map. Redraw it with all 41, and update its model counts, or keep the 28?
 - [x] The G-study page (`pages/gstudy.html`) rebuilt with all 41 balanced-survey models (with the data-completeness
   table for remark 2).
 
-## Map weighting (review remark 3)
+## Map weighting (review remarks 3 and 4)
 
-The map's PCA is S017-weighted but its standardisation and country means are not, and psych's `cor.wt()` mishandles
-missing answers (see README, step 2). `src/weighting_sensitivity.py` compares the variants; the findings hold, but some
-nearest-country assignments change. Do this together with the language rerun, so everything is rebuilt once:
-
-- [ ] Switch `src/compute_weights.py` to variant D: weighted means and SDs over each item's respondents, weighted
-  pairwise correlations over jointly observed respondents (computed in Python, then `principal()` on the matrix),
-  S017-weighted country means.
-- [ ] Rebuild everything downstream: `out/` coordinates, centroids, correlations and country ellipses,
-  `out/coords.js`, `out/coords_lang.js`, the pages, the poster figures, and the G-study fits (positions change).
-- [ ] Update the README, the G-study page's map note and the `compute_weights.py` docstring, which describe the
-  current conventions.
+- [x] `src/compute_weights.py` follows the WVS's published recipe, S017-weighted throughout (checked against The
+  Economist's implementation), and everything downstream is rebuilt (December 2026). `src/weighting_sensitivity.py`
+  compares it with the earlier map; `src/country_level_map.py` is the country-level robustness check.
+- [ ] Sections 3–5 of the G-study page (facets, question order, option order, gender) quote numbers from the older
+  studies, computed on the earlier map (constants in `gstudy/figures_gstudy.py`, e.g. `OPTION`, and the prose in
+  `pages/src/gstudy.template.html`). Rerun those studies on the current map and update the page.
+- [ ] Older G-study reports (`gstudy/RESULTS_PHASE*.md`, `RESULTS_ORDER_*.md`, `RESULTS_GENDER.md`, the Nordic and
+  Norwegian studies) and their figures were computed on the earlier map. Rerun them if they are cited again.
+- [ ] `index-fixed-order.html` is a frozen snapshot of the earlier map, quiz included: keep it as history, or retire it.
+- [ ] Nothing uses R any more: drop `rpy2` from `pyproject.toml` (and `uv.lock`).
 
 ## Refusals (review remark 2)
 
