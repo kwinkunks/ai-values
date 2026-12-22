@@ -98,7 +98,7 @@ def balanced_section():
     """Section 6, the balanced survey: posterior positions (universe scores), each model's 30 interviews, reliability
     of the old map's design and of the balanced one, the variance components, and old -> new positions."""
     from scipy.stats import spearmanr
-    df, dropped = B.load()
+    df, dropped = B.load(manifest=B.REPORT_MANIFEST)
     U = universe_scores(df)
     models = []
     for m, g in df.groupby("model"):

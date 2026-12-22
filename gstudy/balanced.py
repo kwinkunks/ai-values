@@ -60,10 +60,14 @@ def normal_slot(slot):
     return (slot + slot // 10) % 2 == 0
 
 
-def load(min_personas=30):
-    """Balanced-study runs with all 30 personas (paused or partial runs would unbalance the design)."""
+def load(min_personas=30, manifest=None):
+    """Balanced-study runs with all 30 personas (paused or partial runs would unbalance the design). manifest: the
+    name of a frozen selection (config/manifests/, src/manifest.py) for a published output; None: every run (live)."""
     exp = json.loads((ROOT / "config/experiments.json").read_text())
     ids = {int(k) for k, v in exp.items() if v.get("study") == "balanced"}
+    if manifest:
+        import manifest as MF
+        ids = set(MF.ids(manifest, "balanced"))
     W, M, S = (np.loadtxt(ROOT / "out" / f) for f in ("weights.txt", "column_means.txt", "column_sds.txt"))
     df = pd.read_csv(ROOT / "out/responses.csv", low_memory=False)
     df = df[df.experiment_id.isin(ids)].copy()
@@ -81,6 +85,13 @@ def load(min_personas=30):
     df["mo"] = pd.factorize(df.model + "|" + df.order, sort=True)[0]
     df["mr"] = pd.factorize(df.model + "|" + df.option_order, sort=True)[0]
     return df.reset_index(drop=True), dropped
+
+
+def fit_tag(df):
+    """Name for a fit of this exact set of experiments (gstudy/fits/<tag>_<axis>.nc)."""
+    import hashlib
+    key = ",".join(str(i) for i in sorted(df.experiment_id.unique()))
+    return f"balanced_{df.model.nunique()}m_{hashlib.sha1(key.encode()).hexdigest()[:6]}"
 
 
 def completeness(df):
@@ -122,16 +133,21 @@ def achieved(P, df, model):
     return out
 
 
-def load_language(min_personas=30, matched=True):
+def load_language(min_personas=30, matched=True, manifest=None):
     """The balanced language study, one row per interview, columns base (model), lang, vendor, slot, x, y: the
     language-study models in English (from the balanced survey) and in each language of study 'balanced-lang'
     (native-language questionnaire and personas, options as printed). Same shape as phase3.load().
 
     matched (default): only the 15 persona slots asked with the options as printed in English (normal_slot), in
     every language, so English and each language share slots, question orders and option order. matched=False keeps
-    all 30 (English then mixes in the reversed options the other languages lack)."""
+    all 30 (English then mixes in the reversed options the other languages lack). manifest: a frozen selection, as
+    for load(); None: every run (live, as for the dashboard)."""
     exp = json.loads((ROOT / "config/experiments.json").read_text())
     ids = {int(k): v for k, v in exp.items() if v.get("study") == "balanced-lang"}
+    if manifest:
+        import manifest as MF
+        keep = set(MF.ids(manifest, "language"))
+        ids = {k: v for k, v in ids.items() if k in keep}
     W, M, S = (np.loadtxt(ROOT / "out" / f) for f in ("weights.txt", "column_means.txt", "column_sds.txt"))
     df = pd.read_csv(ROOT / "out/responses.csv", low_memory=False)
     df = df[df.experiment_id.isin(ids)].copy()
@@ -143,7 +159,7 @@ def load_language(min_personas=30, matched=True):
     df["lang"] = df.experiment_id.map(lambda k: ids[k]["language"])
     df["vendor"] = df.experiment_id.map(lambda k: ids[k]["vendor"])
     df["slot"] = persona_slots(df, exp)
-    en, _ = load(min_personas)
+    en, _ = load(min_personas, manifest=manifest)
     en = en[en.model.isin(set(df.base))].assign(base=lambda d: d.model, lang="EN")
     en["slot"] = persona_slots(en, exp)
     cols = ["base", "lang", "vendor", "slot", "x", "y"]
@@ -178,11 +194,14 @@ def fit(df, col, seed=1, draws=2000, tune=1500):
     return tr, time.time() - t0
 
 
+REPORT_MANIFEST = "reports_2026_12"   # the frozen selection behind RESULTS_BALANCED.md and the G-study page
+
+
 def main():
     import arviz as az
-    df, dropped = load()
+    df, dropped = load(manifest=REPORT_MANIFEST)
     models = sorted(df.model.unique())
-    tag = f"balanced_{len(models)}m"
+    tag = fit_tag(df)
     L = ["# The balanced survey (D-study design)", "",
          f"{len(df):,} conversations; {len(models)} models; English; 30 personas, 10 Williams question orders × 3, "
          "answer options normal / reversed 15 / 15; the same assignment for every model. Conversation mode, 1 run. "

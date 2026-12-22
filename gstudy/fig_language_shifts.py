@@ -54,7 +54,7 @@ def data():
         df = P3.load()
     else:
         import balanced as B
-        df = B.load_language()
+        df = B.load_language(manifest=B.REPORT_MANIFEST)
     pos = df.groupby(["base", "lang"])[["x", "y"]].mean()
     en = pos.xs("EN", level="lang")
     out = {L: (en, pos.xs(L, level="lang").loc[en.index]) for L in LANGS}

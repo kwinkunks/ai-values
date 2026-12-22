@@ -229,7 +229,7 @@ def main():
         fig_language_panels(df, mean, resp, cc, suffix="_phase3")
     else:
         import balanced as B
-        bl = B.load_language()
+        bl = B.load_language(manifest=B.REPORT_MANIFEST)
         fig_language_panels(bl, bl.groupby(["base", "lang"])[["x", "y"]].mean(), resp, cc,
                             langs=["EN", "NB", "DA", "SV", "DE", "KA"],
                             note="Dots: each model's mean position with that\nlanguage's questionnaire and personas (9\nmodels; 15 interviews "

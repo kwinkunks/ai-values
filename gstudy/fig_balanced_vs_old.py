@@ -26,7 +26,7 @@ def old_positions():
 
 
 def main():
-    df, _ = B.load()
+    df, _ = B.load(manifest=B.REPORT_MANIFEST)
     U = universe_scores(df)
     old = old_positions()
     vend = df.groupby("model").vendor.first()

@@ -45,7 +45,7 @@ def universe_scores(df):
     out = {}
     rng = np.random.default_rng(1)
     for col in ("x", "y"):
-        tr, _ = fit_cached(f"balanced_{k}m", col, lambda: B.fit(df, col))
+        tr, _ = fit_cached(B.fit_tag(df), col, lambda: B.fit(df, col))
         f = lambda v: tr.posterior[v].stack(s=("chain", "draw")).values
         a = f("z_model") * f("s_model") / np.sqrt((k - 1) / k)               # (models, draws)
         shared = rng.standard_normal(a.shape[1]) * np.sqrt(f("s_order") ** 2 / B.N_O + f("s_persona") ** 2 / B.N_P)
@@ -60,7 +60,7 @@ def colour(vendor):
 
 
 def main():
-    df, dropped = B.load()
+    df, dropped = B.load(manifest=B.REPORT_MANIFEST)
     cc = C.load_country_centroids()
     style()
     fig, ax = plt.subplots(figsize=(10, 7.2))
