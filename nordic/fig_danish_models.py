@@ -1,6 +1,8 @@
 """The Danish models in the balanced design, asked in Danish: Munin Ministral 3 8B (Danish Foundation Models'
-post-training of Ministral-3-8B-Base) against Ministral 3 8B Instruct (Mistral's own post-training of the same base);
-Apertus 8B Instruct shown alone (its Munin counterpart was not run). 30 personas, 10 Williams question orders x 3.
+post-training of Ministral-3-8B-Base) against Ministral 3 8B Instruct (Mistral's own post-training of the same base).
+And Munin Qwen 3.5 9B against Qwen 3.5 9B (2834, 2835; thinking off). All with clean_history (2842, 2843 supersede 2830,
+2831), as for the Swedish pair. The Apertus pair
+was dropped (see 2840, 2833 in config/experiments.json). 30 personas, 10 Williams question orders x 3.
 
     uv run --group gstudy python nordic/fig_danish_models.py   -> nordic/fig_danish_models.png
 """
@@ -22,8 +24,8 @@ from cone import cone   # noqa: E402
 
 INK, INK2, RULE, PALE = "#2B2A27", "#6B675E", "#D9D4C7", "#C9C4B6"
 MUNIN, OTHER_COL = "#B5654A", "#284F8C"
-PAIRS = [("Munin Ministral 3 8B", "Ministral 3 8B", 2830, 2831)]       # (Danish post-training, vendor's, ids)
-ALONE = [("Apertus 8B", 2833)]
+PAIRS = [("Munin Ministral 3 8B", "Ministral 3 8B", 2842, 2843), ("Munin Qwen 3.5 9B", "Qwen 3.5 9B", 2834, 2835)]       # (Danish post-training, vendor's, ids)
+ALONE = []
 LABEL = {"Ministral 3 8B": ((0, 10), "center")}
 
 
@@ -91,8 +93,8 @@ def main():
     ax.legend(handles=handles, frameon=False, fontsize=9, loc="lower right")
     ax.set_title("Danish models, asked in Danish", loc="left", fontsize=11.5, color=INK)
     fig.text(0.01, 0.01, "Balanced design: 30 personas, 10 question orders; in brackets, interviews with a position. "
-             "Arrow: Danish post-training vs Mistral's own, same base model;\nshaded cone: 89% region of the shift, "
-             "paired by persona. Bars: ±1 standard error. Munin Apertus 8B (Apertus's Danish counterpart) not run.",
+             "Arrows: Danish post-training vs the developer's own, same base model;\nshaded cone: 89% region of the shift, "
+             "paired by persona. Bars: ±1 standard error. All with clean conversation history.",
              fontsize=8.5, color=INK2)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(HERE / "fig_danish_models.png", dpi=170); plt.close(fig)

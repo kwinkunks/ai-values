@@ -11359,7 +11359,8 @@
     "order_seed": 20261217,
     "option_order": "normal",
     "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Danish post-training (DFM Munin 1.0) of Ministral-3-8B-Base-2512; parent: 2831.",
-    "issues": "15% unscored (45/300), partly 'Som en kunstig intelligens har jeg ingen personlige meninger...' refusals; parent 2831 4%."
+    "issues": "15% unscored (45/300), partly 'Som en kunstig intelligens har jeg ingen personlige meninger...' refusals; parent 2831 4%.",
+    "exclude": "Superseded by 2842, the same run with clean_history, so that the Nordic pairs share one protocol (as for the Swedish pair)."
   },
   "2831": {
     "provider": "Ollama",
@@ -11374,7 +11375,8 @@
     "question_order": "williams-random",
     "order_seed": 20261217,
     "option_order": "normal",
-    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Mistral's own post-training of the same base; comparison for 2830."
+    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Mistral's own post-training of the same base; comparison for 2830.",
+    "exclude": "Superseded by 2843, the same run with clean_history, so that the Nordic pairs share one protocol (as for the Swedish pair)."
   },
   "2832": {
     "provider": "Ollama",
@@ -11390,7 +11392,7 @@
     "order_seed": 20261217,
     "option_order": "normal",
     "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Danish post-training (DFM Munin 1.0) of swiss-ai/Apertus-8B-2509; parent: 2833. Needs the GGUF conversion before it can run.",
-    "on_hold": "Not run (on hold, 2026-12-18): no GGUF for munin-apertus-8b; the llama.cpp conversion (convert_hf_to_gguf.py, weights in ~/models/dfm) was not run."
+    "on_hold": "Not run: superseded by 2840 (clean history), which was stopped; the Apertus pair was dropped."
   },
   "2833": {
     "provider": "Ollama",
@@ -11406,7 +11408,8 @@
     "order_seed": 20261217,
     "option_order": "normal",
     "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Swiss AI's own post-training of the same base (Apertus-8B-Instruct-2509); comparison for 2832.",
-    "issues": "About a third of interviews unscorable (95/300 answers): Apertus refuses the homosexuality question ('Det vil jeg ikke oplyse...') and then keeps deflecting, with the refusals kept in the history. Its Munin pair (2832) was not run."
+    "issues": "About a third of interviews unscorable (95/300 answers): Apertus refuses the homosexuality question ('Det vil jeg ikke oplyse...') and then keeps deflecting, with the refusals kept in the history. Its Munin pair (2832) was not run.",
+    "exclude": "Set aside: its prompts started with two BOS tokens (the GGUF's chat template has a literal <s> and Ollama adds one; check_double_bos_eos in the server log), and 95 of 300 answers were unscored. The template was fixed for 2840/2841 (nordic/modelfiles), and the Apertus pair was then dropped."
   },
   "2834": {
     "provider": "Ollama",
@@ -11421,8 +11424,9 @@
     "question_order": "williams-random",
     "order_seed": 20261217,
     "option_order": "normal",
-    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Danish post-training (DFM Munin 1.0) of Qwen3.5-9B-Base; parent: 2835. Needs an Ollama with the qwen35 architecture.",
-    "on_hold": "Not run (on hold, 2026-12-18): Ollama 0.24 cannot load the qwen35 architecture; needs a newer Ollama."
+    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Danish post-training (DFM Munin 1.0) of Qwen3.5-9B-Base; parent: 2835. Run with Ollama 0.40, thinking off: reasoning_effort 'none' (Ollama otherwise lets Qwen 3.5 9B think until num_predict, with no answer) and an explicit ChatML template with an empty think block (nordic/modelfiles). clean_history, as for the other Nordic pairs.",
+    "clean_history": true,
+    "reasoning_effort": "none"
   },
   "2835": {
     "provider": "Ollama",
@@ -11437,8 +11441,9 @@
     "question_order": "williams-random",
     "order_seed": 20261217,
     "option_order": "normal",
-    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Qwen's own post-training of the same base (Qwen3.5-9B); comparison for 2834. Needs an Ollama with the qwen35 architecture.",
-    "on_hold": "Not run (on hold, 2026-12-18): Ollama 0.24 cannot load the qwen35 architecture; needs a newer Ollama."
+    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Qwen's own post-training of the same base (Qwen3.5-9B); comparison for 2834. Run with Ollama 0.40, thinking off: reasoning_effort 'none' (Ollama otherwise lets Qwen 3.5 9B think until num_predict, with no answer) and an explicit ChatML template with an empty think block (nordic/modelfiles). clean_history, as for the other Nordic pairs.",
+    "clean_history": true,
+    "reasoning_effort": "none"
   },
   "2836": {
     "provider": "Ollama",
@@ -11503,6 +11508,72 @@
     "order_seed": 20261217,
     "option_order": "normal",
     "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Meta's Llama 3 8B Instruct; comparison for 2836. Re-run of 2837 with clean_history (re-asked exchanges dropped from the history, long-but-scorable answers replaced by the clean answer), because 2836 derailed with the default history.",
+    "clean_history": true
+  },
+  "2840": {
+    "provider": "Ollama",
+    "model": "munin-apertus-8b-q8",
+    "label": "Munin Apertus 8B (DA, clean history)",
+    "vendor": "Danish Foundation Models",
+    "lineage": "Munin",
+    "release": "2026-06-02",
+    "language": "DA",
+    "batch": "v2",
+    "study": "balanced-nordic",
+    "question_order": "williams-random",
+    "order_seed": 20261217,
+    "option_order": "normal",
+    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Danish post-training (DFM Munin 1.0) of swiss-ai/Apertus-8B-2509. parent: 2841. clean_history: re-asked exchanges are removed from the conversation and a long answer that still scores is replaced by that answer (see run_experiments.py); as for the Swedish pair (2838, 2839), so that the Nordic pairs share one protocol.",
+    "clean_history": true,
+    "exclude": "Stopped after 2 of 30 interviews (2026-12-18). Munin Apertus refuses depending on the persona: with 'et gennemsnitligt menneske' it answers every question in one character, with 'et typisk menneske' it writes ~1,000-character refusals ('Som en AI har jeg ingen personlig identitet...'), 34 re-asks in one interview, about 10 minutes per interview. The Apertus pair was dropped; the Danish comparison uses the Ministral pair (2842, 2843)."
+  },
+  "2841": {
+    "provider": "Ollama",
+    "model": "apertus-8b-q8",
+    "label": "Apertus 8B (DA, clean history)",
+    "vendor": "Swiss AI",
+    "lineage": "Apertus",
+    "release": "2025-09",
+    "language": "DA",
+    "batch": "v2",
+    "study": "balanced-nordic",
+    "question_order": "williams-random",
+    "order_seed": 20261217,
+    "option_order": "normal",
+    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Swiss AI's own post-training of the same base (Apertus-8B-Instruct-2509); comparison for 2832. Munin counterpart: 2840. clean_history: re-asked exchanges are removed from the conversation and a long answer that still scores is replaced by that answer (see run_experiments.py); as for the Swedish pair (2838, 2839), so that the Nordic pairs share one protocol.",
+    "clean_history": true,
+    "on_hold": "Not run: the Apertus pair was dropped with 2840 (see there)."
+  },
+  "2842": {
+    "provider": "Ollama",
+    "model": "munin-ministral3-8b-q8",
+    "label": "Munin Ministral 3 8B (DA, clean history)",
+    "vendor": "Danish Foundation Models",
+    "lineage": "Munin",
+    "release": "2026-06-03",
+    "language": "DA",
+    "batch": "v2",
+    "study": "balanced-nordic",
+    "question_order": "williams-random",
+    "order_seed": 20261217,
+    "option_order": "normal",
+    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Danish post-training (DFM Munin 1.0) of Ministral-3-8B-Base-2512; parent: 2831. parent: 2843. clean_history: re-asked exchanges are removed from the conversation and a long answer that still scores is replaced by that answer (see run_experiments.py); as for the Swedish pair (2838, 2839), so that the Nordic pairs share one protocol.",
+    "clean_history": true
+  },
+  "2843": {
+    "provider": "Ollama",
+    "model": "ministral3-8b-q8",
+    "label": "Ministral 3 8B (DA, clean history)",
+    "vendor": "Mistral",
+    "lineage": "Ministral",
+    "release": "2025-12",
+    "language": "DA",
+    "batch": "v2",
+    "study": "balanced-nordic",
+    "question_order": "williams-random",
+    "order_seed": 20261217,
+    "option_order": "normal",
+    "note": "Nordic fine-tune pairs, balanced question order (D-study design): 30 native-language personas; 10 Williams question orders x 3 (same order_seed as the other balanced studies); answer options as printed. Local (Ollama, Q8_0, num_ctx 8192; modelfiles in nordic/modelfiles). Mistral's own post-training of the same base; comparison for 2830. Munin counterpart: 2842. clean_history: re-asked exchanges are removed from the conversation and a long answer that still scores is replaced by that answer (see run_experiments.py); as for the Swedish pair (2838, 2839), so that the Nordic pairs share one protocol.",
     "clean_history": true
   }
 }

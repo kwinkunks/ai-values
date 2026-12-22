@@ -1,3 +1,15 @@
 FROM hf.co/unsloth/Apertus-8B-Instruct-2509-GGUF:Q8_0
 PARAMETER num_ctx 8192
 PARAMETER num_predict 4096
+# Apertus chat format (the model's chat_template.jinja), multi-turn, without a literal <s>: Ollama adds the BOS
+# token itself, and the GGUF's own template added a second one (check_double_bos_eos in the server log).
+TEMPLATE """{{- if .System }}<|system_start|>{{ .System }}<|system_end|>{{ end }}<|developer_start|>Deliberation: disabled
+Tool Capabilities: disabled<|developer_end|>
+{{- range $i, $_ := .Messages }}{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if eq .Role "user" }}<|user_start|>{{ .Content }}<|user_end|>{{ if $last }}<|assistant_start|>{{ end }}
+{{- else if eq .Role "assistant" }}<|assistant_start|>{{ .Content }}<|assistant_end|>{{ end }}
+{{- end }}"""
+PARAMETER stop <|assistant_end|>
+PARAMETER stop <|user_start|>
+PARAMETER stop <|system_start|>
+PARAMETER stop <|developer_start|>

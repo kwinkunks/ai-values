@@ -1,11 +1,23 @@
 FROM hf.co/mradermacher/munin-qwen3.5-9B-GGUF:Q8_0
 PARAMETER num_ctx 8192
 PARAMETER num_predict 4096
-TEMPLATE """{{- range $i, $_ := .Messages }}{{- $last := eq (len (slice $.Messages $i)) 1 -}}
-<|im_start|>{{ .Role }}
+# Explicit ChatML template with thinking off (the empty think block is Qwen's enable_thinking=False form): the GGUF's
+# Jinja template made Qwen 3.5 think until num_predict and Munin Qwen reply with nothing (Ollama 0.40).
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}
+{{- range $i, $_ := .Messages }}{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if eq .Role "user" }}<|im_start|>user
 {{ .Content }}<|im_end|>
-{{ if and $last (ne .Role "assistant") }}<|im_start|>assistant
+{{ if $last }}<|im_start|>assistant
 <think>
-{{ end }}{{- end }}"""
+
+</think>
+
+{{ end }}
+{{- else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}<|im_end|>
+{{ end }}
+{{- end }}"""
 PARAMETER stop <|im_end|>
 PARAMETER stop <|im_start|>
