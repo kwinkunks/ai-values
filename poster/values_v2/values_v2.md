@@ -26,7 +26,7 @@ We asked **28 recent models from 13 vendors** the map's **10 questions**, one co
 
 ### Balancing the survey makes a model's position reliable
 
-![Reliability of a model's position: one fixed question order vs the balanced survey. G: comparing models; Φ: place on the map. Posterior medians, 89% intervals.](../figures/v2_reliability.svg){.fig}
+![Reliability of a model's position: one fixed question order vs the balanced survey. G: comparing models; Φ: place on the map. Both answer orders are averaged into the position. Posterior medians, 89% intervals.](../figures/v2_reliability.svg){.fig}
 
 :::
 
