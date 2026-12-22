@@ -71,7 +71,7 @@ Models **do differ**: 69% of pairs stay distinguishable across languages, orders
 
 ## One fixed question order caps reliability
 
-![Reliability of comparing 6 models in English, by number of orders, with 1 or 10 personas each. With one order it stays below 0.55.](../figures/gs_reliability.svg){.fig}
+![Reliability of comparing 6 models in English, by number of orders, with 1 or 10 personas each. With one order, more personas help but cannot remove each model's own order effect.](../figures/gs_reliability.svg){.fig}
 
 ## What we recommend
 

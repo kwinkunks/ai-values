@@ -58,9 +58,11 @@ OPTION = {"DeepSeek 4.1 Flash": (0.78, 0.15), "GPT-5.4 nano": (-0.53, 0.07), "GP
 GENDER = {"DeepSeek 4.1 Flash": (0.86, 0.18), "GPT-5.4 nano": (0.34, 0.02), "GPT-6.2 Sol": (0.31, 0.15),
           "Grok 4.7": (0.46, 0.02), "Kimi K2.6": (0.49, 0.16), "Mistral M 3.5": (0.99, -0.12)}  # woman − man
 GENDER_HUMANS = (-0.07, -0.08)  # women − men within a country, mean of 112 countries
-DSTUDY = {  # orders: (G x, G y) with 1 persona, with 10 personas (full crossing, English, 6 models; posterior medians)
-    1: ((0.19, 0.12), (0.54, 0.36)), 3: ((0.34, 0.24), (0.74, 0.60)), 5: ((0.40, 0.30), (0.80, 0.69)),
-    10: ((0.46, 0.38), (0.86, 0.79)), 20: ((0.50, 0.43), (0.89, 0.84))}
+DSTUDY = {  # orders: (G x, G y) with 1 persona, with 10 personas (full crossing, English, 6 models; posterior
+    # medians from gstudy/RESULTS_ORDER_FULL.md, WVS-recipe map; 20 orders is an extrapolation)
+    1: ((0.20, 0.10), (0.55, 0.32)), 3: ((0.35, 0.21), (0.75, 0.56)), 5: ((0.41, 0.27), (0.81, 0.66)),
+    10: ((0.47, 0.34), (0.86, 0.76)), 20: ((0.51, 0.40), (0.89, 0.82))}
+DSTUDY_LIMIT = (0.68, 0.43)  # one order, personas without bound: model / (model + model x order)
 
 
 MAN = {"DeepSeek 4.1 Flash": (-0.31, 0.23), "GPT-5.4 nano": (-0.39, -0.30), "GPT-6.2 Sol": (-0.44, -0.42),
@@ -288,6 +290,9 @@ def fig_reliability():
             ax.plot(n, g, ls, color=SPECIFIC if k else PALE, lw=2.2, marker="o", ms=6, zorder=3)
             ax.annotate(lab, (n[-1], g[-1]), xytext=(6, -4), textcoords="offset points", fontsize=11,
                         color=INK2)
+        ax.plot([0.85, 60], [DSTUDY_LIMIT[a]] * 2, ":", color=INK2, lw=1.2, zorder=2)
+        ax.text(60, DSTUDY_LIMIT[a] + 0.015, "1 order, unlimited personas", ha="right", va="bottom",
+                fontsize=10, color=INK2)
         ax.set_xscale("log"); ax.set_xticks(n, [str(o) for o in n]); ax.minorticks_off()
         ax.set_ylim(0, 1); ax.set_xlim(0.85, 60)
         ax.set_xlabel("question orders per model", fontsize=11.5)
