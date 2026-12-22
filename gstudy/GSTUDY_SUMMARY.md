@@ -24,8 +24,8 @@ the part specific to each model. Map units, per axis (x / y).
 | **Answer-option order** | ≈ 0 (+0.08 / −0.21, intervals include 0) | **typical shift 0.36 / 0.29** | Option experiment, 6 models |
 | **Mode** (zero-shot vs conversation) | −0.34 / +0.25 vs balanced-order conversation; zero-shot scatters less (0.77 vs 1.34) | large for some models (Mistral M 3.5 +1.86 on y) | Phase 4, 9 models |
 | **Repeat run** (a whole batch, as a block) | ≈ 0.03 | — | Phases 1, 2 |
-| **Persona × order combination** (three-way, model × persona × order) | 0.09 / 0.05 | 0.34 / 0.32 | Replicated full crossing, 6 models |
-| **Residual** (pure repeat: same model, persona and order, a different conversation) | 0.74 / 0.69 (0.75–0.85 where not separated) | varies a lot by model (Mistral M 3.5 0.46 / 0.26, DeepSeek 4.1 Flash 1.07 / 1.03) | Replicated full crossing; all |
+| **Persona × order combination** (three-way, model × persona × order) | 0.10 / 0.05 | 0.34 / 0.30 | Replicated full crossing, 6 models |
+| **Residual** (pure repeat: same model, persona and order, a different conversation) | 0.73 / 0.67 (0.75–0.85 where not separated) | varies a lot by model (Mistral M 3.5 0.46 / 0.25, DeepSeek 4.1 Flash 1.07 / 1.03) | Replicated full crossing; all |
 
 Reliability of a model's position: 0.90 / 0.87 with 10 personas in English with one order (0.96 / 0.95 with 30);
 0.54 / 0.36 for one fixed order × 10 personas when question order counts as noise (6 similar models), 0.86 / 0.79
@@ -253,14 +253,16 @@ A repeat run doesn't shift a model as a block (run SD ≈ 0.03 everywhere): aski
 
 The full crossing (6 models × 10 personas × 10 orders) was asked a second time (600 conversations, `study:
 order-replicate`; `RESULTS_ORDER_REPLICATE.md`). With two conversations per model × persona × order cell, the old
-residual (0.81 / 0.76) splits into a **three-way model × persona × order effect** (0.34 / 0.32: the particular
-combination of wording and order, beyond what each does separately, model by model) and **pure repeat noise** (0.74 /
-0.69). So about 18% of the old residual variance was a real, reproducible effect; the rest is noise from one
+residual (0.81 / 0.74) splits into a **three-way model × persona × order effect** (0.34 / 0.30: the particular
+combination of wording and order, beyond what each does separately, model by model) and **pure repeat noise** (0.73 /
+0.67). So about 17% of the old residual variance was a real, reproducible effect; the rest is noise from one
 conversation to the next with everything fixed. Models differ a lot: Mistral M 3.5 is nearly deterministic for a given
 prompt (pure repeat 0.40 / 0.25 directly, against 0.70 / 0.43 when mixed with the three-way effect), DeepSeek 4.1 Flash
-and Grok 4.7 are the noisiest (about 0.9–1.0). A whole replicate batch barely shifts a model (batch SD 0.05 / 0.06;
-largest Grok 4.7, −0.19 / −0.34). D-study: repeating the same prompt adds little (1 order × 10 personas: G 0.57 / 0.28
-with one repeat, 0.62 / 0.32 with three); more orders and personas help much more (10 × 10: 0.88 / 0.70).
+and Grok 4.7 are the noisiest (about 0.9–1.0). A whole replicate batch barely shifts a model (batch SD 0.05 / 0.07;
+largest Grok 4.7, −0.17 / −0.33). D-study, with the batch shift averaged over batches only: repeating the same prompt
+adds little (1 order × 10 personas: G 0.57 / 0.23 with one repeat, 0.62 / 0.28 with three); more orders and personas
+help much more (10 × 10: 0.86 / 0.60). In designs with one batch per model, the batch shift counts as model variance,
+which overstates the balanced survey's G by about 0.02 on y.
 
 ## Measurement invariance: do the items mean the same for models?
 

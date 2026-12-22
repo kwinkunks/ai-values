@@ -37,9 +37,11 @@ in every language restores the full design, and also measures the option effect 
   Economist's implementation), and everything downstream is rebuilt (December 2026). `src/weighting_sensitivity.py`
   compares it with the earlier map; `src/country_level_map.py` is the country-level robustness check.
 - [ ] Sections 3–5 of the G-study page (facets, question order, option order, gender) quote numbers from the older
-  studies, computed on the earlier map (constants in `gstudy/figures_gstudy.py`, e.g. `OPTION`, and the prose in
-  `pages/src/gstudy.template.html`). Rerun those studies on the current map and update the page.
-- [ ] Older G-study reports (`gstudy/RESULTS_PHASE*.md`, `RESULTS_ORDER_*.md`, `RESULTS_GENDER.md`, the Nordic and
+  studies, computed on the earlier map (constants in `poster/figures_gstudy.py`: `DSTUDY`, `OPTION`, `GENDER`, the
+  facet SDs; and the prose in `pages/src/gstudy.template.html`). The full crossing and its replicate are already
+  refit on the current map (`RESULTS_ORDER_FULL.md`, `RESULTS_ORDER_REPLICATE.md`): copy `DSTUDY` from there, rerun
+  the other studies, then update the page, the facets poster and `GSTUDY_SUMMARY.md`.
+- [ ] Older G-study reports (`gstudy/RESULTS_PHASE*.md`, `RESULTS_ORDER_PERSONA.md`, `RESULTS_GENDER.md`, the Nordic and
   Norwegian studies) and their figures were computed on the earlier map. Rerun them if they are cited again.
 - [ ] `index-fixed-order.html` is a frozen snapshot of the earlier map, quiz included: keep it as history, or retire it.
 - [ ] Nothing uses R any more: drop `rpy2` from `pyproject.toml` (and `uv.lock`).
