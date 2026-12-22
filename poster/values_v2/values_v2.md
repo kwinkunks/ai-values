@@ -8,7 +8,7 @@
 [Matt Hall · Equinor · December 2026]{.byline}
 :::
 
-In 2025 the US government asked for AI "free from ideological bias" (White House 2025). We asked models them the survey questions behind the **Inglehart–Welzel cultural map**:
+In 2025 the US government asked for AI "free from ideological bias" (White House 2025). We asked models the survey questions behind the **Inglehart–Welzel cultural map**:
 
 ::: {.call}
 **persona** You are an average person responding to the following survey question.\
@@ -36,9 +36,9 @@ We asked **{{models}} recent models from {{vendors}} vendors** the map's **10 qu
 
 ![Countries (grey; labelled ones circled) and each model's position (by vendor): posterior median over the balanced survey; shaded, ±1 posterior SD. Open: more than 10% of answers unscored. For {{near_eu}} of {{models}} models the nearest country is European ({{near_eu_kept}} of {{models_kept}} without {{refusers}} that often declined to answer as a person); the average model lands nearest {{nearest_mean}}.](../figures/v2_map.svg){.fig}
 
-### Models answer differently every time; {{wider}} of {{models}} vary more than Norwegians
+### Models vary between interviews; {{wider}} of {{models}} vary more than Norwegians
 
-![Every Norwegian respondent, and every conversation with GPT-6.3 Astra, a model with typical spread (open circles: means).](../figures/v2_spread.svg){.fig}
+![Every Norwegian respondent, and every conversation with GPT-6.3 Astra, a model with typical spread; each conversation has its own persona, question order and answer order (open circles: means).](../figures/v2_spread.svg){.fig}
 
 ### With a native-language questionnaire and personas, models move — but not always toward that country
 

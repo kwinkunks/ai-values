@@ -50,7 +50,7 @@ Each interview gives one point on the map. We varied how we asked (the *facets*)
 
 ### Shared shifts move the whole cloud; model-specific ones scramble the ranking
 
-![Each facet's effect from a common origin, on one scale (shaded: 1 SD of countries). Filled: shared by all models; open: per model. Language and persona wording move all models the same way; question order, option order and zero-shot asking move each model its own way.](../figures/gs_shifts.svg){.fig .shifts}
+![Each facet's effect from a common origin, on one scale (shaded: 1 SD of countries). Filled: shared by all models; open: per model. Language and persona wording move most models in a shared direction, with model-specific differences on top; question order, option order and zero-shot asking move each model its own way.](../figures/gs_shifts.svg){.fig .shifts}
 
 ### As "a man", models move toward survival; real men and women barely differ
 

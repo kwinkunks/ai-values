@@ -61,12 +61,11 @@ Asked to answer a survey as an average person, models **cluster near Europe**. W
 - Reasoning effort moves models too.
 - Human data: 2005–2022, models: 2023–2026.
 - Closed questions may be a poor instrument (Röttger et al. 2024; Kabir et al. 2025).
-- Ecological validity: we measured answers to 10 questions, not conduct, so whether a position on the map says anything about behaviour
+- Ecological validity: we measured answers to 10 questions, not conduct, so whether a position on the map says anything about behaviour is untested.
 
 ## What we learned
 
 - We see measurable and consistent differences between LLMs.
-- Anthropic may be using similar measures of alignment.
 - Claude has moved towards the cultural map origin.
 - There is more work to do on signal, noise and validity.
 
