@@ -4,7 +4,7 @@ Humans: WVS/EVS individuals (112 countries). LLMs: 110 models, 4,161 conversatio
 
 Reference: the project's own human solution (the map's S017-weighted item correlations, varimax), oriented as in the projection weights: component 1 = map x (labelled survival–self-expression), component 2 = map y (labelled traditional–secular). Congruence after rotating each solution to it (orthogonal Procrustes): ≥ 0.95 the same dimension, 0.85–0.94 fair similarity, < 0.85 not the same.
 
-**Note on the axes.** The map follows the WVS's own recipe for its two scores, a PCA of individual respondents. In that solution the items do not split along Inglehart–Welzel's textbook groupings: map x is driven by homosexuality, abortion, God (−), child qualities, petition, trust and goals; map y mainly by national pride, happiness and authority (see the loadings below). The textbook groupings are closer to the structure between countries (`src/country_level_map.py`). This affects how the axes should be described, not the G-study results.
+**Note on the axes.** The map follows the WVS's own recipe for the two Inglehart–Welzel scores, a PCA of individual respondents. In that solution map x is driven by homosexuality, abortion, God (−), child qualities, petition, trust and goals; map y mainly by national pride, happiness and authority (see the loadings below), which differs in places from the five-and-five grouping of items often given for the two dimensions.
 
 | Correlation matrix | similarity to human individuals (r of correlations) | RMSD | variance in 2 components | congruence: map x | congruence: map y |
 |---|---|---|---|---|---|
