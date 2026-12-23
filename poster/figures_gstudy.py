@@ -27,36 +27,37 @@ from figures import INK, INK2, RULE, PALE, tufte   # noqa: E402
 
 OUT = POSTER / "figures"
 SHARED, SPECIFIC = "#8A4B32", "#284F8C"        # accent (poster headings) and a muted blue
-COUNTRY_SD = (1.19, 0.76)
-MODEL_SD = (0.92, 0.74)
+COUNTRY_SD = (1.14, 0.79)
+MODEL_SD = (0.93, 0.71)
 
 # ---------------------------------------------------------------------------------------------- numbers
-# SD across the levels of each facet, map units (x, y); posterior medians where from a G-study fit. For a facet with two levels, SD = half the shift between them.
+# SD across the levels of each facet, map units (x, y); posterior medians where from a G-study fit. All on the current
+# (WVS-recipe) map: Phase 1 and 3 refit, full crossing and replicate refit, gender and option order rerun (Dec 2026). For a facet with two levels, SD = half the shift between them.
 # None = not estimated.
 FACETS = [
     # label, shared (x, y), model-specific (x, y), note
-    ("Question language", (0.76, 0.30), (0.42, 0.25), "7 languages · 25 models"),
-    ("Persona wording", (0.67, 0.29), (0.44, 0.33), "10 wordings · 6 models"),
-    ("Question order", (0.21, 0.23), (0.34, 0.35), "10 orders · 6 models"),
+    ("Question language", (0.74, 0.32), (0.42, 0.24), "7 languages · 25 models"),
+    ("Persona wording", (0.65, 0.29), (0.44, 0.30), "10 wordings · 6 models"),
+    ("Question order", (0.18, 0.24), (0.34, 0.33), "10 orders · 6 models"),
     ("Answer-option order", "OPTION", "OPTION", "2 orders · 6 models"),
-    ("Gendered persona", (0.27, 0.09), (0.19, 0.12), "person / man / woman · 6 models"),
+    ("Gendered persona", (0.28, 0.08), (0.19, 0.14), "person / man / woman · 6 models"),
     ("Zero-shot vs conversation", "ZEROSHOT", "ZEROSHOT", "2 modes · 9 models"),
-    ("Wording × order", (0.09, 0.05), (0.34, 0.32), "the particular combination · 6 models"),
-    ("Repeat run (batch)", None, (0.03, 0.03), "a whole run of interviews repeated, per model"),  # run within model
+    ("Wording × order", (0.10, 0.05), (0.34, 0.30), "the particular combination · 6 models"),
+    ("Repeat run (batch)", None, (0.03, 0.02), "a whole run of interviews repeated, per model"),  # run within model
 ]
 # Residual: what is left once model, persona, order and their combinations are accounted for, i.e. the scatter of
 # conversations with the same model, persona and order (pure repeat noise). From the replicated full crossing
 # (gstudy/RESULTS_ORDER_REPLICATE.md), which separates it from the model x persona x order effect ("Wording x order").
-RESIDUAL = (0.74, 0.69)
+RESIDUAL = (0.73, 0.67)
 RESID_LABEL = "Residual (unexplained)"
 RESID_COL = "#8C877C"
 
-LANG = {"Swedish": (1.60, 0.15), "Norwegian": (1.28, -0.21), "Danish": (1.22, -0.09), "German": (0.68, 0.23),
-        "French": (0.62, -0.11), "Georgian": (-0.76, -0.77)}          # mean shift from English, 25 models
-OPTION = {"DeepSeek 4.1 Flash": (0.78, 0.15), "GPT-5.4 nano": (-0.53, 0.07), "GPT-6.2 Sol": (-0.10, -0.08),
-          "Grok 4.7": (0.26, -0.79), "Kimi K2.6": (-0.21, 0.03), "Mistral M 3.5": (0.29, -0.62)}  # reversed − original
-GENDER = {"DeepSeek 4.1 Flash": (0.86, 0.18), "GPT-5.4 nano": (0.34, 0.02), "GPT-6.2 Sol": (0.31, 0.15),
-          "Grok 4.7": (0.46, 0.02), "Kimi K2.6": (0.49, 0.16), "Mistral M 3.5": (0.99, -0.12)}  # woman − man
+LANG = {"Swedish": (1.56, 0.23), "Norwegian": (1.24, -0.12), "Danish": (1.16, 0.02), "German": (0.64, 0.29),
+        "French": (0.57, -0.01), "Georgian": (-0.74, -0.75)}          # mean shift from English, 25 models
+OPTION = {"DeepSeek 4.1 Flash": (0.77, 0.15), "GPT-5.4 nano": (-0.52, 0.04), "GPT-6.2 Sol": (-0.11, -0.07),
+          "Grok 4.7": (0.28, -0.74), "Kimi K2.6": (-0.22, 0.03), "Mistral M 3.5": (0.32, -0.61)}  # reversed − original
+GENDER = {"DeepSeek 4.1 Flash": (0.90, 0.08), "GPT-5.4 nano": (0.36, -0.02), "GPT-6.2 Sol": (0.32, 0.12),
+          "Grok 4.7": (0.48, -0.02), "Kimi K2.6": (0.52, 0.08), "Mistral M 3.5": (1.04, -0.18)}  # woman − man
 GENDER_HUMANS = (-0.07, -0.08)  # women − men within a country, mean of 112 countries
 DSTUDY = {  # orders: (G x, G y) with 1 persona, with 10 personas (full crossing, English, 6 models; posterior
     # medians from gstudy/RESULTS_ORDER_FULL.md, WVS-recipe map; 20 orders is an extrapolation)
@@ -65,10 +66,10 @@ DSTUDY = {  # orders: (G x, G y) with 1 persona, with 10 personas (full crossing
 DSTUDY_LIMIT = (0.68, 0.43)  # one order, personas without bound: model / (model + model x order)
 
 
-MAN = {"DeepSeek 4.1 Flash": (-0.31, 0.23), "GPT-5.4 nano": (-0.39, -0.30), "GPT-6.2 Sol": (-0.44, -0.42),
-       "Grok 4.7": (-1.21, -0.65), "Kimi K2.6": (-0.49, -0.10), "Mistral M 3.5": (-0.59, -0.08)}   # man − person
-WOMAN = {"DeepSeek 4.1 Flash": (0.54, 0.41), "GPT-5.4 nano": (-0.06, -0.27), "GPT-6.2 Sol": (-0.13, -0.26),
-         "Grok 4.7": (-0.76, -0.64), "Kimi K2.6": (0.00, 0.05), "Mistral M 3.5": (0.41, -0.20)}  # woman − person
+MAN = {"DeepSeek 4.1 Flash": (-0.35, 0.28), "GPT-5.4 nano": (-0.39, -0.25), "GPT-6.2 Sol": (-0.44, -0.37),
+       "Grok 4.7": (-1.19, -0.62), "Kimi K2.6": (-0.52, -0.04), "Mistral M 3.5": (-0.61, -0.03)}   # man − person
+WOMAN = {"DeepSeek 4.1 Flash": (0.55, 0.36), "GPT-5.4 nano": (-0.03, -0.27), "GPT-6.2 Sol": (-0.12, -0.25),
+         "Grok 4.7": (-0.71, -0.64), "Kimi K2.6": (0.01, 0.04), "Mistral M 3.5": (0.43, -0.21)}  # woman − person
 
 
 def zeroshot_shifts():
@@ -87,8 +88,7 @@ def two_level(d):
 
 def gender_specific():
     """Model-specific SD of the gender facet: per model, levels (person 0, man, woman) minus the shared levels."""
-    man = np.array([(-0.31, 0.23), (-0.39, -0.30), (-0.44, -0.42), (-1.21, -0.65), (-0.49, -0.10), (-0.59, -0.08)])
-    wom = np.array([(0.54, 0.41), (-0.06, -0.27), (-0.13, -0.26), (-0.76, -0.64), (0.00, 0.05), (0.41, -0.20)])
+    man = np.array([MAN[m] for m in MAN]); wom = np.array([WOMAN[m] for m in MAN])
     lev = np.stack([np.zeros_like(man), man, wom], 1)                  # (models, levels, axis)
     lev = lev - lev.mean(1, keepdims=True)                             # centre each model
     inter = lev - lev.mean(0, keepdims=True)                           # remove the shared part

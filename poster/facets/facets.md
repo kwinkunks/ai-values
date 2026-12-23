@@ -61,7 +61,7 @@ Each interview gives one point on the map. We varied how we asked (the *facets*)
 ::: {.col .right}
 
 ::: {.box .big}
-Models **do differ**: averaged over 7 languages and 10 persona–order prompts, 69% of pairs can be told apart. But **many factors** can move a model's position.
+Models **do differ**: averaged over 7 languages and 10 persona–order prompts, 70% of pairs can be told apart. But **many factors** can move a model's position.
 :::
 
 ## Two kinds of facet

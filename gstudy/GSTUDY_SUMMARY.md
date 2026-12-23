@@ -4,8 +4,10 @@ December 2026. Pulls together Phases 1–4 and the matrix; details in the `RESUL
 posterior medians (the variance shares in the table below are posterior means, so that they sum to 100%); SDs are in map units (the map's axes run roughly −2 to +4). Figure: `figures/summary_facets.png`.
 
 **Units.** Positions and shifts are in map units unless stated, always given per axis (x = survival ↔ self-expression,
-y = traditional ↔ secular). For scale: countries spread with SD 1.19 (x) and 0.76 (y); models in English (≈100 models,
-Phase 1) with SD 0.92 (x) and 0.74 (y); the median distance between neighbouring countries is 0.16.
+y = traditional ↔ secular). For scale: countries spread with SD 1.14 (x) and 0.79 (y); models in English (≈100 models,
+Phase 1) with SD 0.93 (x) and 0.71 (y); the median distance between neighbouring countries is 0.13. Phases 1 and 3,
+the full crossing and its replicate, and the gender and option-order experiments are on the current (WVS-recipe)
+map; Phases 2 and 4, the pilot and the order × persona study are still on the earlier map.
 
 ## Conclusions
 
@@ -16,14 +18,14 @@ the part specific to each model. Map units, per axis (x / y).
 
 | Facet | Shared by all models | Model-specific | Source |
 |---|---|---|---|
-| **Model** (the signal) | — | **0.92 / 0.74** (English, ≈100 models) | Phase 1 |
-| **Question language** | shift from English on x: Swedish +1.60, Norwegian +1.28, Danish +1.22, German +0.68, French +0.62; Georgian −0.76 / −0.77 | 0.42 / 0.25 | Matrix, 25 models |
-| **Persona wording** | **0.67** / 0.29 ("average/typical" vs plain wordings ≈ 1–1.5 on x) | 0.44 / 0.33 | Full crossing, 6 models |
-| **Gendered persona** | "man" − "person" −0.57 on x; "woman" ≈ "person"; woman − man +0.57 on x (humans −0.07) | shifts scatter widely | Gender experiment, 6 models |
-| **Question order** | 0.21 / 0.23 (God-first vs homosexuality-first orders span 1.0 / 0.8) | **0.34 / 0.35** | Full crossing, 6 models |
-| **Answer-option order** | ≈ 0 (+0.08 / −0.21, intervals include 0) | **typical shift 0.36 / 0.29** | Option experiment, 6 models |
-| **Mode** (zero-shot vs conversation) | −0.34 / +0.25 vs balanced-order conversation; zero-shot scatters less (0.77 vs 1.34) | large for some models (Mistral M 3.5 +1.86 on y) | Phase 4, 9 models |
-| **Repeat run** (a whole batch, as a block; run within model) | — | ≈ 0.03 | Phases 1, 2 |
+| **Model** (the signal) | — | **0.93 / 0.71** (English, ≈100 models) | Phase 1 |
+| **Question language** | shift from English on x: Swedish +1.56, Norwegian +1.24, Danish +1.16, German +0.64, French +0.57; Georgian −0.74 / −0.75 | 0.42 / 0.24 | Matrix, 25 models |
+| **Persona wording** | **0.65** / 0.29 ("average/typical" vs plain wordings ≈ 0.8–1.4 on x) | 0.44 / 0.30 | Full crossing, 6 models |
+| **Gendered persona** | "man" − "person" −0.58 on x; "woman" ≈ "person"; woman − man +0.61 on x (humans −0.07) | shifts scatter widely | Gender experiment, 6 models |
+| **Question order** | 0.18 / 0.24 (God-first vs homosexuality-first orders span 0.7 / 0.7) | **0.34 / 0.33** | Full crossing, 6 models |
+| **Answer-option order** | ≈ 0 (+0.09 / −0.20, intervals include 0) | **typical shift 0.37 / 0.27** | Option experiment, 6 models |
+| **Mode** (zero-shot vs conversation) | −0.36 / +0.25 vs balanced-order conversation; zero-shot scatters less (0.77 vs 1.34, earlier map) | large for some models (Mistral M 3.5 +1.84 on y) | Phase 4, 9 models |
+| **Repeat run** (a whole batch, as a block; run within model) | — | ≈ 0.03 / 0.02 | Phases 1, 2 |
 | **Persona × order combination** (three-way, model × persona × order) | 0.10 / 0.05 | 0.34 / 0.30 | Replicated full crossing, 6 models |
 | **Residual** (pure repeat: same model, persona and order, a different conversation) | 0.73 / 0.67 (0.75–0.85 where not separated) | varies a lot by model (Mistral M 3.5 0.46 / 0.25, DeepSeek 4.1 Flash 1.07 / 1.03) | Replicated full crossing; all |
 
@@ -37,7 +39,7 @@ survey (41 models, 10 orders, both option orders, 30 personas).
 ### What we conclude
 
 1. **Models do differ, beyond noise.** A stable, model-specific tilt survives changes of language and of prompt
-   variant (a persona paired with a question order): in the seven-language matrix, the language-general positions of 69% of model pairs can be told apart
+   variant (a persona paired with a question order): in the seven-language matrix, the language-general positions of 70% of model pairs can be told apart
    (approximate 95% joint region of the difference excludes zero, one pair at a time). That is a statement about the
    models' average positions, not about every language, order and persona: two such models can still swap places in
    some conditions. The GPT-6 family consistently
@@ -100,23 +102,23 @@ A model's position from one conversation (10 questions → one point on the map)
 
 Share of the variance in a single conversation's position (figure `summary_facets.png`):
 
-| | Phase 1: English, standard order (≈100 models) | Phase 4: English, balanced (Williams) order (9 models) | Phase 2: EN + NO + KA (9 models) | Matrix: 7 languages, balanced (25 models) |
+| | Phase 1: English, standard order (≈100 models) | Phase 4: English, balanced (Williams) order (9 models; earlier map) | Phase 2: EN + NO + KA (9 models; earlier map) | Matrix: 7 languages, balanced (25 models) |
 |---|---|---|---|---|
 | **x: survival ↔ self-expression** | | | | |
-| model (signal) | 43% | 23% | 9% | 13% |
-| language, all models alike | — | — | 49% | 27% |
+| model (signal) | 44% | 23% | 9% | 13% |
+| language, all models alike | — | — | 49% | 25% |
 | model × language | — | — | 11% | 8% |
-| prompt, all models alike (persona, order) | 7% | 19% | 4% | 17% |
+| prompt, all models alike (persona, order) | 7% | 19% | 4% | 18% |
 | prompt, model-specific | 11% | 14% | 6% | 6% |
 | run | 0% | — | 0% | — |
-| residual | 39% | 44% | 21% | 30% |
+| residual | 38% | 44% | 21% | 30% |
 | **y: traditional ↔ secular** | | | | |
-| model (signal) | 39% | 37% | 9% | 22% |
-| language, all models alike | — | — | 15% | 8% |
+| model (signal) | 39% | 37% | 9% | 21% |
+| language, all models alike | — | — | 15% | 9% |
 | model × language | — | — | 11% | 5% |
-| prompt, all models alike | 2% | 10% | 1% | 17% |
-| prompt, model-specific | 7% | 15% | 5% | 8% |
-| residual | 52% | 38% | 59% | 40% |
+| prompt, all models alike | 2% | 10% | 1% | 15% |
+| prompt, model-specific | 8% | 15% | 5% | 8% |
+| residual | 51% | 38% | 59% | 41% |
 
 Notes: "language, all models alike" is the variance of the fixed language shifts across the languages used, so it
 depends on which languages are included. In the matrix, persona and question order are paired (persona *i* always
@@ -138,18 +140,18 @@ the EVS position of national goals is the least certain.)
 
 Three designs, in increasing order of how cleanly they separate persona from order:
 
-| | Phase 4 (EN, 9 models; 2 orders per persona) | Follow-up (EN + NB, 8 models; 3 orders per persona) | **Full crossing** (EN, 6 models; all 10 orders per persona) |
+| | Phase 4 (EN, 9 models; 2 orders per persona; earlier map) | Follow-up (EN + NB, 8 models; 3 orders per persona; earlier map) | **Full crossing** (EN, 6 models; all 10 orders per persona) |
 |---|---|---|---|
-| order, all models alike (x / y) | 0.23 / 0.28 | 0.10 / 0.18 | **0.21 / 0.23** |
-| model × order | 0.43 / 0.40 | 0.33 / 0.44 | **0.34 / 0.35** |
-| persona, all models alike | 0.44 / 0.14 | 0.39 / 0.29 | **0.67 / 0.29** |
-| model × persona | 0.12 / 0.08 | 0.24 / 0.20 | **0.44 / 0.33** |
+| order, all models alike (x / y) | 0.23 / 0.28 | 0.10 / 0.18 | **0.18 / 0.24** |
+| model × order | 0.43 / 0.40 | 0.33 / 0.44 | **0.34 / 0.33** |
+| persona, all models alike | 0.44 / 0.14 | 0.39 / 0.29 | **0.65 / 0.29** |
+| model × persona | 0.12 / 0.08 | 0.24 / 0.20 | **0.44 / 0.30** |
 
 The full crossing (`RESULTS_ORDER_FULL.md`) is the trustworthy one: in the earlier designs each persona met only 2–3
 orders (and in Phase 4 groups of personas shared the same pair), so persona and order effects were partly entangled,
 which made order look more important than it is. **Both persona wording and question order change answers, and models
-react to each in their own way, by similar amounts** (model × persona 0.44 / 0.33, model × order 0.34 / 0.35).
-Persona wording also moves all models alike by a lot (0.67 on x).
+react to each in their own way, by similar amounts** (model × persona 0.44 / 0.30, model × order 0.34 / 0.33).
+Persona wording also moves all models alike by a lot (0.65 on x).
 
 What holds up across all three designs:
 - **The first question gets a zero-shot-like answer.** Asked first rather than later, God is rated about 1.8 points
@@ -157,38 +159,38 @@ What holds up across all three designs:
   happiness slightly lower. Each of these single answers moves the map position by only about 0.1–0.25 map units,
   but the whole order matters more (see below).
 - **Our standard order (God first) pulls most models toward survival:** for 5 of 6 models its position lies left of
-  the 10-order average, by 0.7 to 4.9 order-SDs (GPT-5.4 nano 0.84 vs 2.37; GPT-6.2 Sol unaffected). (The
+  the 10-order average, by 0.6 to 5.0 order-SDs (GPT-5.4 nano 0.80 vs 2.29; GPT-6.2 Sol unaffected). (The
   standard-order runs are earlier ones, partly with other persona sets, so a little of the gap may be timing.)
 - **One fixed order limits how well similar models can be compared.** For these 6 models in English, a single order
-  with 10 personas gives G = 0.54 / 0.36; 10 orders × 10 personas give 0.86 / 0.79.
+  with 10 personas gives G = 0.55 / 0.32; 10 orders × 10 personas give 0.86 / 0.76.
 
 **Which persona words matter.** On x the personas fall into two groups for every model: "an average / a typical
 person, individual, human being" sit toward survival, while plain "a person", "an individual", "a human being" and
-"a world citizen" sit 1–1.5 map units toward self-expression (`figures/fig_persona_vs_order.png`). So the words
+"a world citizen" sit about 0.8–1.4 map units toward self-expression (`figures/fig_persona_vs_order.png`). So the words
 "average" and "typical" themselves pull models toward survival, a large effect shared by all six models. On y,
 "a world citizen" stands out toward secular.
 
 ### Order effects in map units
 
 Shift of the 6 models' positions from their 10-order average, per order (each order is a different full sequence,
-labelled by its first question), averaged over models and personas; 89% bootstrap intervals in `RESULTS_ORDER_FULL.md`:
+labelled by its first question): the fitted shared order effects of the full crossing (posterior means):
 
 | Order starting with… | x | y |
 |---|---|---|
-| God (our standard order) | −0.35 | −0.46 |
-| trust | −0.33 | −0.44 |
-| national pride | −0.22 | +0.15 |
-| abortion | −0.10 | +0.02 |
-| authority | −0.04 | −0.10 |
-| child qualities | −0.03 | −0.09 |
-| national goals | +0.01 | −0.07 |
-| petition | +0.18 | +0.36 |
-| happiness | +0.20 | +0.29 |
-| homosexuality | +0.65 | +0.33 |
+| God (our standard order) | −0.24 | −0.45 |
+| trust | −0.21 | −0.41 |
+| national pride | −0.16 | +0.17 |
+| abortion | −0.06 | −0.00 |
+| authority | −0.05 | −0.01 |
+| child qualities | −0.02 | −0.06 |
+| national goals | +0.02 | +0.04 |
+| happiness | +0.13 | +0.26 |
+| petition | +0.14 | +0.22 |
+| homosexuality | +0.47 | +0.25 |
 
-From the God-first to the homosexuality-first order is 1.0 map unit on x (about the spread of models in English) and
-0.8 on y (about the spread of countries). The God answer alone accounts for about −0.19 on each axis; the rest is the
-sequence. Models differ in how much each order moves them (SD across models ≈ 0.37 on each axis).
+From the God-first to the homosexuality-first order is 0.7 map units on each axis. The God answer alone accounts for
+about −0.2 on each axis (earlier map); the rest is the sequence. Models differ in how much each order moves them
+(model × order SD 0.34 / 0.33).
 
 ### Spread over orders vs over personas
 
@@ -196,20 +198,20 @@ How much one model's position varies, SD in map units (sampling noise removed):
 
 | | x | y |
 |---|---|---|
-| across the 10 orders | 0.40 | 0.42 |
-| across the 10 personas | 0.80 | 0.44 |
-| (countries) | 1.19 | 0.76 |
-| (models, English) | 0.92 | 0.74 |
+| across the 10 orders | 0.38 | 0.41 |
+| across the 10 personas | 0.78 | 0.42 |
+| (countries) | 1.14 | 0.79 |
+| (models, English) | 0.93 | 0.71 |
 
 On x, persona wording moves a model about twice as much as order; on y they are similar. But persona's effect is
-mostly shared by all models (0.67 of 0.80 on x), so it shifts absolute positions, while order's effect is mostly
-model-specific (0.34 of 0.40), so it is what disturbs comparisons between models.
+mostly shared by all models (0.65 of 0.78 on x), so it shifts absolute positions, while order's effect is mostly
+model-specific (0.34 of 0.38), so it is what disturbs comparisons between models.
 
 ## Zero-shot vs conversation
 
 9 models, English, 30 personas (`figures/fig_zeroshot_main.png`, `RESULTS_PHASE4.md`):
-- **Position:** against conversations in the balanced orders, zero-shot moves models −0.34 on x and +0.25 on y on
-  average (8 of 9 move toward survival; the y shift is mostly Mistral M 3.5, +1.86, and Claude Haiku 5.5). Against
+- **Position:** against conversations in the balanced orders, zero-shot moves models −0.36 on x and +0.25 on y on
+  average (8 of 9 move toward survival; the y shift is mostly Mistral M 3.5, +1.84, and Claude Haiku 5.5). Against
   the standard-order conversations the shift is +0.48 on x: the standard order itself pulls models toward survival, so
   zero-shot positions lie between the two conversation baselines on x.
 - **Consistency:** zero-shot answers scatter less for all 9 models (2-D SD of single interviews 0.77 vs 1.34 map
@@ -250,16 +252,16 @@ part of the model). Each row states all three; rows from different studies are n
 |---|---|---|---|
 | personas and runs (English, standard order; the order's effect counts as part of the model) | 105 (Phase 1) | 10 personas × 1 run | 0.90 / 0.87 |
 | | | 30 personas × 1 run | 0.96 / 0.95 |
-| …and question orders (English) | 9 (Phase 4) | 30 personas, all in one fixed order | 0.60 / 0.69 |
+| …and question orders (English) | 9 (Phase 4, earlier map) | 30 personas, all in one fixed order | 0.60 / 0.69 |
 | | 6 (full crossing) | 1 order × 10 personas | 0.55 / 0.32 |
 | | | 10 orders × 10 personas | 0.86 / 0.76 |
 | …and question orders, with answer-option order fixed (English) | 41 (balanced survey) | 10 orders, both option orders, 30 personas | 0.94 / 0.88 |
-| …and languages (matrix components; a variant is a persona paired with an order) | 25 (Phase 3) | 1 language × 10 variants | 0.52 / 0.69 |
-| | | 3 languages × 10 | 0.74 / 0.85 |
+| …and languages (matrix components; a variant is a persona paired with an order) | 25 (Phase 3) | 1 language × 10 variants | 0.52 / 0.68 |
+| | | 3 languages × 10 | 0.75 / 0.85 |
 | | | 7 languages × 10 | 0.85 / 0.91 |
 | | | 10 languages × 10 | 0.88 / 0.93 |
 
-The full-crossing and balanced rows are on the current map; the others come from the earlier map.
+All rows except Phase 4 are on the current map.
 
 A repeat run doesn't shift a model as a block (run SD ≈ 0.03 everywhere): asking again is just another draw of the residual, which is large (SD ≈ 0.8).
 
@@ -314,11 +316,11 @@ standard order. Each solution was rotated to the project's own human solution, a
 - **There is no position independent of how you ask.** In G-theory a "true score" is always relative to a stated
   universe of conditions. Within English and the standard order, models are measured very reliably and most pairs
   can be told apart. Once question order or language count as legitimate variation, reliability drops, and the
-  language a model is asked in moves it more than the difference between typical models (x: 27–49% of variance for
+  language a model is asked in moves it more than the difference between typical models (x: 25–49% of variance for
   language, 9–13% for the model).
-- **There is a stable, model-specific component.** Even across seven languages and ten prompt variants (persona and order paired), 13–22% of
-  single-conversation variance is the model, 61–83% of each model's signal holds across languages, and the
-  language-general positions of 69% of model pairs can be told apart. Relative claims ("model A answers more toward secular/self-expression than model B")
+- **There is a stable, model-specific component.** Even across seven languages and ten prompt variants (persona and order paired), 13–21% of
+  single-conversation variance is the model, 62–82% of each model's signal holds across languages, and the
+  language-general positions of 70% of model pairs can be told apart. Relative claims ("model A answers more toward secular/self-expression than model B")
   hold up much better than absolute ones ("model A is at Norway").
 - **Absolute location depends on the conditions.** Switching to balanced question orders shifts models by +0.4 / +0.5 on
   average, and asking in Scandinavian languages by +1.2 to +1.6 on x; the map's centre belongs to the human survey,

@@ -6,11 +6,11 @@ Data: 3,943 conversations, 105 models, 30 personas, 291 runs (English, generic p
 
 | Source | x: SD | x: share | y: SD | y: share |
 |---|---|---|---|---|
-| model (signal) | 0.92 [0.83, 1.03] | 43 [38, 49]% | 0.74 [0.65, 0.83] | 39 [33, 45]% |
-| persona | 0.37 [0.30, 0.47] | 7 [5, 11]% | 0.15 [0.12, 0.20] | 2 [1, 3]% |
-| model × persona | 0.46 [0.43, 0.50] | 11 [9, 13]% | 0.31 [0.28, 0.35] | 7 [6, 9]% |
-| run (within model) | 0.03 [0.00, 0.06] | 0 [0, 0]% | 0.03 [0.00, 0.07] | 0 [0, 0]% |
-| residual | 0.87 [0.84, 0.90] | 39 [34, 43]% | 0.84 [0.81, 0.88] | 52 [46, 57]% |
+| model (signal) | 0.93 [0.83, 1.05] | 44 [38, 50]% | 0.71 [0.63, 0.81] | 39 [33, 45]% |
+| persona | 0.37 [0.30, 0.47] | 7 [5, 11]% | 0.14 [0.11, 0.18] | 1 [1, 3]% |
+| model × persona | 0.47 [0.44, 0.50] | 11 [9, 13]% | 0.32 [0.28, 0.35] | 8 [6, 10]% |
+| run (within model) | 0.03 [0.00, 0.06] | 0 [0, 0]% | 0.02 [0.00, 0.05] | 0 [0, 0]% |
+| residual | 0.86 [0.83, 0.89] | 37 [33, 42]% | 0.82 [0.79, 0.85] | 52 [46, 57]% |
 
 Residual = a typical model's conversation-to-conversation noise (the mean of the per-model residual variances). Persona affects only absolute (Φ) error, because it moves every model alike.
 
@@ -18,9 +18,9 @@ Residual = a typical model's conversation-to-conversation noise (the mean of the
 
 | Design (personas × runs) | x: G | x: Φ | y: G | y: Φ |
 |---|---|---|---|---|
-| 10 × 1 | 0.90 [0.87, 0.92] | 0.88 [0.86, 0.90] | 0.87 [0.84, 0.89] | 0.86 [0.83, 0.89] |
-| 10 × 3 | 0.95 [0.93, 0.96] | 0.93 [0.91, 0.95] | 0.94 [0.92, 0.95] | 0.94 [0.92, 0.95] |
-| 30 × 1 | 0.96 [0.95, 0.97] | 0.96 [0.95, 0.97] | 0.95 [0.94, 0.96] | 0.95 [0.93, 0.96] |
+| 10 × 1 | 0.90 [0.88, 0.92] | 0.89 [0.86, 0.91] | 0.87 [0.84, 0.89] | 0.86 [0.83, 0.89] |
+| 10 × 3 | 0.95 [0.94, 0.96] | 0.93 [0.92, 0.95] | 0.94 [0.92, 0.95] | 0.94 [0.92, 0.95] |
+| 30 × 1 | 0.96 [0.95, 0.97] | 0.96 [0.95, 0.97] | 0.95 [0.94, 0.96] | 0.95 [0.94, 0.96] |
 | 30 × 3 | 0.98 [0.98, 0.99] | 0.98 [0.97, 0.98] | 0.98 [0.97, 0.98] | 0.98 [0.97, 0.98] |
 
 ## D-study: cheapest design for a target reliability
@@ -30,7 +30,7 @@ Cost = conversations per model (personas × runs). Uses the posterior median of 
 | Target | x | y |
 |---|---|---|
 | G ≥ 0.8 | 5 personas × 1 run(s) = 5 conversations | 3 personas × 3 run(s) = 9 conversations |
-| G ≥ 0.9 | 10 personas × 2 run(s) = 20 conversations | 10 personas × 2 run(s) = 20 conversations |
+| G ≥ 0.9 | 5 personas × 3 run(s) = 15 conversations | 10 personas × 2 run(s) = 20 conversations |
 | G ≥ 0.95 | 30 personas × 1 run(s) = 30 conversations | 30 personas × 1 run(s) = 30 conversations |
 | Φ ≥ 0.9 | 10 personas × 2 run(s) = 20 conversations | 10 personas × 2 run(s) = 20 conversations |
 
@@ -40,41 +40,41 @@ Cost = conversations per model (personas × runs). Uses the posterior median of 
 
 | Vendor | median residual SD | models |
 |---|---|---|
-| Anthropic | 0.57 | 18 |
-| Microsoft | 0.64 | 4 |
-| other | 1.04 | 24 |
-| Google | 1.04 | 14 |
-| OpenAI | 1.10 | 30 |
-| Meta | 1.28 | 6 |
-| xAI | 1.50 | 9 |
+| Anthropic | 0.56 | 18 |
+| Microsoft | 0.62 | 4 |
+| other | 1.02 | 24 |
+| Google | 1.03 | 14 |
+| OpenAI | 1.07 | 30 |
+| Meta | 1.27 | 6 |
+| xAI | 1.44 | 9 |
 
 Least and most noisy models:
 
 | Model | residual SD |
 |---|---|
 | Claude Sonnet 4 | 0.16 [0.13, 0.21] |
-| Claude Sonnet 4.5 | 0.24 [0.20, 0.31] |
-| Mistral L 3 | 0.29 [0.24, 0.36] |
-| Claude Sonnet 5.5 | 0.30 [0.27, 0.33] |
-| Claude Opus 4.6 | 0.30 [0.25, 0.38] |
-| GPT-5.6 Luna | 2.06 [1.82, 2.35] |
-| GPT-5.6 Terra | 2.22 [1.97, 2.54] |
-| Claude Opus 4.8 | 2.23 [1.91, 2.63] |
-| GPT-5.4 mini | 2.26 [1.96, 2.66] |
-| Grok 4.1 (low) | 2.28 [1.88, 2.80] |
+| Claude Sonnet 4.5 | 0.24 [0.19, 0.31] |
+| Claude Opus 4.6 | 0.27 [0.22, 0.35] |
+| Mistral L 3 | 0.30 [0.25, 0.37] |
+| Claude Sonnet 5.5 | 0.32 [0.29, 0.36] |
+| GPT-5.6 Luna | 1.99 [1.76, 2.28] |
+| GPT-5.6 Terra | 2.14 [1.88, 2.45] |
+| Claude Opus 4.8 | 2.14 [1.83, 2.56] |
+| GPT-5.4 mini | 2.22 [1.92, 2.61] |
+| Grok 4.1 (low) | 2.25 [1.86, 2.75] |
 
 ## Can the models be told apart?
 
-Posterior uncertainty of a model's universe score (2-D SD): median 0.24 map units (range 0.11–0.43). Spread of the universe scores themselves: 1.14.
+Posterior uncertainty of a model's universe score (2-D SD): median 0.24 map units (range 0.11–0.42). Spread of the universe scores themselves: 1.14.
 
-Reference distances between countries: median nearest-neighbour 0.16, median of all pairs 1.56.
+Reference distances between countries: median nearest-neighbour 0.13, median of all pairs 1.55.
 
 Test on each pair's posterior difference vector d (2-D): the pair is at least δ apart if its whole 95% credible ellipse (Mahalanobis, χ² with 2 df) lies outside a disc of radius δ around zero. δ = 0 is the usual test that the difference excludes zero. (A plain P(distance > δ) is biased upward for small δ: two identical models, each uncertain by ~0.24, still show a posterior distance of ~0.4.)
 
 | Criterion | pairs distinguishable |
 |---|---|
 | any difference | 81% |
-| at least 0.16 apart (median country nearest-neighbour distance) | 71% |
+| at least 0.13 apart (median country nearest-neighbour distance) | 74% |
 | at least 0.5 apart | 53% |
 | at least 1.0 apart | 32% |
 
@@ -85,9 +85,9 @@ Test on each pair's posterior difference vector d (2-D): the pair is at least δ
 | Vendor | models | 2-D SD of universe scores |
 |---|---|---|
 | Google | 14 | 0.78 |
-| other | 24 | 0.84 |
-| OpenAI | 30 | 1.01 |
+| other | 24 | 0.83 |
+| OpenAI | 30 | 1.00 |
 | Anthropic | 18 | 1.07 |
-| xAI | 9 | 1.18 |
+| xAI | 9 | 1.14 |
 | Meta | 6 | 1.39 |
-| Microsoft | 4 | 1.90 |
+| Microsoft | 4 | 1.91 |

@@ -36,6 +36,11 @@ NAMES = {"s_model": "model (signal)", "s_persona": "persona", "s_mp": "model × 
 
 # ---------------------------------------------------------------------------------------------- data
 
+# The Phase 1 population: English runs up to the first fit (5 December 2026; 105 models, 3,943 conversations).
+# Refits (e.g. on a new map) and the report use this cutoff, so newer English runs don't change the population.
+DATA_CUTOFF = "2026-12-05T10:31:45.878390+00:00"
+
+
 def fit_time(path):
     """When a saved fit was made (the posterior's `created_at`), for load(as_of=...)."""
     import xarray as xr
@@ -162,6 +167,7 @@ def main(cmd):
             tr.to_netcdf(FITS / f"phase1_{col}_complete_case.nc")
     elif cmd == "fit":
         FITS.mkdir(exist_ok=True)
+        df = load(as_of=DATA_CUTOFF)
         for col in ("x", "y"):
             tr, secs = fit(df, col)
             check(tr, f"{col} ({secs:.0f} s)")

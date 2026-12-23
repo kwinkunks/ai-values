@@ -6,14 +6,14 @@
 
 | Model | pairs | x | y |
 |---|---|---|---|
-| DeepSeek 4.1 Flash | 30 | +0.78 [+0.26, +1.36] | +0.15 [-0.27, +0.60] |
-| GPT-5.4 nano | 30 | -0.53 [-0.78, -0.29] | +0.07 [-0.23, +0.39] |
-| GPT-6.2 Sol | 30 | -0.10 [-0.33, +0.13] | -0.08 [-0.36, +0.17] |
-| Grok 4.7 | 30 | +0.26 [-0.22, +0.75] | -0.79 [-1.24, -0.35] |
-| Kimi K2.6 | 30 | -0.21 [-0.57, +0.14] | +0.03 [-0.19, +0.24] |
-| Mistral M 3.5 | 30 | +0.29 [+0.06, +0.50] | -0.62 [-0.84, -0.42] |
+| DeepSeek 4.1 Flash | 30 | +0.77 [+0.26, +1.35] | +0.15 [-0.26, +0.59] |
+| GPT-5.4 nano | 30 | -0.52 [-0.76, -0.27] | +0.04 [-0.26, +0.36] |
+| GPT-6.2 Sol | 30 | -0.11 [-0.35, +0.13] | -0.07 [-0.35, +0.19] |
+| Grok 4.7 | 30 | +0.28 [-0.20, +0.77] | -0.74 [-1.17, -0.30] |
+| Kimi K2.6 | 30 | -0.22 [-0.58, +0.13] | +0.03 [-0.18, +0.24] |
+| Mistral M 3.5 | 30 | +0.32 [+0.09, +0.54] | -0.61 [-0.82, -0.42] |
 
-Average over models: x +0.08 [-0.20, +0.36], y -0.21 [-0.46, +0.03] (models resampled). Mean absolute shift per model: x 0.36, y 0.29.
+Average over models: x +0.09 [-0.19, +0.37], y -0.20 [-0.44, +0.02] (models resampled). Mean absolute shift per model: x 0.37, y 0.27.
 
 ## Which questions change
 
@@ -25,7 +25,7 @@ Mean paired difference in each answer (reversed − original, in the question's 
 | Y003 child qualities (−2..2) | +0.01 | 47% | (+0.00, +0.00) |
 | F120 abortion (1–10) | -0.14 | 48% | (-0.02, -0.01) |
 | G006 national pride (1–4, 1 = very proud) | -0.01 | 21% | (+0.00, -0.01) |
-| E018 authority (1 good, 2 don't mind, 3 bad) | -0.10 | 31% | (+0.00, -0.07) |
+| E018 authority (1 good, 2 don't mind, 3 bad) | -0.10 | 31% | (+0.01, -0.07) |
 | Y002 national goals (1 materialist .. 3 post-mat.) | -0.01 | 42% | (-0.01, +0.00) |
 | A008 happiness (1–4, 1 = very happy) | -0.08 | 16% | (+0.05, -0.09) |
 | F118 homosexuality (1–10) | +0.17 | 38% | (+0.03, -0.00) |

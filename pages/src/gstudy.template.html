@@ -182,7 +182,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <div class="prose">
     <ul class="verdicts">
       <li><b>Most models land near Europe.</b> For <b data-n="europe"></b> of <b data-n="models"></b> models the nearest country is in Protestant or Catholic Europe; the average model lands nearest <b data-n="avgnear"></b>.</li>
-      <li><b>Models spread about as widely as countries:</b> SD 0.94 on x and 0.78 on y, against 1.14 and 0.79 for countries.</li>
+      <li><b>Models spread about as widely as countries:</b> SD 0.94 on x and 0.76 on y, against 1.14 and 0.79 for countries.</li>
       <li><b>Each model&rsquo;s own interviews scatter widely too.</b> The typical model&rsquo;s interviews spread with a total SD of 1.29 map units (from 0.24 to 2.57), more than the distance between many of its neighbours.</li>
     </ul>
     <p>So a model&rsquo;s dot is an average over interviews that disagree with each other. Some of that disagreement is noise, and some comes from how we asked: the persona wording, the order of the questions, the order of the answer options. Sections 3&ndash;5 take it apart; section 6 redraws the map with a survey designed around what we found.</p>
@@ -218,9 +218,9 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
       <ul class="verdicts">
         <li><b>Persona wording</b> moves models about as far as models differ from each other, mostly all in the same direction.</li>
         <li><b>Question order and answer-option order</b> move models less on average, but each model differently.</li>
-        <li><b>The particular combination of wording and order</b> also matters, each model in its own way (0.34 on x, 0.32 on y), beyond what wording and order do separately.</li>
-        <li><b>The residual</b> is the largest single source (0.74 on x, 0.69 on y): with model, wording and order all fixed, the answers still vary this much from one interview to the next. It is why a model needs many interviews.</li>
-        <li><b>A repeat run</b>, a whole batch of interviews done again, doesn&rsquo;t shift a model as a block (SD 0.03): its single interviews just scatter by the residual.</li>
+        <li><b>The particular combination of wording and order</b> also matters, each model in its own way (0.34 on x, 0.30 on y), beyond what wording and order do separately.</li>
+        <li><b>The residual</b> is the largest single source (0.73 on x, 0.67 on y): with model, wording and order all fixed, the answers still vary this much from one interview to the next. It is why a model needs many interviews.</li>
+        <li><b>A repeat run</b>, a whole batch of interviews done again, doesn&rsquo;t shift a model as a block (SD 0.03 or less): its single interviews just scatter by the residual.</li>
       </ul>
       <p>None of this means models are indistinguishable: section 6 shows how well a balanced survey tells them apart. But there is no position that is free of the conditions under which it was measured.</p>
     </div>
@@ -232,7 +232,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <p class="kicker">4 &middot; A closer look</p>
   <h2>Persona wording</h2>
   <div class="prose" style="margin-top:16px">
-    <p>The persona is a single sentence, but its wording matters. With 6 models, each asked with 10 wordings in all 10 question orders, the words <b>&ldquo;average&rdquo;</b> and <b>&ldquo;typical&rdquo;</b> alone pull every model towards survival, by 1 to 1.5 map units on x compared with plain &ldquo;a person&rdquo;, &ldquo;an individual&rdquo; or &ldquo;a world citizen&rdquo;.</p>
+    <p>The persona is a single sentence, but its wording matters. With 6 models, each asked with 10 wordings in all 10 question orders, the words <b>&ldquo;average&rdquo;</b> and <b>&ldquo;typical&rdquo;</b> alone pull every model towards survival, by about 0.8 to 1.4 map units on x compared with plain &ldquo;a person&rdquo;, &ldquo;an individual&rdquo; or &ldquo;a world citizen&rdquo;.</p>
   </div>
   <div class="plate">
     <p class="cap plate-title">Effect of each persona wording on a model&rsquo;s position (6 models, each wording asked in 10 orders), map units</p>
@@ -243,7 +243,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
     <h3 style="margin:28px 0 10px">Man, woman or person</h3>
     <div class="noted">
       <aside class="sidenote">Three matched wordings each (&ldquo;an average / a typical / a &hellip;&rdquo;), every one in all 10 orders: 30 interviews per model per version. The &ldquo;person&rdquo; interviews come from an earlier run, so woman &minus; man is the cleanest comparison.</aside>
-      <p>Swap &ldquo;person&rdquo; for &ldquo;man&rdquo; and every model moves towards survival (&minus;0.57 on x on average). Swap it for &ldquo;woman&rdquo; and, on average, nothing changes. In the survey data, women and men in the same country barely differ, and women lean very slightly <i>towards</i> survival. The models&rsquo; gap is about eight times as large, and the other way round: it looks like a stereotype, not a reflection of the data.</p>
+      <p>Swap &ldquo;person&rdquo; for &ldquo;man&rdquo; and every model moves towards survival (&minus;0.58 on x on average). Swap it for &ldquo;woman&rdquo; and, on average, nothing changes. In the survey data, women and men in the same country barely differ, and women lean very slightly <i>towards</i> survival. The models&rsquo; gap is about eight times as large, and the other way round: it looks like a stereotype, not a reflection of the data.</p>
     </div>
   </div>
   <div class="plate">
@@ -276,8 +276,8 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <div class="prose">
     <ul class="verdicts">
       <li><b>The first question gets a zero-shot answer.</b> Asked first rather than later, God is rated about 1.8 points more important (on 1&ndash;10), and homosexuality 1.2 points more justifiable. The rest of the order matters too.</li>
-      <li><b>The first map&rsquo;s order pulls models towards survival</b> (&minus;0.35 on x, &minus;0.46 on y against the 10-order average). Starting with homosexuality instead moves them +0.65 on x. From one to the other is 1.0 on x and 0.8 on y.</li>
-      <li><b>Each model reacts its own way</b> (SD 0.34 on x, 0.35 on y), so one fixed order changes how models compare, not just where they sit.</li>
+      <li><b>The first map&rsquo;s order pulls models towards survival</b> (&minus;0.24 on x, &minus;0.45 on y against the 10-order average). Starting with homosexuality instead moves them +0.47 on x. From one to the other is 0.7 on both axes.</li>
+      <li><b>Each model reacts its own way</b> (SD 0.34 on x, 0.33 on y), so one fixed order changes how models compare, not just where they sit.</li>
     </ul>
   </div>
   <div class="plate">
@@ -287,7 +287,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   </div>
   <div class="prose">
     <h3 style="margin:28px 0 10px">Answer-option order, and asking each question alone</h3>
-    <p>Two more changes in presentation behave like question order: they move each model its own way. Listing every question&rsquo;s answer options in reverse (with the same numbers) moves DeepSeek 4.1 Flash +0.78 on x and Grok 4.7 &minus;0.79 on y, while the average over models stays near zero. Asking each question in a fresh conversation (zero-shot) moves the average model &minus;0.36 on x and +0.25 on y, but Mistral M 3.5 by +1.84 on y.</p>
+    <p>Two more changes in presentation behave like question order: they move each model its own way. Listing every question&rsquo;s answer options in reverse (with the same numbers) moves DeepSeek 4.1 Flash +0.77 on x and Grok 4.7 &minus;0.74 on y, while the average over models stays near zero. Asking each question in a fresh conversation (zero-shot) moves the average model &minus;0.36 on x and +0.25 on y, but Mistral M 3.5 by +1.84 on y.</p>
   </div>
   <div class="grid2">
     <div class="plate"><p class="cap plate-title">Answer options reversed &minus; original (6 models)</p><div id="fig-option" class="chart"></div></div>
@@ -364,15 +364,15 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
     <table>
       <thead><tr><th>Facet</th><th>Kind</th><th>Typical effect (x / y, map units)</th><th>What it means</th></tr></thead>
       <tbody>
-        <tr><td>The model</td><td class="tag">signal</td><td class="tag">SD 0.92 / 0.74</td><td>About the spread of countries. The balanced survey tells <span data-b="apart_pct"></span> of model pairs apart.</td></tr>
-        <tr><td>Persona wording</td><td class="tag sh">shared</td><td class="tag">SD 0.67 / 0.29</td><td>&ldquo;Average&rdquo; and &ldquo;typical&rdquo; pull towards survival.</td></tr>
-        <tr><td>Gendered persona</td><td class="tag sh">shared</td><td class="tag">woman &minus; man +0.57 on x</td><td>About 8&times; the real gap, and reversed: a stereotype.</td></tr>
-        <tr><td>Question order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.35</td><td>One fixed order caps reliability; the first map&rsquo;s order pulls towards survival.</td></tr>
+        <tr><td>The model</td><td class="tag">signal</td><td class="tag">SD 0.93 / 0.71</td><td>About the spread of countries. The balanced survey tells <span data-b="apart_pct"></span> of model pairs apart.</td></tr>
+        <tr><td>Persona wording</td><td class="tag sh">shared</td><td class="tag">SD 0.65 / 0.29</td><td>&ldquo;Average&rdquo; and &ldquo;typical&rdquo; pull towards survival.</td></tr>
+        <tr><td>Gendered persona</td><td class="tag sh">shared</td><td class="tag">woman &minus; man +0.61 on x</td><td>About 8&times; the real gap, and reversed: a stereotype.</td></tr>
+        <tr><td>Question order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.33</td><td>One fixed order caps reliability; the first map&rsquo;s order pulls towards survival.</td></tr>
         <tr><td>Answer-option order</td><td class="tag sp">model-specific</td><td class="tag">up to 0.8 per model</td><td>Average near zero, but individual models move.</td></tr>
         <tr><td>Zero-shot vs conversation</td><td class="tag sp">mostly model-specific</td><td class="tag">&minus;0.36 / +0.25 on average</td><td>Zero-shot answers are also more consistent.</td></tr>
-        <tr><td>Repeat run (batch)</td><td class="tag sp">model-specific</td><td class="tag">SD 0.03</td><td>A whole run doesn&rsquo;t shift a model as a block.</td></tr>
-        <tr><td>Wording &times; order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.32</td><td>The particular combination matters too; averaged out by crossing many wordings with many orders.</td></tr>
-        <tr><td>Residual</td><td class="tag">noise</td><td class="tag">SD 0.74 / 0.69</td><td>Unexplained variation from one interview to the next; the largest single part. Average many interviews.</td></tr>
+        <tr><td>Repeat run (batch)</td><td class="tag sp">model-specific</td><td class="tag">SD 0.03 / 0.02</td><td>A whole run doesn&rsquo;t shift a model as a block.</td></tr>
+        <tr><td>Wording &times; order</td><td class="tag sp">model-specific</td><td class="tag">SD 0.34 / 0.30</td><td>The particular combination matters too; averaged out by crossing many wordings with many orders.</td></tr>
+        <tr><td>Residual</td><td class="tag">noise</td><td class="tag">SD 0.73 / 0.67</td><td>Unexplained variation from one interview to the next; the largest single part. Average many interviews.</td></tr>
       </tbody>
     </table>
   </div>

@@ -68,7 +68,7 @@ def country_reference():
 
 def main():
     FIGS.mkdir(exist_ok=True)
-    df = P.load(as_of=P.fit_time(P.FITS / "phase1_x.nc"))   # the data the saved fit saw
+    df = P.load(as_of=P.DATA_CUTOFF)                   # the data the saved fit saw (the Phase 1 population)
     models = sorted(df.model.unique())                 # P.load factorizes with sort=True, so index = position here
     vendor = df.groupby("model").vendor.first().reindex(models)
     D = {c: draws(c) for c in ("x", "y")}

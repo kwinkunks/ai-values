@@ -61,13 +61,11 @@ in every language restores the full design, and also measures the option effect 
 - [x] `src/compute_weights.py` follows the WVS's published recipe, S017-weighted throughout (checked against The
   Economist's implementation), and everything downstream is rebuilt (December 2026). `src/weighting_sensitivity.py`
   compares it with the earlier map; `src/country_level_map.py` is the country-level robustness check.
-- [ ] Sections 3–5 of the G-study page (facets, question order, option order, gender) quote numbers from the older
-  studies, computed on the earlier map (constants in `poster/figures_gstudy.py`: `OPTION`, `GENDER`, the facet SDs;
-  and the prose in `pages/src/gstudy.template.html`). `DSTUDY` (the reliability figure) is already refit on the
-  current map, from `RESULTS_ORDER_FULL.md`. Rerun the other studies, then update the page, the facets poster and
-  `GSTUDY_SUMMARY.md`.
-- [ ] Older G-study reports (`gstudy/RESULTS_PHASE*.md`, `RESULTS_ORDER_PERSONA.md`, `RESULTS_GENDER.md`, the Nordic and
-  Norwegian studies) and their figures were computed on the earlier map. Rerun them if they are cited again.
+- [x] Sections 3–5 of the G-study page and the facets poster are on the current map (December 2026): Phase 1 (same
+  105 models, `phase1.DATA_CUTOFF`) and Phase 3 refit, the full crossing and replicate refit, gender and option order
+  rerun; constants in `poster/figures_gstudy.py`, the page prose and `GSTUDY_SUMMARY.md` updated.
+- [ ] Older G-study reports (`RESULTS_PHASE2.md`, `RESULTS_PHASE4.md`, `RESULTS_ORDER_PERSONA.md`, the pilot, lineage, the
+  Nordic and Norwegian studies) and their figures were computed on the earlier map; `GSTUDY_SUMMARY.md` marks them. Rerun them if they are cited again.
 - [ ] `index-fixed-order.html` is a frozen snapshot of the earlier map, quiz included: keep it as history, or retire it.
 - [ ] Nothing uses R any more: drop `rpy2` from `pyproject.toml` (and `uv.lock`).
 
