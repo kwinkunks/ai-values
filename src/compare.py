@@ -53,9 +53,10 @@ MIN_ELLIPSE_N = 4
 def hotelling_ellipse(x: np.ndarray, y: np.ndarray, conf: float, w: np.ndarray = None) -> dict | None:
     """80%-style confidence ellipse *of the mean* of n (x, y) points, via
     Hotelling's T^2. Returns semi-axes (ea, eb), major-axis angle (etheta, rad)
-    and n (en), or None if there aren't enough / the covariance is degenerate.
+    and the number of points (en), or None if there aren't enough / the covariance is degenerate.
     With case weights w (survey respondents, S017): the weighted mean's ellipse,
-    using the weighted covariance and Kish's effective sample size as n.
+    using the weighted covariance and Kish's effective sample size n_eff = (sum w)^2 / sum w^2 as n; en stays
+    the actual number of points and n_eff is returned as neff.
 
     The coverage assumes the n points are independent draws. They are not quite:
     a model's 30 balanced-survey interviews come three to a question order, and
@@ -65,7 +66,7 @@ def hotelling_ellipse(x: np.ndarray, y: np.ndarray, conf: float, w: np.ndarray =
     of orders and personas (typical model: independent-sample SE 0.24 / 0.16 vs the
     G-study's absolute error 0.26 / 0.18). The Bayesian map (gstudy/balanced.py)
     models the shared orders and personas directly."""
-    n = len(x)
+    n = n_points = len(x)
     if n < MIN_ELLIPSE_N:
         return None
     if w is None:
@@ -83,7 +84,10 @@ def hotelling_ellipse(x: np.ndarray, y: np.ndarray, conf: float, w: np.ndarray =
     c2 = 2 * (n - 1) / (n * (n - 2)) * f_dist.ppf(conf, 2, n - 2)
     a, b = np.sqrt(c2 * lam)
     theta = float(np.arctan2(vecs[1, 0], vecs[0, 0]))
-    return {'ea': a, 'eb': b, 'etheta': theta, 'en': int(round(n))}
+    out = {'ea': a, 'eb': b, 'etheta': theta, 'en': n_points}
+    if w is not None:
+        out['neff'] = int(round(n))
+    return out
 
 
 OFF_MAP_STUDIES = {'reasoning'}

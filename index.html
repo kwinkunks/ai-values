@@ -180,7 +180,7 @@ const P = window.COORDS.map(p => {
   const col = ai ? AI_COLORS[AI_VENDORS.indexOf(group)] : COUNTRY_COLORS[COUNTRY_REGIONS.indexOf(group)] || '#777';
   const shape = ai ? AI_STYLE[group][1] : 'ci';
   const ell = ai ? { ea: p.ea, eb: p.eb, etheta: p.etheta } : (window.COUNTRY_ELLIPSES || {})[p.country];
-  return { ...p, name: p.country, ai, group, col, shape, ell, n: ell && ell.en };
+  return { ...p, name: p.country, ai, group, col, shape, ell, n: ell && ell.en, neff: ell && ell.neff };
 });
 // Language view: the models of the balanced language study, with a native-language questionnaire and personas
 // (src/make_language_coords.py). Matched design: both sides use only the 15 persona slots asked with the answer
@@ -292,7 +292,7 @@ function detail() {
     el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">${p.region}${p.release ? ' &middot; released ' + p.release : ''}<br>${pos}<br>${completeness(p)}; ellipse: 80% region of the mean, if interviews were independent<br>nearest countries: ${nc}</div>`;
   } else {
     const nm = near(p, models, 2).map(([d, q]) => `${q.name} (${d.toFixed(2)})`).join(', ');
-    el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">${p.region}<br>${pos}<br>${p.n ? p.n.toLocaleString('en') + ' respondents; ellipse: 80% region of the mean, as a simple random sample<br>' : ''}nearest models: ${nm}</div>`;
+    el.innerHTML = `<p class="name">${sw}${p.name}</p><div class="meta">${p.region}<br>${pos}<br>${p.n ? p.n.toLocaleString('en') + ' respondents; ellipse: 80% region of the mean, as a simple random sample' + (p.neff ? ' of ' + p.neff.toLocaleString('en') + ' (effective size after weighting)' : '') + '<br>' : ''}nearest models: ${nm}</div>`;
   }
 }
 

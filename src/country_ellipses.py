@@ -7,7 +7,8 @@ Kish effective n), as compare.py does for models. This treats each country's
 respondents as a simple random sample: the surveys' clustering, strata and waves
 are ignored beyond the weights, so the ellipses are likely too narrow.
 
-Writes out/country_ellipses.js (window.COUNTRY_ELLIPSES = {country: {ea, eb, etheta, en}}).
+Writes out/country_ellipses.js (window.COUNTRY_ELLIPSES = {country: {ea, eb, etheta, en, neff}}: en respondents placed,
+neff Kish's effective sample size used for the ellipse).
 """
 import json
 from pathlib import Path
@@ -48,7 +49,7 @@ def main() -> None:
         c = centroids.loc[name]
         worst = max(worst, abs(np.average(g['x'], weights=g['S017']) - c['surv-self']),
                     abs(np.average(g['y'], weights=g['S017']) - c['trad-sec']))
-        out[name] = {k: round(float(v), 5) if k != 'en' else v for k, v in e.items()}
+        out[name] = {k: v if k in ('en', 'neff') else round(float(v), 5) for k, v in e.items()}
 
     if worst > 1e-6:
         raise SystemExit(f'Means differ from country_centroids.csv by up to {worst:.3g}; rerun compute_weights.py --impute')
