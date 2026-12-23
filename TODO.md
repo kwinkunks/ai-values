@@ -52,7 +52,9 @@ in every language restores the full design, and also measures the option effect 
   Fix: out-of-range and invalid pairs → missing; Y003 valid only if it names at least one of the 11 listed qualities
   (stems from each language's questionnaire), else missing. Rescore `responses.csv` from `out/transcripts/` (log
   every changed cell), clear the fit cache (`fit_tag` keys on experiment IDs only, so stale fits would be reused),
-  refit, rebuild reports, pages and posters, and refreeze.
+  refit, rebuild reports, pages and posters, and refreeze. The fix turns about 30 invented Y003 answers into
+  missing ones, so rerun `gstudy/imputation_sensitivity.py` afterwards (MAI-Thinking-1 and Mistral Medium 3.5 will then
+  have about a third of their Y003 answers imputed).
 
 ## Map weighting (review remarks 3 and 4)
 

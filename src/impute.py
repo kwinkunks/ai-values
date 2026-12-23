@@ -9,9 +9,15 @@ replaced by its conditional mean given the respondent's observed items,
 
 using the item correlation matrix R that the PCA itself factored (the S017-weighted
 pairwise correlations, saved by compute_weights.py as out/item_correlations.txt). This is single regression
-imputation under a multivariate-normal model: it uses the respondent's own answers (not
-the global mean, which would shrink them towards the map origin). Respondents with fewer
-than `min_observed` items are still dropped.
+imputation under a multivariate-normal model: it uses the respondent's own answers, so it
+shrinks less towards the map origin than filling in the global mean would, but a conditional
+mean is still less extreme than the unknown answer. It keeps the conditional mean and drops
+the conditional variance R_mm - R_mo R_oo^-1 R_om, so imputed answers are treated as if
+observed, which understates spread and uncertainty. It also assumes the human item
+correlations suit the models (gstudy/RESULTS_MEASUREMENT_INVARIANCE.md). How much this matters
+for the balanced survey (little: 0.4% of answers are filled in) is in
+gstudy/RESULTS_IMPUTATION_SENSITIVITY.md. Respondents with fewer than `min_observed` items are
+still dropped.
 """
 import numpy as np
 
