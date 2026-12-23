@@ -330,7 +330,7 @@ footer { margin-top: 84px; padding-top: 18px; border-top: 1px solid var(--rule);
   <div class="plate">
     <p class="cap plate-title">Models that lost interviews: what they kept, and how reliable their position still is</p>
     <div class="tbl-wrap"><table id="bal-complete"></table></div>
-    <p class="caption">An interview with fewer than 6 of its 10 answers scored can&rsquo;t be placed; in the interviews that are placed, a missing answer is filled in from the others. The other <span data-b="complete"></span> models kept all 30 interviews, 15 with each option order and 3 in each question order. Achieved G: the reliability of the model&rsquo;s mean over the interviews it kept, posterior median and 89% interval; the full design gives <span data-b="design_g"></span>. It assumes the kept interviews are like the lost ones, which refusals that depend on question order make doubtful.</p>
+    <p class="caption">An interview with fewer than 6 of its 10 answers scored can&rsquo;t be placed; in the interviews that are placed, a missing answer is filled in from the others. The other <span data-b="complete"></span> models kept all 30 interviews, 15 with each option order and 3 in each question order. Achieved G: the reliability of the model&rsquo;s mean over the interviews it kept, posterior median and 89% interval; the full design gives <span data-b="design_g"></span>. With typical noise, it uses the residual noise of a typical model, so it shows the cost of the lost interviews alone; with own noise, it uses this model&rsquo;s own residual noise, so it is the reliability for this model. It assumes the kept interviews are like the lost ones, which refusals that depend on question order make doubtful.</p>
   </div>
   <div class="plate">
     <p class="cap plate-title">What still moves a model in the balanced survey: SD across each facet&rsquo;s settings, in map units</p>
@@ -700,8 +700,8 @@ var B = D.bal, balPicked = null;
     complete: st.complete, eu_all: st.near_eu[0].join(' of '), eu_10: st.near_eu[1].join(' of '), eu_0: st.near_eu[2].join(' of '),
     design_g: B.design_g[0][0].toFixed(2) + ' on x and ' + B.design_g[1][0].toFixed(2) + ' on y' };
   var ct = $('bal-complete'), iv = function (a) { return a[0].toFixed(2) + ' <span style="color:var(--ink-3)">[' + a[1].toFixed(2) + ', ' + a[2].toFixed(2) + ']</span>'; };
-  ct.innerHTML = '<thead><tr><th>Model</th><th>Placed / asked</th><th>Answers filled in</th><th>Options normal / reversed</th><th>Question orders kept (fewest per order)</th><th>Achieved G, x</th><th>Achieved G, y</th></tr></thead><tbody>' +
-    B.completeness.map(function (d) { return '<tr><td>' + d.n + '</td><td>' + d.pos + ' / ' + d.att + '</td><td>' + d.imp + '</td><td>' + d.nr[0] + ' / ' + d.nr[1] + '</td><td>' + d.ord[0] + ' of 10 (' + d.ord[1] + ')</td><td>' + iv(d.G[0]) + '</td><td>' + iv(d.G[1]) + '</td></tr>'; }).join('') + '</tbody>';
+  ct.innerHTML = '<thead><tr><th>Model</th><th>Placed / asked</th><th>Answers filled in</th><th>Options normal / reversed</th><th>Question orders kept (fewest per order)</th><th>G, x: typical noise</th><th>G, y: typical noise</th><th>G, x: own noise</th><th>G, y: own noise</th></tr></thead><tbody>' +
+    B.completeness.map(function (d) { return '<tr><td>' + d.n + '</td><td>' + d.pos + ' / ' + d.att + '</td><td>' + d.imp + '</td><td>' + d.nr[0] + ' / ' + d.nr[1] + '</td><td>' + d.ord[0] + ' of 10 (' + d.ord[1] + ')</td><td>' + iv(d.G[0]) + '</td><td>' + iv(d.G[1]) + '</td><td>' + iv(d.Gown[0]) + '</td><td>' + iv(d.Gown[1]) + '</td></tr>'; }).join('') + '</tbody>';
   document.querySelectorAll('[data-b]').forEach(function (el) { el.textContent = NB[el.getAttribute('data-b')]; });
   var sel = $('bal-pick');
   var opt = document.createElement('option'); opt.value = ''; opt.textContent = '(none)'; sel.appendChild(opt);

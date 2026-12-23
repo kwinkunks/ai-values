@@ -119,17 +119,25 @@ def achieved(P, df, model):
         relative  s_mo^2 sum(n_j^2)/N^2 + s_mr^2 sum((n_k/N - 1/2)^2) + s_resid^2/N
         absolute  relative + s_order^2 sum(n_j^2)/N^2 + s_persona^2/N + (b_rev (N_rev/N - 1/2))^2,
     which is the design formula (10 orders x 3, 15 / 15, 30 personas) when nothing is lost. It assumes the kept
-    interviews are like the lost ones; with refusals that depend on question order they may not be."""
+    interviews are like the lost ones; with refusals that depend on question order they may not be.
+
+    Two versions: G and Φ use the typical model's residual (s_resid, pooled over models), so they isolate the cost of
+    the lost interviews; G_own and Φ_own use this model's own residual SD (sigma_resid[m], fitted per model), so they
+    also reflect how consistent this model is. Both keep the population's signal variance."""
     g = df[(df.model == model) & df.x.notna()]
     N = len(g)
     so = (g.groupby("order").size() ** 2).sum() / N ** 2
     sr = ((g.groupby("rev").size().reindex([0, 1], fill_value=0) / N - 0.5) ** 2).sum()
+    k = int(g.m.iloc[0])
     out = {}
     for col in "xy":
         s = P[col]; m2 = s["s_model"] ** 2 + s["s_mr"] ** 2 / 2
-        rel = s["s_mo"] ** 2 * so + s["s_mr"] ** 2 * sr + s["s_resid"] ** 2 / N
-        ab = rel + s["s_order"] ** 2 * so + s["s_persona"] ** 2 / N + (s.get("b_rev", 0) * (g.rev.mean() - 0.5)) ** 2
-        out[col] = {"G": m2 / (m2 + rel), "Φ": m2 / (m2 + ab), "se": np.sqrt(rel)}
+        fixed = s["s_mo"] ** 2 * so + s["s_mr"] ** 2 * sr
+        extra = s["s_order"] ** 2 * so + s["s_persona"] ** 2 / N + (s.get("b_rev", 0) * (g.rev.mean() - 0.5)) ** 2
+        rel = fixed + s["s_resid"] ** 2 / N
+        own = fixed + s["sigma_resid"][k] ** 2 / N
+        out[col] = {"G": m2 / (m2 + rel), "Φ": m2 / (m2 + rel + extra), "se": np.sqrt(rel),
+                    "G_own": m2 / (m2 + own), "Φ_own": m2 / (m2 + own + extra), "se_own": np.sqrt(own)}
     return out
 
 
@@ -229,7 +237,8 @@ def main():
         post = tr.posterior
         f = lambda v: post[v].stack(s=("chain", "draw")).values
         P[col] = {k: f(k) for k in COMPONENTS}
-        P[col]["s_resid"] = np.sqrt((f("sigma_resid") ** 2).mean(axis=0))
+        P[col]["sigma_resid"] = f("sigma_resid")                        # (models, draws), per model
+        P[col]["s_resid"] = np.sqrt((P[col]["sigma_resid"] ** 2).mean(axis=0))
         B[col] = f("b_rev")
         P[col]["b_rev"] = B[col]
     ci = lambda a: f"{np.median(a):.2f} [{np.percentile(a, 5.5):.2f}, {np.percentile(a, 94.5):.2f}]"
@@ -266,14 +275,17 @@ def main():
           "almost every dropped interview is a refusal to answer as a person, which then lasts the rest of the "
           "interview. Refusals cluster on some question orders, so the kept interviews are not a random half of the "
           "design. Achieved G: the reliability of the model's mean over the interviews it kept (`achieved()`), "
-          "against the design's G for the full 30.", "",
-          "| Model | positioned / attempted | answers filled in | options normal / reversed | question orders (fewest per order) | achieved G x | achieved G y | SE vs full design (x, y) |",
-          "|---|---|---|---|---|---|---|---|"]
+          "against the design's G for the full 30. Two versions: with a typical model's residual noise (the cost "
+          "of the lost interviews alone), and with this model's own residual noise, fitted per model (what the "
+          "reliability is for this model). Neither corrects for refusals that select which interviews are kept.", "",
+          "| Model | positioned / attempted | answers filled in | options normal / reversed | question orders (fewest per order) | G x, typical noise | G y, typical noise | G x, own noise | G y, own noise | SE vs full design (x, y) |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for m, c in short.sort_values("positioned").iterrows():
         a = achieved(P, df, m)
         se = tuple(np.median(a[k]["se"] / G[k + "_se"]) for k in "xy")
         L.append(f"| {m} | {c.positioned} / {c.attempted} | {c.imputed} | {c.normal} / {c.reversed} | "
-                 f"{c.orders} of 10 ({c.order_min}) | {ci(a['x']['G'])} | {ci(a['y']['G'])} | ×{se[0]:.2f}, ×{se[1]:.2f} |")
+                 f"{c.orders} of 10 ({c.order_min}) | {ci(a['x']['G'])} | {ci(a['y']['G'])} | {ci(a['x']['G_own'])} | "
+                 f"{ci(a['y']['G_own'])} | ×{se[0]:.2f}, ×{se[1]:.2f} |")
 
     pos = df.groupby("model").agg(vendor=("vendor", "first"), x=("x", "mean"), y=("y", "mean"),
                                   n=("x", "count"), sx=("x", "std"), sy=("y", "std"))

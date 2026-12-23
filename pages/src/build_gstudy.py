@@ -134,7 +134,8 @@ def balanced_section():
         a = B.achieved(P, df, m)
         comp_tab.append({"n": m, "pos": int(row.positioned), "att": int(row.attempted), "imp": int(row.imputed),
                          "nr": [int(row.normal), int(row.reversed)], "ord": [int(row.orders), int(row.order_min)],
-                         "G": [q(a[c]["G"]) for c in "xy"], "Phi": [q(a[c]["Φ"]) for c in "xy"]})
+                         "G": [q(a[c]["G"]) for c in "xy"], "Phi": [q(a[c]["Φ"]) for c in "xy"],
+                         "Gown": [q(a[c]["G_own"]) for c in "xy"]})
     comp_tab.sort(key=lambda d: d["pos"] / d["att"])
     design_g = [q(full[c]["G"]) for c in "xy"]
     # sensitivity: is the nearest country European, with and without models that lost interviews

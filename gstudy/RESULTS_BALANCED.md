@@ -29,15 +29,15 @@ Predicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94. That 
 
 ## Data completeness
 
-36 of 41 models kept all 30 interviews, with 15 / 15 option orders and 3 interviews in each question order. An interview with fewer than 6 of its 10 answers scored is dropped; almost every dropped interview is a refusal to answer as a person, which then lasts the rest of the interview. Refusals cluster on some question orders, so the kept interviews are not a random half of the design. Achieved G: the reliability of the model's mean over the interviews it kept (`achieved()`), against the design's G for the full 30.
+36 of 41 models kept all 30 interviews, with 15 / 15 option orders and 3 interviews in each question order. An interview with fewer than 6 of its 10 answers scored is dropped; almost every dropped interview is a refusal to answer as a person, which then lasts the rest of the interview. Refusals cluster on some question orders, so the kept interviews are not a random half of the design. Achieved G: the reliability of the model's mean over the interviews it kept (`achieved()`), against the design's G for the full 30. Two versions: with a typical model's residual noise (the cost of the lost interviews alone), and with this model's own residual noise, fitted per model (what the reliability is for this model). Neither corrects for refusals that select which interviews are kept.
 
-| Model | positioned / attempted | answers filled in | options normal / reversed | question orders (fewest per order) | achieved G x | achieved G y | SE vs full design (x, y) |
-|---|---|---|---|---|---|---|---|
-| Gemini 4 Argon | 17 / 30 | 4 | 9 / 8 | 8 of 10 (0) | 0.90 [0.86, 0.93] | 0.82 [0.74, 0.87] | ×1.31, ×1.31 |
-| Gemini 4 Carbon | 17 / 30 | 4 | 9 / 8 | 7 of 10 (0) | 0.90 [0.86, 0.93] | 0.81 [0.74, 0.87] | ×1.32, ×1.32 |
-| Muse Spark Open | 25 / 30 | 4 | 12 / 13 | 10 of 10 (1) | 0.93 [0.90, 0.95] | 0.87 [0.81, 0.91] | ×1.09, ×1.09 |
-| Gemini 4 Hydrogen | 29 / 30 | 20 | 14 / 15 | 10 of 10 (2) | 0.94 [0.91, 0.96] | 0.88 [0.83, 0.92] | ×1.02, ×1.02 |
-| Kimi K2.6 | 29 / 30 | 0 | 15 / 14 | 10 of 10 (2) | 0.94 [0.91, 0.96] | 0.88 [0.83, 0.92] | ×1.02, ×1.02 |
+| Model | positioned / attempted | answers filled in | options normal / reversed | question orders (fewest per order) | G x, typical noise | G y, typical noise | G x, own noise | G y, own noise | SE vs full design (x, y) |
+|---|---|---|---|---|---|---|---|---|---|
+| Gemini 4 Argon | 17 / 30 | 4 | 9 / 8 | 8 of 10 (0) | 0.90 [0.86, 0.93] | 0.82 [0.74, 0.87] | 0.93 [0.88, 0.96] | 0.93 [0.88, 0.96] | ×1.31, ×1.31 |
+| Gemini 4 Carbon | 17 / 30 | 4 | 9 / 8 | 7 of 10 (0) | 0.90 [0.86, 0.93] | 0.81 [0.74, 0.87] | 0.92 [0.86, 0.95] | 0.89 [0.80, 0.93] | ×1.32, ×1.32 |
+| Muse Spark Open | 25 / 30 | 4 | 12 / 13 | 10 of 10 (1) | 0.93 [0.90, 0.95] | 0.87 [0.81, 0.91] | 0.91 [0.86, 0.95] | 0.89 [0.81, 0.93] | ×1.09, ×1.09 |
+| Gemini 4 Hydrogen | 29 / 30 | 20 | 14 / 15 | 10 of 10 (2) | 0.94 [0.91, 0.96] | 0.88 [0.83, 0.92] | 0.96 [0.93, 0.97] | 0.96 [0.94, 0.98] | ×1.02, ×1.02 |
+| Kimi K2.6 | 29 / 30 | 0 | 15 / 14 | 10 of 10 (2) | 0.94 [0.91, 0.96] | 0.88 [0.83, 0.92] | 0.95 [0.92, 0.97] | 0.91 [0.86, 0.95] | ×1.02, ×1.02 |
 
 ## Positions
 

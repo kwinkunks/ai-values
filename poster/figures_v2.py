@@ -223,7 +223,8 @@ def components(df=None):
         tr = az.from_netcdf(ROOT / f"gstudy/fits/{B.fit_tag(df)}_{col}.nc").posterior
         f = lambda v: tr[v].stack(s=("chain", "draw")).values
         P[col] = {v: f(v) for v in ("s_model", "s_order", "s_persona", "s_mo", "s_mr", "b_rev")}
-        P[col]["s_resid"] = np.sqrt((f("sigma_resid") ** 2).mean(0))
+        P[col]["sigma_resid"] = f("sigma_resid")                    # (models, draws), per model
+        P[col]["s_resid"] = np.sqrt((P[col]["sigma_resid"] ** 2).mean(0))
     return P
 
 
