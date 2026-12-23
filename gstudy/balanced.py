@@ -147,7 +147,9 @@ def load_language(min_personas=30, matched=True, manifest=None):
     (native-language questionnaire and personas, options as printed). Same shape as phase3.load().
 
     matched (default): only the 15 persona slots asked with the options as printed in English (normal_slot), in
-    every language, so English and each language share slots, question orders and option order. matched=False keeps
+    every language, so English and each language share slots, question orders and option order. Interviews that
+    can't be placed are dropped on their own side, so the two ends of a comparison can rest on slightly different
+    slots (gstudy/RESULTS_LANGUAGE_MATCHING.md: no conclusion changes). matched=False keeps
     all 30 (English then mixes in the reversed options the other languages lack). manifest: a frozen selection, as
     for load(); None: every run (live, as for the dashboard)."""
     exp = json.loads((ROOT / "config/experiments.json").read_text())

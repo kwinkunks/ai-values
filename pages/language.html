@@ -148,7 +148,7 @@ td.mono { font-family: var(--font-mono); font-size: .86rem; }
     <div class="controls"><label for="lang-pick">Model</label><select id="lang-pick"></select></div>
     <div id="fig-langs" class="grid3"></div>
     <p class="readout" id="lang-readout" aria-live="polite"></p>
-    <p class="caption">Open circle: the model in English. Arrowhead: in the other language. Shaded cone: <b>89% region</b> of the shift (its width is the uncertainty in direction). &#9733;: the country. Thin black arrow: the average shift of the nine models. Both ends: the 15 interviews with the options as printed, in the same persona slots and question orders.</p>
+    <p class="caption">Open circle: the model in English. Arrowhead: in the other language. Shaded cone: <b>89% region</b> of the shift (its width is the uncertainty in direction). &#9733;: the country. Thin black arrow: the average shift of the nine models. Both ends: the 15 persona slots asked with the options as printed, with the same question orders. An interview that couldn&rsquo;t be placed drops out on its own side, so for 14 of the 45 arrows the two ends rest on slightly different slots (at least 12 shared); comparing only shared slots changes no arrow&rsquo;s verdict on getting closer to the country.</p>
   </div>
   <div class="tbl-wrap">
     <table id="tbl-langs"></table>
@@ -243,7 +243,7 @@ td.mono { font-family: var(--font-mono); font-size: .86rem; }
       <li>The national pairs are small, quantized models run locally. Two of the Norwegian pairs (Borealis) kept the full conversation history; the others drop re-asked exchanges (&ldquo;clean history&rdquo;), because their fine-tunes derailed without it.</li>
       <li>Translated questions are not identical questions: some of a language effect may come from how an item reads in translation.</li>
       <li>The questionnaire and the personas switch language together, so the two can&rsquo;t be told apart here.</li>
-      <li>Matching costs data: each side of an arrow rests on 15 interviews, not 30. A rerun with the options reversed in every language would restore the full balanced design (planned).</li>
+      <li>Matching costs data: each side of an arrow rests on at most 15 interviews, not 30. A rerun with the options reversed in every language would restore the full balanced design (planned).</li>
       <li>A few interviews can&rsquo;t be placed, almost always because the model declined to answer as a person. In the matched slots that is at most 3 of 15 for any model in any language (MAI Thinking 1, most often in Georgian), so it hardly changes the arrows, but those positions describe the interviews in which the model took part.</li>
     </ul>
   </div>

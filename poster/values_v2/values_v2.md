@@ -42,7 +42,7 @@ We asked **{{models}} recent models from {{vendors}} vendors** the map's **10 qu
 
 ### With a native-language questionnaire and personas, models move — but not always toward that country
 
-![Arrows run from each model's position in English (open circle) to its position with the questionnaire and personas in another language; star: that country. Both ends: the 15 interviews with the answer options as printed (only English has a reversed version). {{lang_models}} models per language, coloured as on the map. Faint cones: 89% region of each shift.](../figures/v2_language.svg){.fig}
+![Arrows run from each model's position in English (open circle) to its position with the questionnaire and personas in another language; star: that country. Both ends: the same 15 persona slots, with the answer options as printed (only English has a reversed version); a few interviews could not be placed. {{lang_models}} models per language, coloured as on the map. Faint cones: 89% region of each shift.](../figures/v2_language.svg){.fig}
 
 :::
 
