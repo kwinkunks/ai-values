@@ -9,7 +9,6 @@ dependencies = [
     "openai>=3.18.0",
     "pandas>=3.0.2",
     "python-dotenv>=1.2.2",
-    "rpy2>=3.6.7",
     "scipy>=1.17.1",
     "tqdm>=4.67.3",
 ]

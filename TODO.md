@@ -30,7 +30,8 @@ in every language restores the full design, and also measures the option effect 
 - [ ] The poster keeps its 28 balanced-survey models (manifest `values_v2`). Redraw it with all 41 (refreeze the
   manifest; the text's numbers follow from `numbers.json`), or keep the 28?
 - [ ] Manifests freeze the posters, pages and reports (README, *Published outputs*). Sections 3–5 of the G-study page
-  and the facets poster still read older studies directly; give them a manifest when they are rerun.
+  and the facets poster have no manifest yet. Phase 1 is pinned by date (`phase1.DATA_CUTOFF`), and every current-map
+  fit stores a hash of its data that readers check (`gstudy/fitcache.py`), but give them a manifest when they are rerun.
 - [x] The G-study page (`pages/gstudy.html`) rebuilt with all 41 balanced-survey models (with the data-completeness
   table for remark 2).
 - [ ] Dashboard uncertainty: the model ellipses (Hotelling, `src/compare.py`) treat a model's 30 interviews as
@@ -56,19 +57,22 @@ in every language restores the full design, and also measures the option effect 
   rerun; constants in `poster/figures_gstudy.py`, the page prose and `GSTUDY_SUMMARY.md` updated.
 - [ ] Older G-study reports (`RESULTS_PHASE2.md`, `RESULTS_PHASE4.md`, `RESULTS_ORDER_PERSONA.md`, the pilot, lineage, the
   Nordic and Norwegian studies) and their figures were computed on the earlier map; `GSTUDY_SUMMARY.md` marks them. Rerun them if they are cited again.
+  Their fits carry no data hash, so running one of those scripts refits it. Phase 1 answers predate transcripts and
+  were not rescored; say so in `RESULTS_PHASE1.md` if it is cited.
 - [ ] `index-fixed-order.html` is a frozen snapshot of the earlier map, quiz included: keep it as history, or retire it.
-- [ ] Nothing uses R any more: drop `rpy2` from `pyproject.toml` (and `uv.lock`).
+- [x] Nothing uses R any more: `rpy2` dropped from `pyproject.toml` and `uv.lock`.
 
 ## Refusals (review remark 2)
 
 Some models decline to answer as a person, and the refusal lasts the rest of the interview. It depends on the
 question order (orders opening with national pride or respect for authority), so the balanced design is balanced as
-asked but not as kept. Gemini 4 Argon and Carbon kept 17 of 30, Muse Spark Open 25 of 30.
+asked but not as kept. Gemini 4 Argon and Carbon kept 17 of 30, Muse Spark Open 24 of 30 (after the rescore).
 
 - [ ] Decide a policy for future runs: re-ask a refused interview with a fresh conversation (same slot, same order),
-  up to a fixed number of tries, and record that it was re-asked; or keep the refusal and report it.
+  up to a fixed number of tries, and record that it was re-asked; or keep the refusal and report it. (No Gemini budget
+  is left, so re-asking can't help Argon or Carbon.)
 - [ ] Report the refusal rate as its own measure per model (and per question order), e.g. on the dashboard and the
-  G-study page, instead of only as missing data. Check transcripts so that unscorable answers (format failures) are
-  counted apart from refusals.
+  G-study page, instead of only as missing data. The scorer now marks invalid answers unscorable
+  (`out/rescore_log.csv`); what's left is telling refusals apart from format failures in the transcripts.
 - [ ] Optionally weight kept interviews so each question order and option order counts equally, and report how far
   positions move (Argon, Carbon and Spark Open move by about 0.1 map units).
