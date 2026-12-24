@@ -80,7 +80,7 @@ Hovering a model on the plot traces its `lineage` — a line through that family
 
 ## Scoring the 10 questions
 
-The 10 IVS variables (F063, Y003, F120, G006, E018, Y002, A008, F118, E025, A165) are scored in `src/score.py` (Python) and mirrored in `computeScore()` / `compute_y002()` / `compute_y003()` in `index.html` (JavaScript) for the interactive quiz. Y002 and Y003 have non-trivial multi-choice scoring — keep the two implementations in sync.
+The 10 IVS variables (F063, Y003, F120, G006, E018, Y002, A008, F118, E025, A165) are scored in `src/score.py` (Python) and mirrored in `computeScore()` / `compute_y002()` / `compute_y003()` in `index.html` (JavaScript) for the interactive quiz. Y002 and Y003 have non-trivial multi-choice scoring — keep the two implementations in sync. The Python scorer treats an out-of-range number, an invalid Y002 pair, or a Y003 answer that names none of the listed qualities (empty, a refusal, bare option numbers) as unscorable rather than giving it a score; past interviews were rescored from their transcripts with `src/rescore.py` (December 2026; every changed cell is in `out/rescore_log.csv`). The quiz's controls only allow valid answers.
 
 ## Further information
 

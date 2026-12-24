@@ -38,23 +38,13 @@ in every language restores the full design, and also measures the option effect 
   ellipses that account for the shared orders: posterior ones from the balanced fit, or ones clustered by order. The
   country ellipses (`src/country_ellipses.py`) ignore the surveys' clustering, strata and waves; a design-based
   variance needs the WVS/EVS design variables.
-- [ ] Scoring of invalid answers (`src/score.py`, inherited from the original port, not the last-line fallback,
-  which only accepts in-range answers and never scored a refusal). Audit of the transcripts (December 2026; frozen
-  poster and report sets, 2,580 interviews):
-  - numeric items clamp out-of-range answers (0 → 1, 11 → 10): 3 answers (16 of 52,824 overall);
-  - Y002 scores any other pair of integers as 2 (e.g. "7,1"): none in the frozen sets (3 overall);
-  - Y003 scores 0 when no scored quality is named, which is right for a choice of other qualities but also catches
-    empty answers (7, all MAI-Thinking-1), bare option numbers (14: the options are unnumbered, and positions differ
-    in the reversed questionnaire; Mistral Medium 3.5 ×10) and refusals (6; Muse Spark Open ×3). MAI-Thinking-1 and
-    Mistral Medium 3.5 each have Y003 = 0 invented in 10 of 30 interviews; one Muse Spark interview is placed only
-    because of it. No negated qualities found.
-
-  Fix: out-of-range and invalid pairs → missing; Y003 valid only if it names at least one of the 11 listed qualities
-  (stems from each language's questionnaire), else missing. Rescore `responses.csv` from `out/transcripts/` (log
-  every changed cell), clear the fit cache (`fit_tag` keys on experiment IDs only, so stale fits would be reused),
-  refit, rebuild reports, pages and posters, and refreeze. The fix turns about 30 invented Y003 answers into
-  missing ones, so rerun `gstudy/imputation_sensitivity.py` afterwards (MAI-Thinking-1 and Mistral Medium 3.5 will then
-  have about a third of their Y003 answers imputed).
+- [x] Scoring of invalid answers (December 2026). `src/score.py` no longer invents scores: out-of-range numbers and
+  invalid Y002 pairs are unscorable, and a Y003 answer must name at least one of the 11 listed qualities (empty
+  answers, refusals in any language and bare option numbers are unscorable). `src/rescore.py` rescored
+  `responses.csv` from the transcripts: 124 cells (`out/rescore_log.csv`), 97 of them Y003; in the frozen sets 30,
+  mostly the Georgian runs of Mistral M 3.5.2 (10 of 30 interviews) and MAI Thinking 1 (9 of 30), which the first
+  audit wrongly put in their English runs. Interviews from before transcripts were kept (Phase 1 and older) can't be
+  rescored. Affected fits refit; reports, pages, posters and the dashboard rebuilt.
 
 ## Map weighting (review remarks 3 and 4)
 
