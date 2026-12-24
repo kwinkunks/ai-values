@@ -172,13 +172,13 @@ def compute_llm_coordinates(df: pd.DataFrame, experiments: dict, weights, means,
     result['n_positioned'] = [int(n) for n in grouped.size().reindex(keys)]
     result['n_imputed'] = [int(n) for n in grouped[VARIABLES].apply(lambda g: g.isna().sum().sum()).reindex(keys)]
 
-    # Per-label confidence ellipse of the mean, computed over the label's
-    # PERSONA means (one point per respondent-descriptor). Variance analysis
-    # showed ~68% of a model's spread is persona/prompt-sensitivity and only ~3%
-    # is run-to-run, so the persona is the meaningful sampling unit: the ellipse
-    # then reads as "how much rephrasing moves this model" (n = #personas ~10),
-    # not a spurious n=30 of correlated draws. Countries are precomputed means
-    # with no per-sample spread here, so only LLM labels get ellipse columns.
+    # Per-label confidence ellipse of the mean, over the label's persona means.
+    # In the balanced survey every interview has its own persona, so these are
+    # the interviews themselves (n = positioned interviews, 30 when none was
+    # refused); in older studies with repeated personas, repeats are averaged first.
+    # Treated as independent, so somewhat too narrow (see hotelling_ellipse).
+    # Countries are precomputed means with no per-sample spread here, so only
+    # LLM labels get ellipse columns (country ellipses: src/country_ellipses.py).
     ellipses = {}
     pts_map = {}   # raw per-response (x, y) points per label, for the faint scatter
     for name, g in grouped:
