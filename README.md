@@ -54,7 +54,7 @@ PC0/PC1 are the dot product of standardized scores with the 10×2 PCA weight mat
 
 ## Published outputs
 
-The dashboard is live: it shows every complete balanced-survey run, so it grows as models are added. The posters, pages and reports are snapshots. Current ones read a frozen selection, a manifest in `config/manifests/` (`src/manifest.py`) that lists their experiment IDs and conversation counts and fingerprints the map files; their builds stop with an error if the map or any listed run has changed. Earlier ones were made with an earlier selection and map, so regenerating them from `main` won't reproduce them: check out their tag instead.
+The dashboard is live: it shows every complete balanced-survey run, so it grows as models are added. The posters, pages and reports are snapshots. Current ones read a frozen selection, a manifest in `config/manifests/` (`src/manifest.py`) that lists their experiment IDs and conversation counts and fingerprints the map files and the selected data (every interview's persona, question and option order and scores); their builds stop with an error if the map, any listed run or any of its answers has changed. Fits are cached under a hash of the data they saw (`balanced.fit_tag`), so a rescored answer or a new map means a refit, never a stale fit. Earlier ones were made with an earlier selection and map, so regenerating them from `main` won't reproduce them: check out their tag instead.
 
 | Output | Models | Data | Status |
 |---|---|---|---|
@@ -65,7 +65,7 @@ The dashboard is live: it shows every complete balanced-survey run, so it grows 
 | Facets poster (`poster/facets`) | G-study facets, 6 models | earlier map | frozen, tag `poster-facets` |
 | Earlier G-study reports (`RESULTS_PHASE*.md` and others not listed here) | 25–105 | earlier map | frozen, tag `map-psych-weighting` (the last commit before the WVS-recipe map) |
 
-To update a frozen output on purpose, refreeze its manifest (`uv run python src/manifest.py freeze NAME ...`), rebuild it, and tag the new version.
+To update a frozen output on purpose, refreeze its manifest (`uv run python src/manifest.py freeze NAME ...`), or, to keep its selection but accept changed answers, restamp it (`manifest.py stamp NAME`); then rebuild it and tag the new version.
 
 ## Adding a new model
 

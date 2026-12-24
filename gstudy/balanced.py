@@ -88,10 +88,13 @@ def load(min_personas=30, manifest=None):
 
 
 def fit_tag(df):
-    """Name for a fit of this exact set of experiments (gstudy/fits/<tag>_<axis>.nc)."""
+    """Name for a fit of exactly this data (gstudy/fits/<tag>_<axis>.nc): a hash of what the fit sees, every
+    interview's model, persona, question order, answer-option order and map position. Rescoring answers or changing
+    the map changes the positions, so the tag changes and a stale fit is never reused (it is refit instead)."""
     import hashlib
-    key = ",".join(str(i) for i in sorted(df.experiment_id.unique()))
-    return f"balanced_{df.model.nunique()}m_{hashlib.sha1(key.encode()).hexdigest()[:6]}"
+    cols = ["model", "persona", "order", "option_order", "x", "y"]
+    d = df[cols].sort_values(cols[:4]).to_csv(index=False, float_format="%.10g", na_rep="")
+    return f"balanced_{df.model.nunique()}m_{hashlib.sha1(d.encode()).hexdigest()[:6]}"
 
 
 def completeness(df):

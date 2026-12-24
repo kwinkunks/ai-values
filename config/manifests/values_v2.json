@@ -85,5 +85,10 @@
   "column_sds.txt": "074406766316c28875c1dd4956d5037615d749c42f23ad866f2bfb1fff7c9091",
   "item_correlations.txt": "199888fc565d2225ca9bbd4647ae10c03d148a4137a6d577dd008139d1fdd08f",
   "country_centroids.csv": "00379552a9864cb1c1b268c460379c5809d619f6c98d8e48bec63e8ed607248a"
- }
+ },
+ "data_sha256": {
+  "balanced": "c8498a1d256a47e8e2d77842daea29b1d3f51880d71e060b5d7502c26ac8ea42",
+  "language": "3d00ab6c8247252889b41c433b156ed068dff9f49110fae3fbbb90008e2deded"
+ },
+ "data_stamped": "2026-12-24"
 }
