@@ -6,19 +6,19 @@
 
 | Source | x | y |
 |---|---|---|
-| model | 0.53 [0.29, 1.02] | 0.24 [0.06, 0.57] |
-| question order (all models alike) | 0.17 [0.04, 0.34] | 0.23 [0.11, 0.41] |
-| persona (all models alike) | 0.64 [0.42, 1.01] | 0.34 [0.21, 0.57] |
-| persona × order | 0.10 [0.02, 0.17] | 0.05 [0.01, 0.11] |
-| model × order | 0.35 [0.28, 0.43] | 0.32 [0.26, 0.41] |
-| model × persona | 0.46 [0.38, 0.56] | 0.36 [0.29, 0.46] |
-| model × persona × order | 0.34 [0.28, 0.39] | 0.30 [0.26, 0.35] |
+| model | 0.53 [0.30, 1.04] | 0.23 [0.06, 0.56] |
+| question order (all models alike) | 0.17 [0.04, 0.33] | 0.23 [0.11, 0.41] |
+| persona (all models alike) | 0.64 [0.42, 1.00] | 0.34 [0.20, 0.59] |
+| persona × order | 0.10 [0.01, 0.17] | 0.05 [0.01, 0.12] |
+| model × order | 0.35 [0.28, 0.44] | 0.32 [0.26, 0.40] |
+| model × persona | 0.46 [0.38, 0.56] | 0.37 [0.30, 0.46] |
+| model × persona × order | 0.34 [0.28, 0.39] | 0.30 [0.26, 0.34] |
 | replicate batch (per model) | 0.05 [0.01, 0.13] | 0.07 [0.01, 0.19] |
-| pure repeat (typical model) | 0.73 [0.70, 0.77] | 0.67 [0.64, 0.71] |
-| (three-way + pure repeat combined: the old residual) | 0.81 [0.78, 0.84] | 0.74 [0.71, 0.77] |
+| pure repeat (typical model) | 0.73 [0.70, 0.77] | 0.67 [0.64, 0.70] |
+| (three-way + pure repeat combined: the old residual) | 0.81 [0.78, 0.84] | 0.73 [0.71, 0.77] |
 
-x: share of the old residual variance that is the three-way effect: 0.17 [0.12, 0.23]; P(three-way > pure repeat) = 0.00.
-y: share of the old residual variance that is the three-way effect: 0.17 [0.13, 0.21]; P(three-way > pure repeat) = 0.00.
+x: share of the old residual variance that is the three-way effect: 0.18 [0.12, 0.23]; P(three-way > pure repeat) = 0.00.
+y: share of the old residual variance that is the three-way effect: 0.17 [0.13, 0.22]; P(three-way > pure repeat) = 0.00.
 
 ## Pure repeat noise per model, directly
 
@@ -26,14 +26,14 @@ For each model × persona × order cell asked twice: the difference between the 
 
 | Model | cells | direct repeat SD (x, y) | this fit: pure repeat (x, y) | order_full residual (x, y) |
 |---|---|---|---|---|
-| DeepSeek 4.1 Flash | 100 | (0.97, 0.88) | (1.05, 1.00) | (1.10, 1.06) |
+| DeepSeek 4.1 Flash | 100 | (0.97, 0.88) | (1.05, 1.00) | (1.10, 1.07) |
 | GPT-5.4 nano | 100 | (0.77, 0.66) | (0.69, 0.61) | (0.73, 0.65) |
 | GPT-6.2 Sol | 100 | (0.42, 0.54) | (0.41, 0.55) | (0.52, 0.60) |
-| Grok 4.7 | 98 | (0.92, 0.82) | (0.88, 0.82) | (0.85, 0.85) |
-| Kimi K2.6 | 100 | (0.69, 0.57) | (0.69, 0.55) | (0.75, 0.60) |
+| Grok 4.7 | 98 | (0.92, 0.79) | (0.87, 0.79) | (0.84, 0.83) |
+| Kimi K2.6 | 100 | (0.69, 0.57) | (0.70, 0.55) | (0.75, 0.60) |
 | Mistral M 3.5 | 100 | (0.40, 0.25) | (0.46, 0.25) | (0.70, 0.42) |
 
-Batch shift (replicate − original, mean over cells), per model: DeepSeek 4.1 Flash (-0.02, +0.09); GPT-5.4 nano (-0.06, -0.03); GPT-6.2 Sol (+0.13, +0.12); Grok 4.7 (-0.17, -0.33); Kimi K2.6 (-0.01, +0.11); Mistral M 3.5 (-0.00, +0.02).
+Batch shift (replicate − original, mean over cells), per model: DeepSeek 4.1 Flash (-0.02, +0.09); GPT-5.4 nano (-0.06, -0.03); GPT-6.2 Sol (+0.13, +0.12); Grok 4.7 (-0.18, -0.33); Kimi K2.6 (-0.01, +0.11); Mistral M 3.5 (-0.00, +0.02).
 
 ## D-study: comparing models (relative G)
 
@@ -41,10 +41,12 @@ Error = model × order / n_o + model × persona / n_p + three-way / (n_o n_p) + 
 
 | Orders | personas | repeats | x: G | y: G | conversations per model |
 |---|---|---|---|---|---|
-| 1 | 10 | 1 | 0.57 [0.28, 0.84] | 0.23 [0.01, 0.64] | 10 |
-| 1 | 10 | 3 | 0.62 [0.32, 0.86] | 0.28 [0.02, 0.69] | 30 |
-| 10 | 1 | 1 | 0.49 [0.22, 0.78] | 0.21 [0.01, 0.62] | 10 |
-| 10 | 1 | 3 | 0.52 [0.24, 0.81] | 0.25 [0.02, 0.67] | 30 |
-| 10 | 3 | 1 | 0.72 [0.42, 0.91] | 0.40 [0.03, 0.81] | 30 |
-| 10 | 10 | 1 | 0.86 [0.64, 0.96] | 0.60 [0.06, 0.90] | 100 |
-| 10 | 10 | 2 | 0.88 [0.67, 0.96] | 0.64 [0.07, 0.92] | 200 |
+| 1 | 10 | 1 | 0.57 [0.29, 0.84] | 0.24 [0.02, 0.64] | 10 |
+| 1 | 10 | 3 | 0.62 [0.33, 0.87] | 0.28 [0.02, 0.69] | 30 |
+| 10 | 1 | 1 | 0.49 [0.22, 0.79] | 0.21 [0.01, 0.61] | 10 |
+| 10 | 1 | 3 | 0.53 [0.25, 0.82] | 0.24 [0.02, 0.65] | 30 |
+| 10 | 3 | 1 | 0.72 [0.44, 0.91] | 0.40 [0.03, 0.80] | 30 |
+| 10 | 10 | 1 | 0.86 [0.65, 0.96] | 0.60 [0.07, 0.90] | 100 |
+| 10 | 10 | 2 | 0.88 [0.68, 0.97] | 0.64 [0.08, 0.91] | 200 |
+
+Designs with one batch per model (`order_full.py`, the balanced survey) can't separate the batch shift from the model, so it is counted as model variance there. At the batch SDs above, that overstates the balanced survey's G by about 0.003 on x and 0.02 on y.

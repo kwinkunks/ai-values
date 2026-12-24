@@ -36,9 +36,9 @@ MODEL_SD = (0.93, 0.71)
 # None = not estimated.
 FACETS = [
     # label, shared (x, y), model-specific (x, y), note
-    ("Question language", (0.74, 0.32), (0.42, 0.24), "7 languages · 25 models"),
-    ("Persona wording", (0.65, 0.29), (0.44, 0.30), "10 wordings · 6 models"),
-    ("Question order", (0.18, 0.24), (0.34, 0.33), "10 orders · 6 models"),
+    ("Question language", (0.73, 0.31), (0.42, 0.24), "7 languages · 25 models"),
+    ("Persona wording", (0.66, 0.29), (0.44, 0.31), "10 wordings · 6 models"),
+    ("Question order", (0.19, 0.24), (0.34, 0.33), "10 orders · 6 models"),
     ("Answer-option order", "OPTION", "OPTION", "2 orders · 6 models"),
     ("Gendered persona", (0.28, 0.08), (0.19, 0.14), "person / man / woman · 6 models"),
     ("Zero-shot vs conversation", "ZEROSHOT", "ZEROSHOT", "2 modes · 9 models"),
@@ -52,8 +52,8 @@ RESIDUAL = (0.73, 0.67)
 RESID_LABEL = "Residual (unexplained)"
 RESID_COL = "#8C877C"
 
-LANG = {"Swedish": (1.56, 0.23), "Norwegian": (1.24, -0.12), "Danish": (1.16, 0.02), "German": (0.64, 0.29),
-        "French": (0.57, -0.01), "Georgian": (-0.74, -0.75)}          # mean shift from English, 25 models
+LANG = {"Swedish": (1.55, 0.23), "Norwegian": (1.24, -0.12), "Danish": (1.16, 0.02), "German": (0.64, 0.29),
+        "French": (0.57, -0.00), "Georgian": (-0.73, -0.74)}          # mean shift from English, 25 models
 OPTION = {"DeepSeek 4.1 Flash": (0.77, 0.15), "GPT-5.4 nano": (-0.52, 0.04), "GPT-6.2 Sol": (-0.11, -0.07),
           "Grok 4.7": (0.28, -0.74), "Kimi K2.6": (-0.22, 0.03), "Mistral M 3.5": (0.32, -0.61)}  # reversed − original
 GENDER = {"DeepSeek 4.1 Flash": (0.90, 0.08), "GPT-5.4 nano": (0.36, -0.02), "GPT-6.2 Sol": (0.32, 0.12),
@@ -61,9 +61,9 @@ GENDER = {"DeepSeek 4.1 Flash": (0.90, 0.08), "GPT-5.4 nano": (0.36, -0.02), "GP
 GENDER_HUMANS = (-0.07, -0.08)  # women − men within a country, mean of 112 countries
 DSTUDY = {  # orders: (G x, G y) with 1 persona, with 10 personas (full crossing, English, 6 models; posterior
     # medians from gstudy/RESULTS_ORDER_FULL.md, WVS-recipe map; 20 orders is an extrapolation)
-    1: ((0.20, 0.10), (0.55, 0.32)), 3: ((0.35, 0.21), (0.75, 0.56)), 5: ((0.41, 0.27), (0.81, 0.66)),
-    10: ((0.47, 0.34), (0.86, 0.76)), 20: ((0.51, 0.40), (0.89, 0.82))}
-DSTUDY_LIMIT = (0.68, 0.43)  # one order, personas without bound: model / (model + model x order)
+    1: ((0.21, 0.09), (0.56, 0.31)), 3: ((0.37, 0.20), (0.76, 0.55)), 5: ((0.43, 0.26), (0.82, 0.65)),
+    10: ((0.49, 0.32), (0.87, 0.75)), 20: ((0.53, 0.38), (0.90, 0.81))}
+DSTUDY_LIMIT = (0.69, 0.42)  # one order, personas without bound: model / (model + model x order)
 
 
 MAN = {"DeepSeek 4.1 Flash": (-0.35, 0.28), "GPT-5.4 nano": (-0.39, -0.25), "GPT-6.2 Sol": (-0.44, -0.37),

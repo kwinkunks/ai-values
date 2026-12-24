@@ -4401,15 +4401,15 @@ window.COORDS = [
 {
 "country": "Grok 4.7",
 "region": "xAI",
-"x": 1.786638,
-"y": 1.189993,
-"ea": 0.533337,
-"eb": 0.335001,
-"etheta": 0.807413,
+"x": 1.857544,
+"y": 1.015528,
+"ea": 0.510788,
+"eb": 0.325852,
+"etheta": -2.569961,
 "en": 30,
 "n_attempted": 30,
 "n_positioned": 30,
-"n_imputed": 2,
+"n_imputed": 4,
 "lineage": "Grok",
 "release": "2026-09-21",
 "pts": [
@@ -4502,8 +4502,8 @@ window.COORDS = [
 0.6437
 ],
 [
-1.9782,
-4.9115
+4.1053,
+-0.3224
 ],
 [
 2.9126,
@@ -4807,15 +4807,15 @@ window.COORDS = [
 {
 "country": "MiniMax M3",
 "region": "MiniMax",
-"x": 0.384595,
-"y": 0.613925,
-"ea": 0.467297,
-"eb": 0.335273,
-"etheta": 1.685472,
+"x": 0.387221,
+"y": 0.58253,
+"ea": 0.447411,
+"eb": 0.335425,
+"etheta": 1.657745,
 "en": 30,
 "n_attempted": 30,
 "n_positioned": 30,
-"n_imputed": 0,
+"n_imputed": 1,
 "lineage": "MiniMax",
 "release": "2026-06-01",
 "pts": [
@@ -4932,8 +4932,8 @@ window.COORDS = [
 -0.5078
 ],
 [
--0.6288,
-3.352
+-0.55,
+2.4102
 ],
 [
 -0.0432,
@@ -5765,22 +5765,18 @@ window.COORDS = [
 {
 "country": "Muse Spark Open",
 "region": "Meta",
-"x": 1.627969,
-"y": 1.356411,
-"ea": 0.694465,
-"eb": 0.281646,
-"etheta": -2.872046,
-"en": 25,
+"x": 1.689076,
+"y": 1.386183,
+"ea": 0.713694,
+"eb": 0.293316,
+"etheta": -2.879772,
+"en": 24,
 "n_attempted": 30,
-"n_positioned": 25,
-"n_imputed": 4,
+"n_positioned": 24,
+"n_imputed": 0,
 "lineage": "Muse Open",
 "release": "2026-07-09",
 "pts": [
-[
-0.1614,
-0.6419
-],
 [
 0.7809,
 1.0546

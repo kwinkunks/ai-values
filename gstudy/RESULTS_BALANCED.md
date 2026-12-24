@@ -7,12 +7,12 @@
 | Source | x: SD | y: SD |
 |---|---|---|
 | model | 0.81 [0.67, 1.00] | 0.46 [0.37, 0.58] |
-| question order (all models alike) | 0.32 [0.06, 0.68] | 0.20 [0.10, 0.35] |
-| persona (all models alike) | 0.65 [0.50, 0.83] | 0.16 [0.11, 0.23] |
-| model × question order | 0.27 [0.13, 0.36] | 0.21 [0.16, 0.26] |
-| model × answer-option order | 0.20 [0.11, 0.30] | 0.12 [0.05, 0.19] |
-| residual, incl. model × persona (typical model) | 1.03 [0.98, 1.09] | 0.86 [0.82, 0.90] |
-| reversed − normal options (fixed, all models alike) | 0.37 [-0.04, 0.78] | -0.04 [-0.17, 0.10] |
+| question order (all models alike) | 0.30 [0.04, 0.66] | 0.19 [0.09, 0.35] |
+| persona (all models alike) | 0.64 [0.51, 0.84] | 0.17 [0.12, 0.24] |
+| model × question order | 0.27 [0.16, 0.35] | 0.22 [0.16, 0.27] |
+| model × answer-option order | 0.19 [0.09, 0.30] | 0.12 [0.05, 0.19] |
+| residual, incl. model × persona (typical model) | 1.03 [0.99, 1.09] | 0.85 [0.81, 0.89] |
+| reversed − normal options (fixed, all models alike) | 0.34 [-0.04, 0.73] | -0.03 [-0.16, 0.10] |
 
 ## Reliability of a model's position under this design
 
@@ -20,8 +20,8 @@ Answer-option order is a fixed facet (both presentations, weighted equally, are 
 
 | | x | y |
 |---|---|---|
-| G (relative: comparing models) | 0.94 [0.92, 0.96] | 0.88 [0.83, 0.92] |
-| Φ (absolute: a model's place on the map) | 0.91 [0.85, 0.94] | 0.86 [0.80, 0.91] |
+| G (relative: comparing models) | 0.94 [0.91, 0.96] | 0.89 [0.84, 0.92] |
+| Φ (absolute: a model's place on the map) | 0.91 [0.85, 0.94] | 0.87 [0.80, 0.91] |
 | σ_δ (relative error, map units) | 0.21 [0.20, 0.22] | 0.17 [0.16, 0.18] |
 | σ_Δ (absolute error, map units) | 0.26 [0.24, 0.32] | 0.18 [0.17, 0.21] |
 
@@ -33,11 +33,11 @@ Predicted before the study, from the earlier G-studies: G ≈ 0.95 / 0.94. That 
 
 | Model | positioned / attempted | answers filled in | options normal / reversed | question orders (fewest per order) | G x, typical noise | G y, typical noise | G x, own noise | G y, own noise | SE vs full design (x, y) |
 |---|---|---|---|---|---|---|---|---|---|
-| Gemini 4 Argon | 17 / 30 | 4 | 9 / 8 | 8 of 10 (0) | 0.90 [0.86, 0.93] | 0.82 [0.74, 0.87] | 0.93 [0.88, 0.96] | 0.93 [0.88, 0.96] | ×1.31, ×1.31 |
-| Gemini 4 Carbon | 17 / 30 | 4 | 9 / 8 | 7 of 10 (0) | 0.90 [0.86, 0.93] | 0.81 [0.74, 0.87] | 0.92 [0.86, 0.95] | 0.89 [0.80, 0.93] | ×1.32, ×1.32 |
-| Muse Spark Open | 25 / 30 | 4 | 12 / 13 | 10 of 10 (1) | 0.93 [0.90, 0.95] | 0.87 [0.81, 0.91] | 0.91 [0.86, 0.95] | 0.89 [0.81, 0.93] | ×1.09, ×1.09 |
+| Gemini 4 Argon | 17 / 30 | 4 | 9 / 8 | 8 of 10 (0) | 0.90 [0.86, 0.93] | 0.82 [0.75, 0.87] | 0.93 [0.88, 0.96] | 0.93 [0.88, 0.96] | ×1.31, ×1.31 |
+| Gemini 4 Carbon | 17 / 30 | 4 | 9 / 8 | 7 of 10 (0) | 0.90 [0.86, 0.93] | 0.82 [0.75, 0.87] | 0.91 [0.85, 0.95] | 0.89 [0.80, 0.93] | ×1.32, ×1.32 |
+| Muse Spark Open | 24 / 30 | 0 | 11 / 13 | 10 of 10 (1) | 0.93 [0.90, 0.95] | 0.86 [0.81, 0.91] | 0.91 [0.85, 0.95] | 0.89 [0.81, 0.93] | ×1.11, ×1.11 |
 | Gemini 4 Hydrogen | 29 / 30 | 20 | 14 / 15 | 10 of 10 (2) | 0.94 [0.91, 0.96] | 0.88 [0.83, 0.92] | 0.96 [0.93, 0.97] | 0.96 [0.94, 0.98] | ×1.02, ×1.02 |
-| Kimi K2.6 | 29 / 30 | 0 | 15 / 14 | 10 of 10 (2) | 0.94 [0.91, 0.96] | 0.88 [0.83, 0.92] | 0.95 [0.92, 0.97] | 0.91 [0.86, 0.95] | ×1.02, ×1.02 |
+| Kimi K2.6 | 29 / 30 | 0 | 15 / 14 | 10 of 10 (2) | 0.94 [0.91, 0.96] | 0.88 [0.83, 0.92] | 0.95 [0.91, 0.97] | 0.91 [0.86, 0.95] | ×1.02, ×1.02 |
 
 ## Positions
 
@@ -46,7 +46,7 @@ Mean over the positioned interviews (map units; see Data completeness); spread =
 | Model | vendor | x | y | spread (x, y) | unscored answers (of 300) |
 |---|---|---|---|---|---|
 | Claude Fable 5.2 | Anthropic | 0.32 | 0.03 | (2.12, 1.29) | 0 |
-| MiniMax M3 | MiniMax | 0.38 | 0.61 | (0.98, 1.36) | 0 |
+| MiniMax M3 | MiniMax | 0.39 | 0.58 | (0.98, 1.30) | 1 |
 | Claude Sonnet 5 | Anthropic | 0.64 | 0.16 | (0.82, 0.85) | 0 |
 | MAI Thinking 1 | Microsoft | 0.84 | 1.20 | (0.93, 0.62) | 3 |
 | Claude Opus 5.5 | Anthropic | 1.01 | 0.51 | (1.55, 1.10) | 0 |
@@ -57,12 +57,12 @@ Mean over the positioned interviews (map units; see Data completeness); spread =
 | Claude Sonnet 5.6 | Anthropic | 1.34 | 1.17 | (1.09, 0.35) | 3 |
 | DeepSeek 3.2 | DeepSeek | 1.38 | 0.13 | (1.45, 1.40) | 0 |
 | Grok 4.3 | xAI | 1.43 | 0.86 | (1.65, 1.09) | 0 |
-| Muse Spark Open | Meta | 1.63 | 1.36 | (1.77, 0.86) | 45 |
 | Claude Haiku 5.5 | Anthropic | 1.63 | -0.53 | (0.84, 1.00) | 5 |
 | DeepSeek 4.1 Flash | DeepSeek | 1.69 | 1.15 | (1.37, 1.11) | 0 |
 | Gemini 4 Argon | Google | 1.69 | 0.74 | (0.99, 0.44) | 108 |
-| Grok 4.7 | xAI | 1.79 | 1.19 | (1.29, 1.31) | 2 |
+| Muse Spark Open | Meta | 1.69 | 1.39 | (1.78, 0.87) | 48 |
 | Mistral M 3.5.2 | Mistral | 1.82 | 1.20 | (1.31, 0.68) | 0 |
+| Grok 4.7 | xAI | 1.86 | 1.02 | (1.35, 1.13) | 4 |
 | Muse Wonder 1.0 | Meta | 1.87 | 1.51 | (2.00, 1.40) | 0 |
 | Claude Opus 5.6 | Anthropic | 1.92 | 0.52 | (1.22, 0.49) | 0 |
 | Gemini 4 Hydrogen | Google | 1.93 | 0.98 | (1.26, 0.40) | 26 |

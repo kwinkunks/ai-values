@@ -177,7 +177,7 @@ def load_language(min_personas=30, matched=True, manifest=None):
     return out[normal_slot(out.slot)].reset_index(drop=True) if matched else out
 
 
-def fit(df, col, seed=1, draws=2000, tune=1500):
+def fit(df, col, seed=1, draws=4000, tune=3000):   # long chains: s_order (10 levels) mixes slowly
     import pymc as pm, pytensor.tensor as pt, nutpie
     d = df.dropna(subset=[col])
     idx = {k: d[k].to_numpy() for k in ("m", "o", "p", "mo", "mr")}

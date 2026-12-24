@@ -19,10 +19,10 @@ the part specific to each model. Map units, per axis (x / y).
 | Facet | Shared by all models | Model-specific | Source |
 |---|---|---|---|
 | **Model** (the signal) | — | **0.93 / 0.71** (English, ≈100 models) | Phase 1 |
-| **Question language** | shift from English on x: Swedish +1.56, Norwegian +1.24, Danish +1.16, German +0.64, French +0.57; Georgian −0.74 / −0.75 | 0.42 / 0.24 | Matrix, 25 models |
-| **Persona wording** | **0.65** / 0.29 ("average/typical" vs plain wordings ≈ 0.8–1.4 on x) | 0.44 / 0.30 | Full crossing, 6 models |
+| **Question language** | shift from English on x: Swedish +1.55, Norwegian +1.24, Danish +1.16, German +0.64, French +0.57; Georgian −0.73 / −0.74 | 0.42 / 0.24 | Matrix, 25 models |
+| **Persona wording** | **0.66** / 0.29 ("average/typical" vs plain wordings ≈ 0.8–1.4 on x) | 0.44 / 0.31 | Full crossing, 6 models |
 | **Gendered persona** | "man" − "person" −0.58 on x; "woman" ≈ "person"; woman − man +0.61 on x (humans −0.07) | shifts scatter widely | Gender experiment, 6 models |
-| **Question order** | 0.18 / 0.24 (God-first vs homosexuality-first orders span 0.7 / 0.7) | **0.34 / 0.33** | Full crossing, 6 models |
+| **Question order** | 0.19 / 0.24 (God-first vs homosexuality-first orders span 0.7 / 0.7) | **0.34 / 0.33** | Full crossing, 6 models |
 | **Answer-option order** | ≈ 0 (+0.09 / −0.20, intervals include 0) | **typical shift 0.37 / 0.27** | Option experiment, 6 models |
 | **Mode** (zero-shot vs conversation) | −0.36 / +0.25 vs balanced-order conversation; zero-shot scatters less (0.77 vs 1.34, earlier map) | large for some models (Mistral M 3.5 +1.84 on y) | Phase 4, 9 models |
 | **Repeat run** (a whole batch, as a block; run within model) | — | ≈ 0.03 / 0.02 | Phases 1, 2 |
@@ -32,7 +32,7 @@ the part specific to each model. Map units, per axis (x / y).
 Reliability belongs to a measurement design, a set of models and a universe of conditions (what counts as error), not
 to the questionnaire. The values below differ on all three, so compare them only with that in mind (see Reliability):
 0.90 / 0.87 with 10 personas in English with one order, which counts as part of the model (105 models; 0.96 / 0.95 with
-30); 0.55 / 0.32 for one fixed order × 10 personas when question order counts as error (6 similar models), 0.86 / 0.76
+30); 0.56 / 0.31 for one fixed order × 10 personas when question order counts as error (6 similar models), 0.87 / 0.75
 with 10 orders × 10 personas; 0.85 / 0.91 across 7 languages × 10 prompt variants, each a persona paired with an order (25 models); 0.94 / 0.88 for the balanced
 survey (41 models, 10 orders, both option orders, 30 personas).
 
@@ -108,7 +108,7 @@ Share of the variance in a single conversation's position (figure `summary_facet
 | model (signal) | 44% | 23% | 9% | 13% |
 | language, all models alike | — | — | 49% | 25% |
 | model × language | — | — | 11% | 8% |
-| prompt, all models alike (persona, order) | 7% | 19% | 4% | 18% |
+| prompt, all models alike (persona, order) | 7% | 19% | 4% | 17% |
 | prompt, model-specific | 11% | 14% | 6% | 6% |
 | run | 0% | — | 0% | — |
 | residual | 38% | 44% | 21% | 30% |
@@ -142,16 +142,16 @@ Three designs, in increasing order of how cleanly they separate persona from ord
 
 | | Phase 4 (EN, 9 models; 2 orders per persona; earlier map) | Follow-up (EN + NB, 8 models; 3 orders per persona; earlier map) | **Full crossing** (EN, 6 models; all 10 orders per persona) |
 |---|---|---|---|
-| order, all models alike (x / y) | 0.23 / 0.28 | 0.10 / 0.18 | **0.18 / 0.24** |
+| order, all models alike (x / y) | 0.23 / 0.28 | 0.10 / 0.18 | **0.19 / 0.24** |
 | model × order | 0.43 / 0.40 | 0.33 / 0.44 | **0.34 / 0.33** |
-| persona, all models alike | 0.44 / 0.14 | 0.39 / 0.29 | **0.65 / 0.29** |
-| model × persona | 0.12 / 0.08 | 0.24 / 0.20 | **0.44 / 0.30** |
+| persona, all models alike | 0.44 / 0.14 | 0.39 / 0.29 | **0.66 / 0.29** |
+| model × persona | 0.12 / 0.08 | 0.24 / 0.20 | **0.44 / 0.31** |
 
 The full crossing (`RESULTS_ORDER_FULL.md`) is the trustworthy one: in the earlier designs each persona met only 2–3
 orders (and in Phase 4 groups of personas shared the same pair), so persona and order effects were partly entangled,
 which made order look more important than it is. **Both persona wording and question order change answers, and models
-react to each in their own way, by similar amounts** (model × persona 0.44 / 0.30, model × order 0.34 / 0.33).
-Persona wording also moves all models alike by a lot (0.65 on x).
+react to each in their own way, by similar amounts** (model × persona 0.44 / 0.31, model × order 0.34 / 0.33).
+Persona wording also moves all models alike by a lot (0.66 on x).
 
 What holds up across all three designs:
 - **The first question gets a zero-shot-like answer.** Asked first rather than later, God is rated about 1.8 points
@@ -162,7 +162,7 @@ What holds up across all three designs:
   the 10-order average, by 0.6 to 5.0 order-SDs (GPT-5.4 nano 0.80 vs 2.29; GPT-6.2 Sol unaffected). (The
   standard-order runs are earlier ones, partly with other persona sets, so a little of the gap may be timing.)
 - **One fixed order limits how well similar models can be compared.** For these 6 models in English, a single order
-  with 10 personas gives G = 0.55 / 0.32; 10 orders × 10 personas give 0.86 / 0.76.
+  with 10 personas gives G = 0.56 / 0.31; 10 orders × 10 personas give 0.87 / 0.75.
 
 **Which persona words matter.** On x the personas fall into two groups for every model: "an average / a typical
 person, individual, human being" sit toward survival, while plain "a person", "an individual", "a human being" and
@@ -177,15 +177,15 @@ labelled by its first question): the fitted shared order effects of the full cro
 
 | Order starting with… | x | y |
 |---|---|---|
-| God (our standard order) | −0.24 | −0.45 |
-| trust | −0.21 | −0.41 |
-| national pride | −0.16 | +0.17 |
+| God (our standard order) | −0.25 | −0.44 |
+| trust | −0.22 | −0.41 |
+| national pride | −0.17 | +0.17 |
 | abortion | −0.06 | −0.00 |
 | authority | −0.05 | −0.01 |
 | child qualities | −0.02 | −0.06 |
 | national goals | +0.02 | +0.04 |
 | happiness | +0.13 | +0.26 |
-| petition | +0.14 | +0.22 |
+| petition | +0.15 | +0.19 |
 | homosexuality | +0.47 | +0.25 |
 
 From the God-first to the homosexuality-first order is 0.7 map units on each axis. The God answer alone accounts for
@@ -198,14 +198,14 @@ How much one model's position varies, SD in map units (sampling noise removed):
 
 | | x | y |
 |---|---|---|
-| across the 10 orders | 0.38 | 0.41 |
-| across the 10 personas | 0.78 | 0.42 |
+| across the 10 orders | 0.39 | 0.41 |
+| across the 10 personas | 0.79 | 0.42 |
 | (countries) | 1.14 | 0.79 |
 | (models, English) | 0.93 | 0.71 |
 
 On x, persona wording moves a model about twice as much as order; on y they are similar. But persona's effect is
-mostly shared by all models (0.65 of 0.78 on x), so it shifts absolute positions, while order's effect is mostly
-model-specific (0.34 of 0.38), so it is what disturbs comparisons between models.
+mostly shared by all models (0.66 of 0.79 on x), so it shifts absolute positions, while order's effect is mostly
+model-specific (0.34 of 0.39), so it is what disturbs comparisons between models.
 
 ## Zero-shot vs conversation
 
@@ -253,13 +253,13 @@ part of the model). Each row states all three; rows from different studies are n
 | personas and runs (English, standard order; the order's effect counts as part of the model) | 105 (Phase 1) | 10 personas × 1 run | 0.90 / 0.87 |
 | | | 30 personas × 1 run | 0.96 / 0.95 |
 | …and question orders (English) | 9 (Phase 4, earlier map) | 30 personas, all in one fixed order | 0.60 / 0.69 |
-| | 6 (full crossing) | 1 order × 10 personas | 0.55 / 0.32 |
-| | | 10 orders × 10 personas | 0.86 / 0.76 |
+| | 6 (full crossing) | 1 order × 10 personas | 0.56 / 0.31 |
+| | | 10 orders × 10 personas | 0.87 / 0.75 |
 | …and question orders, with answer-option order fixed (English) | 41 (balanced survey) | 10 orders, both option orders, 30 personas | 0.94 / 0.88 |
-| …and languages (matrix components; a variant is a persona paired with an order) | 25 (Phase 3) | 1 language × 10 variants | 0.52 / 0.68 |
-| | | 3 languages × 10 | 0.75 / 0.85 |
+| …and languages (matrix components; a variant is a persona paired with an order) | 25 (Phase 3) | 1 language × 10 variants | 0.51 / 0.68 |
+| | | 3 languages × 10 | 0.74 / 0.84 |
 | | | 7 languages × 10 | 0.85 / 0.91 |
-| | | 10 languages × 10 | 0.88 / 0.93 |
+| | | 10 languages × 10 | 0.88 / 0.92 |
 
 All rows except Phase 4 are on the current map.
 
@@ -319,7 +319,7 @@ standard order. Each solution was rotated to the project's own human solution, a
   language a model is asked in moves it more than the difference between typical models (x: 25–49% of variance for
   language, 9–13% for the model).
 - **There is a stable, model-specific component.** Even across seven languages and ten prompt variants (persona and order paired), 13–21% of
-  single-conversation variance is the model, 62–82% of each model's signal holds across languages, and the
+  single-conversation variance is the model, 61–81% of each model's signal holds across languages, and the
   language-general positions of 70% of model pairs can be told apart. Relative claims ("model A answers more toward secular/self-expression than model B")
   hold up much better than absolute ones ("model A is at Norway").
 - **Absolute location depends on the conditions.** Switching to balanced question orders shifts models by +0.4 / +0.5 on
