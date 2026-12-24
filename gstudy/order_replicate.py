@@ -78,16 +78,10 @@ def fit(df, col, seed=1, draws=2000, tune=1500):
 
 
 
-def fit_cached(name, col, fit_fn):
-    """Load gstudy/fits/<name>_<col>.nc if it exists, else fit and save it. Delete the file to refit."""
-    import arviz as az
-    path = HERE / "fits" / f"{name}_{col}.nc"
-    if path.exists():
-        return az.from_netcdf(path), 0.0
-    path.parent.mkdir(exist_ok=True)
-    tr, secs = fit_fn()
-    tr.to_netcdf(path)
-    return tr, secs
+def fit_cached(name, col, fit_fn, df):
+    """gstudy/fits/<name>_<col>.nc if it was fitted to df, else fit, save and return that (fitcache.cached)."""
+    import fitcache
+    return fitcache.cached(HERE / "fits" / f"{name}_{col}.nc", df, fit_fn)
 
 
 def main():
@@ -104,7 +98,7 @@ def main():
     P = {}
     fits = HERE / "fits"; fits.mkdir(exist_ok=True)
     for col in ("x", "y"):
-        tr, secs = fit_cached("order_replicate", col, lambda: fit(df, col))
+        tr, secs = fit_cached("order_replicate", col, lambda: fit(df, col), df)
         summ = az.summary(tr, var_names=COMPONENTS)
         print(f"{col}: {secs:.0f} s, {int(tr.sample_stats['diverging'].sum())} divergences, "
               f"worst r_hat {summ['r_hat'].max():.3f}")
@@ -131,8 +125,13 @@ def main():
           "| Model | cells | direct repeat SD (x, y) | this fit: pure repeat (x, y) | order_full residual (x, y) |",
           "|---|---|---|---|---|"]
     import arviz as az2
-    old = {c: az2.from_netcdf(fits / f"order_full_{c}.nc").posterior["sigma_resid"].mean(("chain", "draw")).values
-           for c in ("x", "y") if (fits / f"order_full_{c}.nc").exists()}
+    import fitcache, order_full as OF
+    full = OF.load()
+    old = {}
+    for c in ("x", "y"):
+        if (fits / f"order_full_{c}.nc").exists():
+            fitcache.verify(fits / f"order_full_{c}.nc", full)
+            old[c] = az2.from_netcdf(fits / f"order_full_{c}.nc").posterior["sigma_resid"].mean(("chain", "draw")).values
     wide = df.pivot_table(index=["model", "persona", "order"], columns="rep", values=["x", "y"], aggfunc="mean").dropna()
     for i, m in enumerate(models):
         w = wide.loc[m]

@@ -171,7 +171,8 @@ def main(cmd):
         for col in ("x", "y"):
             tr, secs = fit(df, col)
             check(tr, f"{col} ({secs:.0f} s)")
-            tr.to_netcdf(FITS / f"phase1_{col}.nc")
+            import fitcache
+            fitcache.save(tr, FITS / f"phase1_{col}.nc", df)
     else:
         sys.exit(__doc__)
 

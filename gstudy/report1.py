@@ -71,6 +71,9 @@ def main():
     df = P.load(as_of=P.DATA_CUTOFF)                   # the data the saved fit saw (the Phase 1 population)
     models = sorted(df.model.unique())                 # P.load factorizes with sort=True, so index = position here
     vendor = df.groupby("model").vendor.first().reindex(models)
+    import fitcache
+    for c in ("x", "y"):
+        fitcache.verify(P.FITS / f"phase1_{c}.nc", df)
     D = {c: draws(c) for c in ("x", "y")}
     lines = ["# G-study Phase 1: results", "",
              f"Data: {len(df):,} conversations, {df.m.nunique()} models, {df.p.nunique()} personas, "

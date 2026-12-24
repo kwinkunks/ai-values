@@ -30,11 +30,8 @@ def effects(df, col):
     fits = HERE / "fits"
     path = fits / f"order_full_{col}.nc"
     import arviz as az
-    if path.exists():
-        post = az.from_netcdf(path).posterior
-    else:
-        tr, _ = O.fit(df, col)
-        fits.mkdir(exist_ok=True); tr.to_netcdf(path); post = tr.posterior
+    import fitcache
+    post = fitcache.cached(path, df, lambda: O.fit(df, col))[0].posterior
     f = lambda v: post[v].stack(s=("chain", "draw")).values
     s = {k: f(k) for k in ("s_order", "s_persona", "s_mo", "s_mp")}
     P, Om, M = df.p.max() + 1, df.o.max() + 1, df.m.max() + 1

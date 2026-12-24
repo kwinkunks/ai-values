@@ -107,6 +107,8 @@ def report(df):
     meta = df.groupby("base")[["vendor", "lineage", "release"]].first().reindex(models)
     P = {}
     for col in ("x", "y"):
+        import fitcache
+        fitcache.verify(FITS / f"phase3_{col}.nc", df)
         post = az.from_netcdf(FITS / f"phase3_{col}.nc").posterior
         f = lambda v: post[v].stack(s=("chain", "draw")).values
         P[col] = {k: f(k) for k in COMPONENTS}
@@ -273,7 +275,8 @@ def main(cmd):
             summ = az.summary(tr, var_names=COMPONENTS + ["tau"])
             print(f"{col}: {len(df)} conversations, {secs:.0f} s, {int(tr.sample_stats['diverging'].sum())} divergences, "
                   f"worst r_hat {summ['r_hat'].max():.3f}, min ess {summ['ess_bulk'].min():.0f}")
-            tr.to_netcdf(FITS / f"phase3_{col}.nc")
+            import fitcache
+            fitcache.save(tr, FITS / f"phase3_{col}.nc", df)
     elif cmd == "report":
         report(df)
     else:

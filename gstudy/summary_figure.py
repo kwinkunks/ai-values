@@ -51,6 +51,10 @@ def main():
     FIGS.mkdir(exist_ok=True)
     plt.rcParams.update({"font.family": ["Palatino", "DejaVu Sans"], "font.size": 11, "axes.edgecolor": RULE,
                          "xtick.color": INK2, "ytick.color": INK2})
+    import fitcache, phase1 as P1, phase3 as P3
+    for stem, df in (("phase1", P1.load(as_of=P1.DATA_CUTOFF)), ("phase3", P3.load())):   # current-map fits
+        for c in ("x", "y"):
+            fitcache.verify(FITS / f"{stem}_{c}.nc", df)
     fig, axs = plt.subplots(1, 2, figsize=(14, 4.8), sharey=True)
     for ax, col, title in zip(axs, ("x", "y"), ("survival ↔ self-expression (x)", "traditional ↔ secular (y)")):
         for i, (lab, stem, mapping) in enumerate(PHASES):

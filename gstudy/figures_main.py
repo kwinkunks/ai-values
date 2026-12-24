@@ -179,6 +179,9 @@ def fig_consistency_lean(df, mean, resp):
     import arviz as az
     models = sorted(df.base.unique())
     vend = df.groupby("base").vendor.first()
+    import fitcache
+    for c in ("x", "y"):
+        fitcache.verify(HERE / f"fits/phase3_{c}.nc", df)       # df: phase3.load(), via matrix_means()
     sx = az.from_netcdf(HERE / "fits/phase3_x.nc").posterior["sigma_resid"].stack(s=("chain", "draw")).values
     sy = az.from_netcdf(HERE / "fits/phase3_y.nc").posterior["sigma_resid"].stack(s=("chain", "draw")).values
     noise = np.median(np.sqrt(sx ** 2 + sy ** 2), axis=1)               # model order = sorted base names (phase3.load)

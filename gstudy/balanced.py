@@ -235,7 +235,7 @@ def main():
     L += ["", "## Variance components", "", "| Source | x: SD | y: SD |", "|---|---|---|"]
     P, B = {}, {}
     for col in ("x", "y"):
-        tr, secs = fit_cached(tag, col, lambda: fit(df, col))
+        tr, secs = fit_cached(tag, col, lambda: fit(df, col), df)
         summ = az.summary(tr, var_names=COMPONENTS + ["b_rev"])
         print(f"{col}: {secs:.0f} s, {int(tr.sample_stats['diverging'].sum())} divergences, "
               f"worst r_hat {summ['r_hat'].max():.3f}")
